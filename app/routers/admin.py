@@ -1275,7 +1275,7 @@ async def admin_save_ai_settings(
     request: Request,
     ai_enabled: str = Form("false"),
     ai_provider: str = Form("gemini"),
-    ai_model: str = Form("gemini-2.5-flash"),
+    ai_model: str = Form(settings.CHAT_GEMINI_DEFAULT_MODEL),
     ai_max_messages_per_session: str = Form("15"),
     ai_max_messages_per_ip_day: str = Form("40"),
     ai_gemini_key: str = Form(""),

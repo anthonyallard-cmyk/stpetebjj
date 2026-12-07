@@ -544,6 +544,11 @@
                     class="p-2.5 rounded-2xl bg-[#CE1E36] hover:bg-red-700 text-white font-bold disabled:opacity-40 transition-all shadow-sm shrink-0">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
                 </button>
+                <!-- Honeypot: hidden from people; bots that fill every field get no AI answer -->
+                <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                    <label for="spb-ai-website">Website</label>
+                    <input id="spb-ai-website" name="website" type="text" tabindex="-1" autocomplete="off" value="" />
+                </div>
             </form>
             <div class="flex items-center justify-between px-1 text-[10px] text-zinc-400 dark:text-zinc-500">
                 <span>St. Pete BJJ Academy Support Only</span>
@@ -674,7 +679,7 @@
                 const res = await fetch('/api/chat/message', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ session_id: sessionId, message: text })
+                    body: JSON.stringify({ session_id: sessionId, message: text, website: (document.getElementById('spb-ai-website') || {}).value || '' })
                 });
                 const data = await res.json();
                 typingEl.classList.add('hidden');

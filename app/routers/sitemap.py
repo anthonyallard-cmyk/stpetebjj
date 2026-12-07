@@ -82,6 +82,8 @@ async def sitemap_xml(request: Request):
 
 @router.get("/robots.txt")
 async def robots_txt():
+    if settings.STAGING_NOINDEX:
+        return PlainTextResponse(content="User-agent: *\nDisallow: /\n")
     base = settings.BASE_URL.rstrip("/")
     txt = f"""User-agent: *
 Allow: /

@@ -60,6 +60,21 @@ class Settings:
 
     # IndexNow Key
     INDEXNOW_KEY: str = os.getenv("INDEXNOW_KEY", "spbjj94810294810294810294810")
+    STAGING_NOINDEX: bool = os.getenv("STAGING_NOINDEX", "false").lower() in ("1", "true", "yes")
+
+    # AI Chat widget: cost and abuse limits (per-session and per-IP-per-day caps are Admin settings)
+    # Owner rule: never Gemini 1.x/2.x and never an old model picked from memory.
+    CHAT_GEMINI_DEFAULT_MODEL: str = os.getenv("CHAT_GEMINI_DEFAULT_MODEL", "gemini-3.5-flash-lite")
+    CHAT_MAX_MESSAGE_CHARS: int = int(os.getenv("CHAT_MAX_MESSAGE_CHARS", "800"))
+    CHAT_HISTORY_MESSAGES: int = int(os.getenv("CHAT_HISTORY_MESSAGES", "8"))
+    CHAT_HISTORY_MESSAGE_CHARS: int = int(os.getenv("CHAT_HISTORY_MESSAGE_CHARS", "800"))
+    CHAT_MAX_OUTPUT_TOKENS: int = int(os.getenv("CHAT_MAX_OUTPUT_TOKENS", "800"))
+    CHAT_KB_MAX_SNIPPETS: int = int(os.getenv("CHAT_KB_MAX_SNIPPETS", "4"))
+    CHAT_KB_MAX_CHARS: int = int(os.getenv("CHAT_KB_MAX_CHARS", "3600"))
+    CHAT_KB_CACHE_SECONDS: int = int(os.getenv("CHAT_KB_CACHE_SECONDS", "300"))
+    CHAT_IP_MESSAGES_PER_MINUTE: int = int(os.getenv("CHAT_IP_MESSAGES_PER_MINUTE", "6"))
+    CHAT_SITE_AI_ANSWERS_PER_DAY: int = int(os.getenv("CHAT_SITE_AI_ANSWERS_PER_DAY", "500"))
+    CHAT_SITE_AI_ANSWERS_PER_HOUR: int = int(os.getenv("CHAT_SITE_AI_ANSWERS_PER_HOUR", "100"))
 
 
 settings = Settings()

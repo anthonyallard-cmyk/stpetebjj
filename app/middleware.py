@@ -1,6 +1,7 @@
 from fastapi import Request
 from fastapi.responses import RedirectResponse, HTMLResponse
 from starlette.middleware.base import BaseHTTPMiddleware
+from app.config import settings
 from app.database import db_cursor
 from app.services.geo_security import evaluate_request_security, log_security_event
 
@@ -107,4 +108,6 @@ h1{{margin:0 0 12px;font-size:22px;color:#FFFFFF}}p{{color:#A1A1AA;font-size:14p
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        if settings.STAGING_NOINDEX:
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
         return response

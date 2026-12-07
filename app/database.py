@@ -1,7 +1,8 @@
 import json
+import re
 import sqlite3
 from contextlib import contextmanager
-from app.config import DB_PATH
+from app.config import DB_PATH, settings
 
 
 def get_db_connection():
@@ -214,7 +215,7 @@ def ensure_cms_schema():
             "home_showcase_img_2": "/wp-content/uploads/2019/05/AJ1web.jpg",
             "ai_enabled": "true",
             "ai_provider": "gemini",
-            "ai_model": "gemini-2.5-flash",
+            "ai_model": settings.CHAT_GEMINI_DEFAULT_MODEL,
             "ai_max_messages_per_session": "15",
             "ai_max_messages_per_ip_day": "40",
             "ai_openai_key": "",
@@ -259,6 +260,37 @@ def ensure_cms_schema():
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )
         """)
+        # Small per-reply metadata only (never prompts, pasted context or raw API payloads)
+        cur.execute("PRAGMA table_info(ai_chat_messages)")
+        chat_msg_cols = {row["name"] for row in cur.fetchall()}
+        for col_name, col_def in [
+            ("source", "TEXT DEFAULT ''"),
+            ("model", "TEXT DEFAULT ''"),
+            ("tokens_in", "INTEGER DEFAULT 0"),
+            ("tokens_out", "INTEGER DEFAULT 0"),
+        ]:
+            if col_name not in chat_msg_cols:
+                cur.execute(f"ALTER TABLE ai_chat_messages ADD COLUMN {col_name} {col_def}")
+        cur.execute("CREATE INDEX IF NOT EXISTS idx_ai_chat_messages_session ON ai_chat_messages (session_id, id)")
+        # Fixed-window counters for chat rate limits (one row per key, reused each window)
+        cur.execute("""
+        CREATE TABLE IF NOT EXISTS ai_chat_rate_limits (
+            limit_key TEXT PRIMARY KEY,
+            period TEXT NOT NULL,
+            hits INTEGER NOT NULL DEFAULT 0,
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+        """)
+        # Owner rule: never Gemini 1.x/2.x. Move a saved old Gemini model to the current default.
+        cur.execute("SELECT key, value FROM site_settings WHERE key IN ('ai_provider', 'ai_model')")
+        ai_conf = {row["key"]: (row["value"] or "").strip() for row in cur.fetchall()}
+        if (ai_conf.get("ai_provider") or "gemini").lower() == "gemini" and re.match(
+            r"^(models/)?gemini-[12](\.\d+)?(-|$)", ai_conf.get("ai_model", ""), re.IGNORECASE
+        ):
+            cur.execute(
+                "UPDATE site_settings SET value = ? WHERE key = 'ai_model'",
+                (settings.CHAT_GEMINI_DEFAULT_MODEL,),
+            )
 
         # 5. Enhance quotes table with CRM columns & create email_logs table
         cur.execute("PRAGMA table_info(quotes)")
