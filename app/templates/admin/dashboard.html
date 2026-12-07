@@ -1,101 +1,526 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visual CMS &amp; Admin Console | St. Pete Brazilian Jiu-Jitsu</title>
+  <title>Admin Console | St. Pete Brazilian Jiu-Jitsu</title>
   <meta name="robots" content="noindex, nofollow" />
+  <script>
+    // Light mode by default; respect explicit Dark Mode preference
+    if (localStorage.getItem('spb_admin_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- Quill Rich Text Editor -->
   <link href="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.snow.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/quill@1.3.7/dist/quill.min.js"></script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #09090B; color: #F4F4F5; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.04em; }
-    /* Dark mode Quill styling */
+
+    /* ===================================================================== */
+    /* LIGHT MODE DEFAULT DESIGN SYSTEM (auto-adapts all existing CMS tabs)  */
+    /* ===================================================================== */
+    html:not(.dark) body { background: #F4F6F9; color: #0F172A; }
+
+    html:not(.dark) main .bg-zinc-900,
+    html:not(.dark) main .bg-zinc-900\/90,
+    html:not(.dark) main .bg-zinc-900\/80,
+    html:not(.dark) main .bg-zinc-900\/60,
+    html:not(.dark) main .bg-zinc-900\/50 {
+      background-color: #FFFFFF !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+
+    html:not(.dark) main .bg-zinc-950,
+    html:not(.dark) main .bg-zinc-950\/60,
+    html:not(.dark) main .bg-zinc-950\/50,
+    html:not(.dark) main .bg-zinc-950\/80 {
+      background-color: #F8FAFC !important;
+    }
+
+    html:not(.dark) main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    html:not(.dark) main select,
+    html:not(.dark) main textarea {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: #CBD5E1 !important;
+    }
+    html:not(.dark) main input:focus,
+    html:not(.dark) main select:focus,
+    html:not(.dark) main textarea:focus {
+      border-color: #CE1E36 !important;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(206, 30, 54, 0.12);
+    }
+
+    html:not(.dark) main .border-white\/5,
+    html:not(.dark) main .border-white\/10,
+    html:not(.dark) main .border-white\/15,
+    html:not(.dark) main .border-white\/20,
+    html:not(.dark) main .divide-white\/5 > :not([hidden]) ~ :not([hidden]),
+    html:not(.dark) main .divide-white\/10 > :not([hidden]) ~ :not([hidden]) {
+      border-color: #E2E8F0 !important;
+    }
+
+    html:not(.dark) main .bg-white\/5 { background-color: #F1F5F9 !important; }
+    html:not(.dark) main .bg-white\/10 { background-color: #E2E8F0 !important; }
+    html:not(.dark) main .hover\:bg-white\/5:hover { background-color: #F1F5F9 !important; }
+    html:not(.dark) main .hover\:bg-white\/10:hover,
+    html:not(.dark) main .hover\:bg-white\/15:hover { background-color: #E2E8F0 !important; }
+
+    /* Text tokens in Light Mode (preserving white text on solid accent buttons/pills) */
+    html:not(.dark) main .text-white:not(.bg-\[\#CE1E36\]):not(.bg-red-600):not(.bg-red-700):not(.bg-emerald-600):not(.bg-emerald-500):not(.bg-emerald-600\/80):not(.bg-blue-600):not(.bg-amber-600):not(.bg-cyan-600):not(.bg-purple-600):not(.bg-slate-900):not([data-keep-white]) {
+      color: #0F172A !important;
+    }
+    html:not(.dark) main .bg-\[\#CE1E36\],
+    html:not(.dark) main .bg-\[\#CE1E36\] *,
+    html:not(.dark) main .bg-emerald-600,
+    html:not(.dark) main .bg-emerald-600 *,
+    html:not(.dark) main .bg-emerald-600\/80,
+    html:not(.dark) main .bg-red-600,
+    html:not(.dark) main .bg-red-700,
+    html:not(.dark) main .bg-slate-900,
+    html:not(.dark) main .bg-slate-900 * {
+      color: #FFFFFF !important;
+    }
+    html:not(.dark) main .text-zinc-100,
+    html:not(.dark) main .text-zinc-200 { color: #1E293B !important; }
+    html:not(.dark) main .text-zinc-300 { color: #334155 !important; }
+    html:not(.dark) main .text-zinc-400 { color: #475569 !important; }
+    html:not(.dark) main .text-zinc-500 { color: #64748B !important; }
+
+    /* Crisp semantic pills in Light Mode */
+    html:not(.dark) main .text-emerald-300,
+    html:not(.dark) main .text-emerald-400 { color: #047857 !important; }
+    html:not(.dark) main .text-amber-300,
+    html:not(.dark) main .text-amber-400 { color: #B45309 !important; }
+    html:not(.dark) main .text-red-300,
+    html:not(.dark) main .text-red-400 { color: #B91C1C !important; }
+    html:not(.dark) main .text-cyan-300,
+    html:not(.dark) main .text-cyan-400 { color: #0E7490 !important; }
+    html:not(.dark) main .text-purple-300 { color: #7E22CE !important; }
+    html:not(.dark) main .text-\[\#FF4D64\] { color: #CE1E36 !important; }
+    html:not(.dark) main .bg-emerald-500\/15,
+    html:not(.dark) main .bg-emerald-500\/20 { background-color: #ECFDF5 !important; }
+    html:not(.dark) main .bg-amber-500\/15,
+    html:not(.dark) main .bg-amber-500\/20 { background-color: #FFFBEB !important; }
+    html:not(.dark) main .bg-red-500\/10,
+    html:not(.dark) main .bg-red-500\/20 { background-color: #FEF2F2 !important; }
+    html:not(.dark) main .bg-cyan-500\/20 { background-color: #ECFEFF !important; }
+    html:not(.dark) main .bg-purple-500\/20 { background-color: #FAF5FF !important; }
+    html:not(.dark) main .bg-zinc-700\/40 { background-color: #F1F5F9 !important; }
+
+    /* Quill Editor — Light Mode default */
     .ql-toolbar.ql-snow {
-      background: #18181B;
-      border-color: rgba(255,255,255,0.12) !important;
+      background: #F8FAFC;
+      border-color: #CBD5E1 !important;
       border-top-left-radius: 0.75rem;
       border-top-right-radius: 0.75rem;
     }
     .ql-container.ql-snow {
-      background: #09090B;
-      border-color: rgba(255,255,255,0.12) !important;
+      background: #FFFFFF;
+      border-color: #CBD5E1 !important;
       border-bottom-left-radius: 0.75rem;
       border-bottom-right-radius: 0.75rem;
-      color: #F4F4F5;
+      color: #0F172A;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.925rem;
       min-height: 150px;
     }
     .ql-editor { min-height: 150px; line-height: 1.65; }
-    .ql-snow .ql-stroke { stroke: #D4D4D8 !important; }
-    .ql-snow .ql-fill { fill: #D4D4D8 !important; }
-    .ql-snow .ql-picker { color: #D4D4D8 !important; }
-    .ql-snow .ql-picker-options { background: #18181B !important; border-color: rgba(255,255,255,0.15) !important; }
-    .dropzone-active { border-color: #CE1E36 !important; background: rgba(206, 30, 54, 0.12) !important; }
+
+    /* Quill Editor — Dark Mode */
+    html.dark body { background: #09090B; color: #F4F4F5; }
+    html.dark .ql-toolbar.ql-snow {
+      background: #18181B;
+      border-color: rgba(255,255,255,0.12) !important;
+    }
+    html.dark .ql-container.ql-snow {
+      background: #09090B;
+      border-color: rgba(255,255,255,0.12) !important;
+      color: #F4F4F5;
+    }
+    html.dark .ql-snow .ql-stroke { stroke: #D4D4D8 !important; }
+    html.dark .ql-snow .ql-fill { fill: #D4D4D8 !important; }
+    html.dark .ql-snow .ql-picker { color: #D4D4D8 !important; }
+    html.dark .ql-snow .ql-picker-options { background: #18181B !important; border-color: rgba(255,255,255,0.15) !important; }
+
+    .dropzone-active { border-color: #CE1E36 !important; background: rgba(206, 30, 54, 0.10) !important; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#09090B] text-zinc-100">
+<body class="min-h-screen bg-[#F4F6F9] text-slate-900 dark:bg-[#09090B] dark:text-zinc-100 antialiased">
 
-  <!-- Top Header -->
-  <header class="border-b border-white/10 bg-zinc-950/95 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-full bg-white p-0.5 flex items-center justify-center shadow">
-          <img src="{{ site.logo_url or '/static/images/logo-medallion.png' }}" alt="Logo" class="w-full h-full object-contain rounded-full" />
-        </div>
+  {% set tab_titles = {
+    'overview': ('Dashboard Overview', 'Academy metrics, recent inquiries, quick actions, and system health'),
+    'inquiries': ('Inquiries, CRM & Emails', 'Manage leads, CRM pipeline statuses, Plesk SMTP, and branded email templates'),
+    'instructors': ('Instructors & Professors', 'Add, edit, reorder, or remove instructors and drag-and-drop portraits'),
+    'posts': ('Blog / Mat Corner', 'Publish academy news, promotions, seminars, and announcements'),
+    'pages': ('Pages & Site Areas', 'Edit hero banners, homepage copy, program pages, lineage, and FAQs'),
+    'galleries': ('Photo Galleries', 'Create albums, drag-and-drop photos, and manage gallery covers'),
+    'memberships': ('Memberships & Pricing', 'Update membership plans, drop-in cards, and ZenPlanner links'),
+    'media': ('Media Library', 'Upload, browse, copy URLs, and manage academy photos & PDFs'),
+    'ai-agent': ('24/7 AI Chat Agent', 'Configure AI provider, model, API keys, rate limits, and chat logs'),
+    'redirects': ('URL Redirects & SEO', 'Manage 301/302 legacy redirects, sitemaps, and search engine visibility'),
+    'settings': ('Site & Social Media', 'Academy contact info, logo, Google Reviews, and social media links'),
+    'users': ('Admin Users & Access', 'Create, edit, disable, or reset passwords for administrator accounts'),
+    'security': ('Security & Backups', 'Geo-IP firewall, WAF, reCAPTCHA keys, security logs, and ZIP backups'),
+    'backups': ('Security & Backups', 'Geo-IP firewall, WAF, reCAPTCHA keys, security logs, and ZIP backups')
+  } %}
+  {% set cur_title, cur_desc = tab_titles.get(active_tab, ('Admin Console', 'St. Pete Brazilian Jiu-Jitsu')) %}
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs hidden lg:hidden"></div>
+
+  <div class="min-h-screen flex">
+
+    <!-- ================================================================= -->
+    <!-- LEFT SIDEBAR NAVIGATION                                           -->
+    <!-- ================================================================= -->
+    <aside id="admin-sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-64 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out flex flex-col bg-white dark:bg-[#111115] border-r border-slate-200 dark:border-white/10 shadow-sm lg:shadow-none">
+
+      <!-- Sidebar Brand Header -->
+      <div class="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-white/10 shrink-0">
+        <a href="{{ admin_path }}?tab=overview" class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center border border-slate-200 dark:border-white/15 shadow-xs shrink-0">
+            <img src="{{ site.logo_url or '/static/images/logo-medallion.png' }}" alt="Logo" class="w-full h-full object-contain rounded-full" />
+          </div>
+          <div class="min-w-0">
+            <div class="font-display text-xl leading-none tracking-wider text-slate-900 dark:text-white truncate">
+              ST. PETE <span class="text-[#CE1E36]">BJJ</span>
+            </div>
+            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-zinc-400">Admin Console</div>
+          </div>
+        </a>
+        <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      {% if staging_noindex %}
+      <div class="mx-3 mt-3 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 flex items-center justify-between">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">Staging Preview</span>
+        <span class="text-[10px] font-semibold text-amber-700 dark:text-amber-400">Noindex On</span>
+      </div>
+      {% endif %}
+
+      <!-- Sidebar Nav Links -->
+      <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        {% macro nav_item(tid, label, badge_text="", badge_urgent=false, icon_path="") %}
+        {% set is_active = (active_tab == tid) or (active_tab == 'backups' and tid == 'security') %}
+        <a href="{{ admin_path }}?tab={{ tid }}"
+           class="group flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[13px] font-semibold transition {{ 'bg-[#CE1E36] text-white shadow-sm' if is_active else 'text-slate-700 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-950 dark:hover:text-white' }}">
+          <span class="flex items-center gap-2.5 min-w-0">
+            <svg class="w-4 h-4 shrink-0 {{ 'text-white' if is_active else 'text-slate-400 dark:text-zinc-500 group-hover:text-[#CE1E36]' }}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              {{ icon_path|safe }}
+            </svg>
+            <span class="truncate">{{ label }}</span>
+          </span>
+          {% if badge_text %}
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 {{ 'bg-white/20 text-white' if is_active else ('bg-[#CE1E36] text-white' if badge_urgent else 'bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-zinc-300') }}">
+            {{ badge_text }}
+          </span>
+          {% endif %}
+        </a>
+        {% endmacro %}
+
+        <!-- Group 1: Workspace -->
         <div>
-          <span class="font-display text-2xl tracking-wider text-white">ST. PETE BJJ <span class="text-[#CE1E36]">VISUAL CMS</span></span>
-          <span class="hidden md:inline-block ml-2 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded bg-white/5 text-zinc-400 border border-white/10">Drag &amp; Drop + Rich Text + AI Agent</span>
+          <div class="px-3 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-zinc-500">Workspace</div>
+          <div class="space-y-0.5">
+            {{ nav_item('overview', 'Dashboard', '', false, '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>') }}
+            {{ nav_item('inquiries', 'Inquiries & CRM', (new_quotes_count ~ ' new') if new_quotes_count else (crm_status_counts.get('all', 0)|string), new_quotes_count > 0, '<path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>') }}
+          </div>
+        </div>
+
+        <!-- Group 2: Website Content -->
+        <div>
+          <div class="px-3 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-zinc-500">Website Content</div>
+          <div class="space-y-0.5">
+            {{ nav_item('instructors', 'Instructors', instructors|length|string, false, '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>') }}
+            {{ nav_item('posts', 'Blog / Mat Corner', posts|length|string, false, '<path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>') }}
+            {{ nav_item('pages', 'Pages & Site Areas', '', false, '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>') }}
+            {{ nav_item('galleries', 'Photo Galleries', galleries|length|string, false, '<path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>') }}
+            {{ nav_item('memberships', 'Memberships', memberships|length|string, false, '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>') }}
+            {{ nav_item('media', 'Media Library', uploaded_files|length|string, false, '<path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>') }}
+          </div>
+        </div>
+
+        <!-- Group 3: AI & Marketing -->
+        <div>
+          <div class="px-3 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-zinc-500">AI &amp; Marketing</div>
+          <div class="space-y-0.5">
+            {{ nav_item('ai-agent', 'AI Chat Agent', ai_sessions|length|string, false, '<path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>') }}
+            {{ nav_item('redirects', 'Redirects & SEO', legacy_redirects|length|string, false, '<path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>') }}
+            {{ nav_item('settings', 'Site & Social Media', '', false, '<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>') }}
+          </div>
+        </div>
+
+        <!-- Group 4: System & Access -->
+        <div>
+          <div class="px-3 mb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-zinc-500">System &amp; Access</div>
+          <div class="space-y-0.5">
+            {{ nav_item('users', 'Admin Users', admin_users|length|string, false, '<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>') }}
+            {{ nav_item('security', 'Security & Backups', '', false, '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>') }}
+          </div>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer: Signed-in User -->
+      <div class="p-3 border-t border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-zinc-950/60 shrink-0">
+        <div class="flex items-center gap-2.5 px-2 py-1.5">
+          <div class="w-8 h-8 rounded-full bg-[#CE1E36]/15 text-[#CE1E36] font-extrabold text-xs flex items-center justify-center uppercase shrink-0">
+            {{ current_admin_user[:2] }}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold text-slate-900 dark:text-white truncate">{{ current_admin_user }}</div>
+            <div class="text-[10px] text-slate-500 dark:text-zinc-400">Administrator</div>
+          </div>
+          <a href="{{ admin_path }}/logout" title="Sign Out" class="p-1.5 rounded-lg text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          </a>
         </div>
       </div>
-      <div class="flex items-center gap-3">
-        <a href="/" target="_blank" class="text-xs font-bold uppercase tracking-wider text-zinc-300 hover:text-white px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-center gap-1.5">
-          <span>View Live Website</span>
-          <svg class="w-3.5 h-3.5 text-[#CE1E36]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-        </a>
-        <a href="{{ admin_path }}/logout" class="text-xs font-bold uppercase tracking-wider text-red-400 hover:text-red-300 px-3.5 py-2 rounded-lg bg-red-500/10 border border-red-500/20 transition">
-          Sign Out
-        </a>
-      </div>
-    </div>
+    </aside>
 
-    <!-- Navigation Tabs -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto border-t border-white/5 bg-zinc-900/50">
-      {% set nav_tabs = [
-        ('instructors', '🥋 Instructors (' ~ instructors|length ~ ')'),
-        ('posts', '📝 Blog / Mat Corner (' ~ posts|length ~ ')'),
-        ('pages', '📄 Pages & Site Areas'),
-        ('galleries', '📸 Photo Galleries (' ~ galleries|length ~ ')'),
-        ('memberships', '💳 Memberships (' ~ memberships|length ~ ')'),
-        ('settings', '⚙️ Site & Social Media'),
-        ('ai-agent', '✨ AI Chat Agent'),
-        ('inquiries', '📬 Inquiries (' ~ new_quotes_count ~ ' new)'),
-        ('security', '🛡️ Security & Backups')
-      ] %}
-      {% for tid, tlabel in nav_tabs %}
-      <a href="{{ admin_path }}?tab={{ tid }}"
-         class="px-4 py-3 text-xs font-bold uppercase tracking-wider whitespace-nowrap border-b-2 transition {{ 'border-[#CE1E36] text-white bg-white/5' if active_tab == tid or (active_tab == 'backups' and tid == 'security') else 'border-transparent text-zinc-400 hover:text-white hover:bg-white/5' }}">
-        {{ tlabel }}
-      </a>
-      {% endfor %}
-    </div>
-  </header>
+    <!-- ================================================================= -->
+    <!-- MAIN CONTENT AREA (OFFSET FOR LEFT SIDEBAR)                       -->
+    <!-- ================================================================= -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-64">
 
-  <main class="max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-8 flex-grow">
+      <!-- Sticky Top Bar -->
+      <header class="sticky top-0 z-30 h-16 bg-white/95 dark:bg-[#111115]/95 backdrop-blur border-b border-slate-200 dark:border-white/10 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-white/5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight truncate">{{ cur_title }}</h1>
+            <p class="hidden sm:block text-xs text-slate-500 dark:text-zinc-400 truncate">{{ cur_desc }}</p>
+          </div>
+        </div>
 
-    {% if msg %}
-    <div class="mb-6 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm font-semibold flex items-center justify-between shadow-lg">
-      <div class="flex items-center gap-2.5">
-        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-        <span>{{ msg }}</span>
-      </div>
-      <a href="{{ admin_path }}?tab={{ active_tab }}" class="text-xs text-emerald-400 hover:underline">Dismiss</a>
-    </div>
-    {% endif %}
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <!-- Light / Dark Theme Toggle -->
+          <button type="button" onclick="toggleAdminTheme()" id="theme-toggle-btn" title="Toggle Light / Dark Mode"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 bg-slate-50 hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-200 transition">
+            <svg id="theme-icon-moon" class="w-4 h-4 text-slate-600 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg id="theme-icon-sun" class="w-4 h-4 text-amber-400 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <span class="hidden md:inline dark:hidden">Dark</span>
+            <span class="hidden dark:md:inline">Light</span>
+          </button>
+
+          <a href="/" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 bg-white hover:bg-slate-50 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-zinc-200 transition">
+            <span class="hidden sm:inline">View Site</span>
+            <svg class="w-3.5 h-3.5 text-[#CE1E36]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+
+          <a href="{{ admin_path }}/logout" class="inline-flex items-center px-3 py-2 rounded-xl text-xs font-bold text-red-700 dark:text-red-400 bg-red-50 hover:bg-red-100 dark:bg-red-500/10 dark:hover:bg-red-500/20 border border-red-200 dark:border-red-500/20 transition">
+            Sign Out
+          </a>
+        </div>
+      </header>
+
+      <main class="max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow">
+
+        {% if msg %}
+        {% set is_err = msg.lower().startswith('error') %}
+        <div class="mb-6 p-4 rounded-xl border text-sm font-semibold flex items-center justify-between shadow-xs {{ 'bg-red-50 dark:bg-red-500/15 border-red-200 dark:border-red-500/30 text-red-800 dark:text-red-300' if is_err else 'bg-emerald-50 dark:bg-emerald-500/15 border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300' }}">
+          <div class="flex items-center gap-2.5">
+            <svg class="w-5 h-5 shrink-0 {{ 'text-red-600 dark:text-red-400' if is_err else 'text-emerald-600 dark:text-emerald-400' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {% if is_err %}
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              {% else %}
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              {% endif %}
+            </svg>
+            <span>{{ msg }}</span>
+          </div>
+          <a href="{{ admin_path }}?tab={{ active_tab }}" class="text-xs font-bold hover:underline ml-4">Dismiss</a>
+        </div>
+        {% endif %}
+
+        <!-- ================================================================= -->
+        <!-- TAB 0: DASHBOARD OVERVIEW (Default Admin Home)                    -->
+        <!-- ================================================================= -->
+        {% if active_tab == 'overview' %}
+        <div class="space-y-6">
+
+          <!-- KPI Stat Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <a href="{{ admin_path }}?tab=inquiries" class="group bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 hover:border-[#CE1E36]/60 transition shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">New Inquiries</span>
+                <span class="w-9 h-9 rounded-xl bg-red-50 dark:bg-[#CE1E36]/15 text-[#CE1E36] flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </span>
+              </div>
+              <div class="text-3xl font-extrabold text-slate-900 dark:text-white">{{ new_quotes_count }}</div>
+              <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">{{ crm_status_counts.get('all', 0) }} total contacts in CRM</p>
+            </a>
+
+            <a href="{{ admin_path }}?tab=instructors" class="group bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 hover:border-[#CE1E36]/60 transition shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Instructors &amp; Content</span>
+                <span class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-500/15 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </span>
+              </div>
+              <div class="text-3xl font-extrabold text-slate-900 dark:text-white">{{ instructors|length }}</div>
+              <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">{{ posts|length }} blog posts &bull; {{ galleries|length }} photo galleries</p>
+            </a>
+
+            <a href="{{ admin_path }}?tab=ai-agent" class="group bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 hover:border-[#CE1E36]/60 transition shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">AI Chat Sessions</span>
+                <span class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-500/15 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+                </span>
+              </div>
+              <div class="text-3xl font-extrabold text-slate-900 dark:text-white">{{ ai_sessions|length }}</div>
+              <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">
+                Status: <strong class="{{ 'text-emerald-600 dark:text-emerald-400' if site.ai_enabled == 'true' else 'text-slate-500' }}">{{ 'Active' if site.ai_enabled == 'true' else 'Paused' }}</strong> ({{ (site.ai_provider or 'gemini')|upper }})
+              </p>
+            </a>
+
+            <a href="{{ admin_path }}?tab=users" class="group bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 hover:border-[#CE1E36]/60 transition shadow-xs">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Admin Users &amp; Health</span>
+                <span class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                </span>
+              </div>
+              <div class="text-3xl font-extrabold text-slate-900 dark:text-white">{{ admin_users|length }}</div>
+              <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">DB: {{ db_size_kb }} KB &bull; {{ backups|length }} backups</p>
+            </a>
+          </div>
+
+          <!-- Quick Actions Bar -->
+          <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs">
+            <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400 mb-3">Quick Actions</h2>
+            <div class="flex flex-wrap gap-2.5">
+              <a href="{{ admin_path }}?tab=inquiries" class="px-4 py-2.5 rounded-xl bg-[#CE1E36] hover:bg-red-700 text-white text-xs font-bold shadow-xs transition">+ Add Walk-In / Lead</a>
+              <a href="{{ admin_path }}?tab=instructors" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-bold transition">Edit Instructors</a>
+              <a href="{{ admin_path }}?tab=posts" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-bold transition">Write Blog Post</a>
+              <a href="{{ admin_path }}?tab=media" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-bold transition">Upload Media</a>
+              <a href="{{ admin_path }}?tab=users" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-800 dark:text-white text-xs font-bold transition">Manage Admin Users</a>
+              <form action="{{ admin_path }}/backups/create" method="POST" class="inline">
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">Create Site Backup</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- 2-Column Main Dashboard Body -->
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+            <!-- Recent Inquiries Table (2 cols) -->
+            <div class="xl:col-span-2 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-xs">
+              <div class="px-6 py-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Recent Inquiries &amp; Free Class Leads</h2>
+                  <p class="text-xs text-slate-500 dark:text-zinc-400">Latest submissions from the website contact form</p>
+                </div>
+                <a href="{{ admin_path }}?tab=inquiries" class="text-xs font-bold text-[#CE1E36] hover:underline">Open Full CRM &rarr;</a>
+              </div>
+              {% if not quotes %}
+              <div class="p-8 text-center text-sm text-slate-500 dark:text-zinc-400">No inquiries yet.</div>
+              {% else %}
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-50 dark:bg-zinc-950/60 border-b border-slate-200 dark:border-white/10 text-slate-500 dark:text-zinc-400 uppercase text-[10px]">
+                    <tr>
+                      <th class="py-3 px-4">Student</th>
+                      <th class="py-3 px-4">Program</th>
+                      <th class="py-3 px-4">Status</th>
+                      <th class="py-3 px-4">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+                    {% for q in quotes[:8] %}
+                    <tr class="hover:bg-slate-50/80 dark:hover:bg-white/5">
+                      <td class="py-3 px-4">
+                        <div class="font-bold text-slate-900 dark:text-white">{{ q.name }}</div>
+                        <div class="text-[11px] text-slate-500 dark:text-zinc-400">{{ q.email }}</div>
+                      </td>
+                      <td class="py-3 px-4 text-slate-700 dark:text-zinc-300">{{ q.program_interest or 'Free Intro Class' }}</td>
+                      <td class="py-3 px-4">
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-zinc-200">
+                          {{ crm_status_labels.get(q.status, q.status) }}
+                        </span>
+                      </td>
+                      <td class="py-3 px-4 font-mono text-[11px] text-slate-500 dark:text-zinc-400 whitespace-nowrap">{{ (q.created_at or '')[:16] }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              {% endif %}
+            </div>
+
+            <!-- Right Column: System Info & Recent Emails -->
+            <div class="space-y-6">
+              <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs space-y-3">
+                <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">System &amp; Site Status</h2>
+                <div class="divide-y divide-slate-100 dark:divide-white/5 text-xs">
+                  <div class="py-2 flex justify-between">
+                    <span class="text-slate-500 dark:text-zinc-400">Site URL</span>
+                    <a href="{{ base_url }}" target="_blank" class="font-semibold text-[#CE1E36] hover:underline truncate max-w-[180px]">{{ base_url }}</a>
+                  </div>
+                  <div class="py-2 flex justify-between">
+                    <span class="text-slate-500 dark:text-zinc-400">Search Indexing</span>
+                    {% if staging_noindex %}
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300">Staging (Noindex)</span>
+                    {% else %}
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300">Live Public SEO</span>
+                    {% endif %}
+                  </div>
+                  <div class="py-2 flex justify-between">
+                    <span class="text-slate-500 dark:text-zinc-400">Google Rating</span>
+                    <span class="font-bold text-slate-900 dark:text-white">★ {{ site.google_rating or '5.0' }} ({{ site.google_reviews_count or '54' }})</span>
+                  </div>
+                  <div class="py-2 flex justify-between">
+                    <span class="text-slate-500 dark:text-zinc-400">Plesk SMTP</span>
+                    <span class="font-mono text-[11px] text-slate-700 dark:text-zinc-300">{{ site.smtp_host or 'localhost' }}:{{ site.smtp_port or '587' }}</span>
+                  </div>
+                  <div class="py-2 flex justify-between">
+                    <span class="text-slate-500 dark:text-zinc-400">URL Redirects</span>
+                    <a href="{{ admin_path }}?tab=redirects" class="font-bold text-slate-900 dark:text-white hover:text-[#CE1E36]">{{ legacy_redirects|length }} active</a>
+                  </div>
+                  <div class="py-2 flex justify-between">
+                    <span class="text-slate-500 dark:text-zinc-400">Security Events</span>
+                    <a href="{{ admin_path }}?tab=security" class="font-bold text-slate-900 dark:text-white hover:text-[#CE1E36]">{{ security_events|length }} logged</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Recent Emails ({{ email_logs|length }})</h2>
+                  <a href="{{ admin_path }}?tab=inquiries" class="text-xs font-bold text-[#CE1E36] hover:underline">Outbox &rarr;</a>
+                </div>
+                {% if not email_logs %}
+                <p class="text-xs text-slate-500 dark:text-zinc-400">No emails sent yet.</p>
+                {% else %}
+                <div class="space-y-2.5">
+                  {% for el in email_logs[:4] %}
+                  <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200/80 dark:border-white/5 text-xs">
+                    <div class="font-bold text-slate-900 dark:text-white truncate">{{ el.subject }}</div>
+                    <div class="text-[11px] text-slate-500 dark:text-zinc-400 truncate">To: {{ el.recipient }}</div>
+                  </div>
+                  {% endfor %}
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
 
     <!-- ================================================================= -->
     <!-- TAB 1: INSTRUCTORS (Add, Edit, Remove, Drag & Drop Photo, RichBio) -->
@@ -1737,16 +2162,406 @@
           </div>
         </form>
       </div>
+
+      <!-- Recent Security & Firewall Events Log -->
+      <div class="bg-zinc-900 border border-white/10 rounded-2xl p-6 space-y-4 lg:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-3xl text-white">RECENT SECURITY &amp; FIREWALL EVENTS ({{ security_events|length }})</h2>
+            <p class="text-xs text-zinc-400">Blocked scanner probes, Geo-IP blocks, and failed admin login attempts.</p>
+          </div>
+          {% if security_events %}
+          <form action="{{ admin_path }}/security/clear-logs" method="POST" onsubmit="return confirm('Clear all logged security events?');">
+            <button type="submit" class="text-xs font-bold uppercase px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 transition">Clear Logs</button>
+          </form>
+          {% endif %}
+        </div>
+        {% if not security_events %}
+        <p class="text-xs text-zinc-400">No security events logged.</p>
+        {% else %}
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-zinc-400 uppercase text-[10px]">
+                <th class="py-2 px-3">Time</th>
+                <th class="py-2 px-3">IP Address</th>
+                <th class="py-2 px-3">Country</th>
+                <th class="py-2 px-3">Path</th>
+                <th class="py-2 px-3">Reason</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+              {% for ev in security_events[:30] %}
+              <tr class="hover:bg-white/5">
+                <td class="py-2 px-3 font-mono text-zinc-400 whitespace-nowrap">{{ ev.created_at }}</td>
+                <td class="py-2 px-3 font-mono font-bold text-white">{{ ev.ip_address }}</td>
+                <td class="py-2 px-3">{{ ev.country_code or '—' }}</td>
+                <td class="py-2 px-3 font-mono text-zinc-300">{{ ev.request_path }}</td>
+                <td class="py-2 px-3 text-red-400 font-semibold">{{ ev.reason }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+      </div>
     </div>
     {% endif %}
 
-  </main>
+    <!-- ================================================================= -->
+    <!-- TAB 10: ADMIN USERS & ACCESS CONTROL                              -->
+    <!-- ================================================================= -->
+    {% if active_tab == 'users' %}
+    <div class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-xs">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#CE1E36]">Access Control</span>
+          <h2 class="font-display text-3xl text-slate-900 dark:text-white">ADMIN USERS &amp; PERMISSIONS ({{ admin_users|length }})</h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">Create administrator accounts, reset passwords, or disable unused logins. Staff can sign in using either their email or username.</p>
+        </div>
+        <button type="button" onclick="document.getElementById('new-user-panel').classList.toggle('hidden')"
+          class="bg-[#CE1E36] hover:bg-red-700 text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-xl shadow-xs transition shrink-0">
+          + Add Admin User
+        </button>
+      </div>
+
+      <!-- Add New Admin User Form -->
+      <div id="new-user-panel" class="hidden bg-white dark:bg-zinc-900 border-2 border-[#CE1E36]/50 rounded-2xl p-6 shadow-md">
+        <h3 class="font-display text-2xl text-slate-900 dark:text-white mb-4">CREATE NEW ADMIN USER</h3>
+        <form action="{{ admin_path }}/users/create" method="POST" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Display Name</label>
+            <input type="text" name="display_name" placeholder="e.g. Professor Sean" class="w-full rounded-xl px-3.5 py-2.5 text-sm border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Email Address *</label>
+            <input type="email" name="email" required placeholder="coach@stpetebjj.com" class="w-full rounded-xl px-3.5 py-2.5 text-sm border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Username (optional)</label>
+            <input type="text" name="username" placeholder="Defaults to email" class="w-full rounded-xl px-3.5 py-2.5 text-sm border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Password (min 8 chars) *</label>
+            <input type="password" name="password" required minlength="8" placeholder="Strong password..." class="w-full rounded-xl px-3.5 py-2.5 text-sm border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white" />
+          </div>
+          <div class="flex gap-2">
+            <select name="role" class="w-28 rounded-xl px-3 py-2.5 text-sm border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white">
+              <option value="admin">Admin</option>
+              <option value="editor">Editor</option>
+            </select>
+            <button type="submit" class="flex-1 bg-[#CE1E36] hover:bg-red-700 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-xl transition">Create</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Existing Users List -->
+      <div class="space-y-4">
+        {% for u in admin_users %}
+        {% set is_self = (u.username|lower == current_admin_user|lower) %}
+        <div class="bg-white dark:bg-zinc-900 border {{ 'border-[#CE1E36]/40' if is_self else 'border-slate-200 dark:border-white/10' }} rounded-2xl p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 dark:border-white/10 pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-[#CE1E36]/15 text-[#CE1E36] font-extrabold text-sm flex items-center justify-center uppercase">
+                {{ (u.display_name or u.username)[:2] }}
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-slate-900 dark:text-white">{{ u.display_name or u.username }}</span>
+                  <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">({{ u.username }})</span>
+                  {% if is_self %}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-50 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30">You</span>
+                  {% endif %}
+                  {% if u.is_active %}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">Active</span>
+                  {% else %}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-slate-100 dark:bg-zinc-800 text-slate-500 dark:text-zinc-400 border border-slate-200 dark:border-white/10">Disabled</span>
+                  {% endif %}
+                </div>
+                <div class="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">
+                  Role: <strong class="uppercase">{{ u.role or 'admin' }}</strong> &bull;
+                  Last login: {{ u.last_login_at or 'Never' }} &bull;
+                  Failed attempts: {{ u.failed_attempts or 0 }}
+                </div>
+              </div>
+            </div>
+
+            {% if not is_self %}
+            <form action="{{ admin_path }}/users/delete" method="POST" onsubmit="return confirm('Permanently delete admin user {{ u.username }}?');">
+              <input type="hidden" name="user_id" value="{{ u.id }}" />
+              <button type="submit" class="text-xs font-bold uppercase px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 dark:bg-red-500/10 dark:hover:bg-red-500/20 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/20 transition">
+                Delete User
+              </button>
+            </form>
+            {% endif %}
+          </div>
+
+          <form action="{{ admin_path }}/users/update" method="POST" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <input type="hidden" name="user_id" value="{{ u.id }}" />
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Display Name</label>
+              <input type="text" name="display_name" value="{{ u.display_name or '' }}" placeholder="Full name" class="w-full rounded-xl px-3 py-2 text-xs border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Recovery / Login Email</label>
+              <input type="email" name="email" value="{{ u.email or '' }}" placeholder="email@domain.com" class="w-full rounded-xl px-3 py-2 text-xs border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Role</label>
+              <select name="role" class="w-full rounded-xl px-3 py-2 text-xs border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white">
+                <option value="admin" {% if (u.role or 'admin') == 'admin' %}selected{% endif %}>Admin (Full Access)</option>
+                <option value="editor" {% if u.role == 'editor' %}selected{% endif %}>Editor</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Account Status</label>
+              <select name="is_active" class="w-full rounded-xl px-3 py-2 text-xs border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white">
+                <option value="1" {% if u.is_active %}selected{% endif %}>Active</option>
+                <option value="0" {% if not u.is_active %}selected{% endif %} {% if is_self %}disabled{% endif %}>Disabled</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Reset Password (optional)</label>
+              <input type="password" name="new_password" minlength="8" placeholder="Leave blank to keep" class="w-full rounded-xl px-3 py-2 text-xs border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <button type="submit" class="w-full bg-[#CE1E36] hover:bg-red-700 text-white font-bold text-xs uppercase px-4 py-2 rounded-xl transition">
+                Save User
+              </button>
+            </div>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- ================================================================= -->
+    <!-- TAB 11: MEDIA LIBRARY (Drag & Drop Upload + Browse + Copy URL)    -->
+    <!-- ================================================================= -->
+    {% if active_tab == 'media' %}
+    <div class="space-y-6">
+      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-xs space-y-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#CE1E36]">Asset Manager</span>
+          <h2 class="font-display text-3xl text-slate-900 dark:text-white">MEDIA LIBRARY ({{ uploaded_files|length }} ADMIN UPLOADS)</h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400">Drag &amp; drop photos or PDFs below to upload immediately. Click <strong>Copy URL</strong> on any asset to paste it into pages, posts, or galleries.</p>
+        </div>
+
+        <div id="media-bulk-dropzone"
+          class="border-2 border-dashed border-slate-300 dark:border-white/20 rounded-2xl p-8 text-center cursor-pointer hover:border-[#CE1E36] transition bg-slate-50 dark:bg-zinc-950/60">
+          <svg class="w-10 h-10 mx-auto text-[#CE1E36] mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+          <p class="text-sm font-bold text-slate-800 dark:text-white">Drag &amp; drop images or PDFs here, or <span class="text-[#CE1E36] underline">click to browse</span></p>
+          <p id="media-bulk-status" class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Supports JPG, PNG, WEBP, GIF, SVG, PDF (multiple files allowed)</p>
+          <input id="media-bulk-input" type="file" multiple accept="image/*,.pdf" class="hidden" />
+        </div>
+      </div>
+
+      {% if not uploaded_files %}
+      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-10 text-center text-sm text-slate-500 dark:text-zinc-400">
+        No files uploaded to the admin library yet. Drag &amp; drop a photo or PDF above to get started.
+      </div>
+      {% else %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {% for f in uploaded_files %}
+        <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-xs flex flex-col">
+          <div class="h-40 bg-slate-100 dark:bg-zinc-950 flex items-center justify-center overflow-hidden border-b border-slate-200 dark:border-white/10">
+            {% if f.is_image %}
+            <img src="{{ f.url }}" alt="{{ f.filename }}" class="w-full h-full object-cover" loading="lazy" />
+            {% else %}
+            <div class="text-center p-4">
+              <div class="text-3xl mb-1">📄</div>
+              <div class="text-[11px] font-bold uppercase text-slate-500 dark:text-zinc-400">Document / PDF</div>
+            </div>
+            {% endif %}
+          </div>
+          <div class="p-3.5 space-y-2.5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-slate-900 dark:text-white truncate" title="{{ f.filename }}">{{ f.filename }}</div>
+              <div class="text-[11px] text-slate-500 dark:text-zinc-400">{{ f.size_kb }} KB &bull; {{ f.modified }}</div>
+            </div>
+            <div class="flex items-center gap-1.5 pt-1">
+              <button type="button" onclick="copyMediaUrl('{{ f.url }}', this)"
+                class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-[#CE1E36] hover:text-white dark:bg-white/10 dark:hover:bg-[#CE1E36] text-slate-800 dark:text-white text-[11px] font-bold transition">
+                Copy URL
+              </button>
+              <a href="{{ f.url }}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-zinc-200 text-[11px] font-bold">Open</a>
+              <form action="{{ admin_path }}/media/delete" method="POST" onsubmit="return confirm('Delete {{ f.filename }} permanently?');">
+                <input type="hidden" name="filename" value="{{ f.filename }}" />
+                <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400 text-[11px] font-bold">✕</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- ================================================================= -->
+    <!-- TAB 12: URL REDIRECTS & SEO MANAGER                               -->
+    <!-- ================================================================= -->
+    {% if active_tab == 'redirects' %}
+    <div class="space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs">
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400">Indexing Mode</div>
+          <div class="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">
+            {{ 'Staging (Noindex Active)' if staging_noindex else 'Live Public SEO' }}
+          </div>
+          <a href="/robots.txt" target="_blank" class="inline-block mt-2 text-xs font-bold text-[#CE1E36] hover:underline">Inspect /robots.txt &rarr;</a>
+        </div>
+        <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs">
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400">XML &amp; HTML Sitemaps</div>
+          <div class="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">Auto-Generated</div>
+          <div class="mt-2 flex gap-3 text-xs font-bold">
+            <a href="/sitemap.xml" target="_blank" class="text-[#CE1E36] hover:underline">/sitemap.xml &rarr;</a>
+            <a href="/sitemap" target="_blank" class="text-slate-600 dark:text-zinc-300 hover:underline">/sitemap &rarr;</a>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-xs">
+          <div class="text-[11px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-zinc-400">Active Legacy Redirects</div>
+          <div class="mt-1 text-lg font-extrabold text-slate-900 dark:text-white">{{ legacy_redirects|length }} Rules</div>
+          <p class="mt-2 text-xs text-slate-500 dark:text-zinc-400">Preserves old WordPress URLs &amp; SEO equity.</p>
+        </div>
+      </div>
+
+      <!-- Add / Update Redirect Form -->
+      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl p-6 shadow-xs space-y-4">
+        <h2 class="font-display text-2xl text-slate-900 dark:text-white">ADD OR UPDATE URL REDIRECT</h2>
+        <form action="{{ admin_path }}/redirects/save" method="POST" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-4">
+            <label class="block text-xs font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Old Path *</label>
+            <input type="text" name="old_path" required placeholder="/old-page-url" class="w-full rounded-xl px-3.5 py-2.5 text-sm border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white font-mono" />
+          </div>
+          <div class="md:col-span-5">
+            <label class="block text-xs font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Destination Path or URL *</label>
+            <input type="text" name="new_path" required placeholder="/contact" class="w-full rounded-xl px-3.5 py-2.5 text-sm border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white font-mono" />
+          </div>
+          <div class="md:col-span-1">
+            <label class="block text-xs font-bold uppercase text-slate-500 dark:text-zinc-400 mb-1">Code</label>
+            <select name="http_status" class="w-full rounded-xl px-2.5 py-2.5 text-sm border border-slate-300 dark:border-white/15 bg-white dark:bg-zinc-950 text-slate-900 dark:text-white">
+              <option value="301" selected>301</option>
+              <option value="302">302</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="w-full bg-[#CE1E36] hover:bg-red-700 text-white font-bold text-xs uppercase px-4 py-2.5 rounded-xl transition">Save Redirect</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Redirects Table -->
+      <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-xs">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-50 dark:bg-zinc-950/60 border-b border-slate-200 dark:border-white/10 text-slate-500 dark:text-zinc-400 uppercase text-[10px]">
+              <tr>
+                <th class="py-3 px-4">Old Path</th>
+                <th class="py-3 px-4">Destination</th>
+                <th class="py-3 px-4">HTTP</th>
+                <th class="py-3 px-4">Hits</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-white/5">
+              {% for r in legacy_redirects %}
+              <tr class="hover:bg-slate-50 dark:hover:bg-white/5">
+                <td class="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">{{ r.old_path }}</td>
+                <td class="py-3 px-4 font-mono text-[#CE1E36]">{{ r.new_path }}</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-white/10 font-mono text-[10px] font-bold">{{ r.http_status }}</span></td>
+                <td class="py-3 px-4 font-bold text-slate-700 dark:text-zinc-300">{{ r.hit_count }}</td>
+                <td class="py-3 px-4 text-right">
+                  <form action="{{ admin_path }}/redirects/delete" method="POST" class="inline" onsubmit="return confirm('Delete redirect {{ r.old_path }}?');">
+                    <input type="hidden" name="redirect_id" value="{{ r.id }}" />
+                    <button type="submit" class="text-xs font-bold text-red-600 dark:text-red-400 hover:underline">Delete</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+      </main>
+    </div>
+  </div>
 
   <!-- ================================================================= -->
-  <!-- SCRIPTS: Quill Rich Text, Drag & Drop Uploader, AI Model Fetcher   -->
+  <!-- SCRIPTS: Theme Toggle, Sidebar, Quill, Drag & Drop, AI Fetcher    -->
   <!-- ================================================================= -->
   <script>
     const ADMIN_PATH = {{ admin_path|tojson }};
+
+    // 0. Theme Toggle (Light Mode Default) & Mobile Sidebar
+    function toggleAdminTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('spb_admin_theme', isDark ? 'dark' : 'light');
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      if (!sidebar || !backdrop) return;
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function copyMediaUrl(url, btn) {
+      const full = window.location.origin + url;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      }
+    }
+
+    // Bulk Media Library Uploader
+    (function () {
+      const zone = document.getElementById('media-bulk-dropzone');
+      const input = document.getElementById('media-bulk-input');
+      const statusEl = document.getElementById('media-bulk-status');
+      if (!zone || !input) return;
+
+      async function handleFiles(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        statusEl.textContent = 'Uploading ' + files.length + ' file(s)...';
+        let okCount = 0;
+        for (const f of files) {
+          const fd = new FormData();
+          fd.append('file', f);
+          try {
+            const res = await fetch(ADMIN_PATH + '/upload', { method: 'POST', body: fd });
+            const data = await res.json();
+            if (data.ok) okCount++;
+          } catch (e) {}
+        }
+        statusEl.textContent = '✓ Uploaded ' + okCount + ' of ' + files.length + ' file(s). Refreshing library...';
+        window.location.href = ADMIN_PATH + '?tab=media&msg=' + encodeURIComponent('Uploaded ' + okCount + ' file(s) to Media Library');
+      }
+
+      zone.addEventListener('click', () => input.click());
+      zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dropzone-active'); });
+      zone.addEventListener('dragleave', () => zone.classList.remove('dropzone-active'));
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('dropzone-active');
+        handleFiles(e.dataTransfer?.files);
+      });
+      input.addEventListener('change', () => handleFiles(input.files));
+    })();
 
     // 1. Initialize Quill Rich Text Editors
     document.querySelectorAll('.richtext-wrapper').forEach((wrapper) => {

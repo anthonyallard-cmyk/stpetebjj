@@ -5,10 +5,11 @@ import secrets
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
+from urllib.parse import quote_plus
 from fastapi import APIRouter, Request, Form, UploadFile, File
 from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
-from app.config import settings, TEMPLATES_DIR, BACKUPS_DIR, UPLOADS_DIR
+from app.config import settings, TEMPLATES_DIR, BACKUPS_DIR, UPLOADS_DIR, DB_PATH
 from app.database import db_cursor, get_site_settings, update_site_setting, get_social_links
 from app.services.backup_service import create_backup_archive, list_backups
 from app.services.ai_chat import fetch_compatible_models, PROVIDER_LABELS, PROVIDER_MODELS_CATALOG
@@ -107,15 +108,18 @@ async def admin_login_submit(
         if user:
             fails = int(user["failed_attempts"] or 0) + 1
             cur.execute("UPDATE users SET failed_attempts = ? WHERE id = ?", (fails, user["id"]))
-            cur.execute(
-                "INSERT INTO security_events (ip_address, country_code, path, reason) VALUES (?, 'US', ?, ?)",
-                (ip_addr, f"{ADMIN_BASE}/login", f"Failed Admin Login Attempt #{fails} for '{username.strip()}'"),
-            )
+            try:
+                cur.execute(
+                    "INSERT INTO security_events (ip_address, country_code, request_path, reason, user_agent) VALUES (?, 'US', ?, ?, ?)",
+                    (ip_addr, f"{ADMIN_BASE}/login", f"Failed Admin Login Attempt #{fails} for '{ident}'", request.headers.get("user-agent", "")[:200]),
+                )
+            except Exception:
+                pass
             if fails >= 5 and fails % 5 == 0:
                 send_admin_security_alert_email(
                     event_title=f"{fails} Failed Admin Login Attempts",
                     ip_address=ip_addr,
-                    details=f"{fails} consecutive failed login attempts for admin user '{username.strip()}'.",
+                    details=f"{fails} consecutive failed login attempts for admin user '{ident}'.",
                 )
 
     return templates.TemplateResponse(
@@ -303,7 +307,7 @@ async def admin_upload_file(request: Request, file: UploadFile = File(...)):
 # MAIN ADMIN DASHBOARD
 # =====================================================================
 @router.get(ADMIN_BASE, response_class=HTMLResponse)
-async def admin_dashboard(request: Request, tab: str = "instructors", msg: str = "", status_filter: str = "all"):
+async def admin_dashboard(request: Request, tab: str = "overview", msg: str = "", status_filter: str = "all"):
     if not is_authenticated(request):
         return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
 
@@ -369,21 +373,35 @@ async def admin_dashboard(request: Request, tab: str = "instructors", msg: str =
             cur.execute("SELECT role, content, flagged, created_at FROM ai_chat_messages WHERE session_id = ? ORDER BY id ASC", (s["session_id"],))
             s["messages"] = [dict(m) for m in cur.fetchall()]
 
+        cur.execute(
+            "SELECT id, username, email, display_name, role, is_active, failed_attempts, last_login_at, created_at "
+            "FROM users ORDER BY is_active DESC, id ASC"
+        )
+        admin_users = [dict(r) for r in cur.fetchall()]
+
+        cur.execute("SELECT * FROM legacy_redirects ORDER BY hit_count DESC, id ASC")
+        legacy_redirects = [dict(r) for r in cur.fetchall()]
+
     # List recent uploaded files in /wp-content/uploads/admin
     admin_upload_dir = UPLOADS_DIR / "admin"
     admin_upload_dir.mkdir(parents=True, exist_ok=True)
     uploaded_files = []
-    for p in sorted(admin_upload_dir.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True)[:40]:
+    for p in sorted(admin_upload_dir.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True)[:100]:
         if p.is_file():
+            ext = p.suffix.lower()
             uploaded_files.append({
                 "filename": p.name,
                 "url": f"/wp-content/uploads/admin/{p.name}",
                 "size_kb": round(p.stat().st_size / 1024, 1),
+                "is_image": ext in {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".ico"},
+                "modified": datetime.fromtimestamp(p.stat().st_mtime).strftime("%Y-%m-%d %H:%M"),
             })
 
     backups = list_backups()
     current_ai_provider = (site.get("ai_provider") or "gemini").strip().lower()
     ai_initial_models = PROVIDER_MODELS_CATALOG.get(current_ai_provider, PROVIDER_MODELS_CATALOG["gemini"])
+    current_admin_user = request.session.get("admin_user") or "admin"
+    db_size_kb = round(DB_PATH.stat().st_size / 1024, 1) if DB_PATH.exists() else 0
 
     return templates.TemplateResponse(
         request,
@@ -418,6 +436,12 @@ async def admin_dashboard(request: Request, tab: str = "instructors", msg: str =
             "ai_models_catalog": PROVIDER_MODELS_CATALOG,
             "ai_initial_models": ai_initial_models,
             "email_scenarios": EMAIL_SCENARIO_CATALOG,
+            "admin_users": admin_users,
+            "legacy_redirects": legacy_redirects,
+            "current_admin_user": current_admin_user,
+            "db_size_kb": db_size_kb,
+            "staging_noindex": settings.STAGING_NOINDEX,
+            "base_url": settings.BASE_URL,
         },
     )
 
@@ -1343,4 +1367,204 @@ async def admin_delete_ai_session(request: Request, session_id: str = Form(...))
         cur.execute("DELETE FROM ai_chat_messages WHERE session_id = ?", (session_id,))
         cur.execute("DELETE FROM ai_chat_sessions WHERE session_id = ?", (session_id,))
     return RedirectResponse(url=f"{ADMIN_BASE}?tab=ai-agent&msg=Chat+Session+Deleted", status_code=302)
+
+
+# =====================================================================
+# ADMIN USERS MANAGEMENT CRUD
+# =====================================================================
+@router.post(f"{ADMIN_BASE}/users/create")
+async def admin_create_user(
+    request: Request,
+    display_name: str = Form(""),
+    email: str = Form(...),
+    username: str = Form(""),
+    role: str = Form("admin"),
+    password: str = Form(...),
+):
+    if not is_authenticated(request):
+        return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
+
+    clean_email = email.strip().lower()
+    clean_username = (username.strip() or clean_email).strip()
+    clean_role = role.strip().lower() if role.strip().lower() in ("admin", "editor") else "admin"
+    if not clean_username or len(password.strip()) < 8:
+        return RedirectResponse(
+            url=f"{ADMIN_BASE}?tab=users&msg={quote_plus('Error: Username/email required and password must be at least 8 characters.')}",
+            status_code=302,
+        )
+
+    pw_hash = hash_password(password.strip())
+    try:
+        with db_cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO users (username, email, display_name, password_hash, role, is_active, failed_attempts)
+                VALUES (?, ?, ?, ?, ?, 1, 0)
+                """,
+                (clean_username, clean_email, display_name.strip(), pw_hash, clean_role),
+            )
+    except Exception:
+        return RedirectResponse(
+            url=f"{ADMIN_BASE}?tab=users&msg={quote_plus('Error: A user with that username already exists.')}",
+            status_code=302,
+        )
+
+    return RedirectResponse(
+        url=f"{ADMIN_BASE}?tab=users&msg={quote_plus(f'Admin user {clean_username} created successfully.')}",
+        status_code=302,
+    )
+
+
+@router.post(f"{ADMIN_BASE}/users/update")
+async def admin_update_user(
+    request: Request,
+    user_id: int = Form(...),
+    display_name: str = Form(""),
+    email: str = Form(""),
+    role: str = Form("admin"),
+    is_active: str = Form("1"),
+    new_password: str = Form(""),
+):
+    if not is_authenticated(request):
+        return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
+
+    current_user = (request.session.get("admin_user") or "").lower()
+    active_int = 1 if is_active == "1" else 0
+    clean_role = role.strip().lower() if role.strip().lower() in ("admin", "editor") else "admin"
+
+    with db_cursor() as cur:
+        cur.execute("SELECT id, username FROM users WHERE id = ?", (user_id,))
+        target = cur.fetchone()
+        if not target:
+            return RedirectResponse(url=f"{ADMIN_BASE}?tab=users&msg=User+not+found", status_code=302)
+
+        # Prevent disabling your own active session
+        if target["username"].lower() == current_user and active_int == 0:
+            return RedirectResponse(
+                url=f"{ADMIN_BASE}?tab=users&msg={quote_plus('Error: You cannot disable your own currently signed-in account.')}",
+                status_code=302,
+            )
+
+        if new_password.strip():
+            if len(new_password.strip()) < 8:
+                return RedirectResponse(
+                    url=f"{ADMIN_BASE}?tab=users&msg={quote_plus('Error: New password must be at least 8 characters.')}",
+                    status_code=302,
+                )
+            cur.execute(
+                """
+                UPDATE users
+                SET display_name = ?, email = ?, role = ?, is_active = ?, password_hash = ?, failed_attempts = 0
+                WHERE id = ?
+                """,
+                (display_name.strip(), email.strip().lower(), clean_role, active_int, hash_password(new_password.strip()), user_id),
+            )
+        else:
+            cur.execute(
+                """
+                UPDATE users
+                SET display_name = ?, email = ?, role = ?, is_active = ?
+                WHERE id = ?
+                """,
+                (display_name.strip(), email.strip().lower(), clean_role, active_int, user_id),
+            )
+
+    uname = target["username"]
+    return RedirectResponse(
+        url=f"{ADMIN_BASE}?tab=users&msg={quote_plus(f'Updated user {uname}.')}",
+        status_code=302,
+    )
+
+
+@router.post(f"{ADMIN_BASE}/users/delete")
+async def admin_delete_user(request: Request, user_id: int = Form(...)):
+    if not is_authenticated(request):
+        return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
+
+    current_user = (request.session.get("admin_user") or "").lower()
+    with db_cursor() as cur:
+        cur.execute("SELECT id, username, is_active FROM users WHERE id = ?", (user_id,))
+        target = cur.fetchone()
+        if not target:
+            return RedirectResponse(url=f"{ADMIN_BASE}?tab=users&msg=User+not+found", status_code=302)
+        if target["username"].lower() == current_user:
+            return RedirectResponse(
+                url=f"{ADMIN_BASE}?tab=users&msg={quote_plus('Error: You cannot delete your own signed-in account.')}",
+                status_code=302,
+            )
+        cur.execute("SELECT COUNT(*) AS c FROM users WHERE is_active = 1 AND id != ?", (user_id,))
+        if cur.fetchone()["c"] < 1:
+            return RedirectResponse(
+                url=f"{ADMIN_BASE}?tab=users&msg={quote_plus('Error: At least one active admin user must remain.')}",
+                status_code=302,
+            )
+        cur.execute("DELETE FROM users WHERE id = ?", (user_id,))
+
+    uname = target["username"]
+    return RedirectResponse(
+        url=f"{ADMIN_BASE}?tab=users&msg={quote_plus(f'Deleted admin user {uname}.')}",
+        status_code=302,
+    )
+
+
+# =====================================================================
+# MEDIA LIBRARY MANAGEMENT
+# =====================================================================
+@router.post(f"{ADMIN_BASE}/media/delete")
+async def admin_delete_media(request: Request, filename: str = Form(...)):
+    if not is_authenticated(request):
+        return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
+    safe_name = Path(filename).name
+    target = UPLOADS_DIR / "admin" / safe_name
+    if target.exists() and target.is_file():
+        target.unlink()
+        return RedirectResponse(url=f"{ADMIN_BASE}?tab=media&msg={quote_plus(f'Deleted media file {safe_name}')}", status_code=302)
+    return RedirectResponse(url=f"{ADMIN_BASE}?tab=media&msg=File+not+found", status_code=302)
+
+
+# =====================================================================
+# URL REDIRECTS & SEO MANAGER
+# =====================================================================
+@router.post(f"{ADMIN_BASE}/redirects/save")
+async def admin_save_redirect(
+    request: Request,
+    old_path: str = Form(...),
+    new_path: str = Form(...),
+    http_status: int = Form(301),
+):
+    if not is_authenticated(request):
+        return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
+    old_clean = "/" + old_path.strip().lstrip("/")
+    new_clean = new_path.strip()
+    if not new_clean.startswith(("http://", "https://", "/")):
+        new_clean = "/" + new_clean
+    code = 302 if int(http_status) == 302 else 301
+    with db_cursor() as cur:
+        cur.execute(
+            """
+            INSERT INTO legacy_redirects (old_path, new_path, http_status, hit_count)
+            VALUES (?, ?, ?, 0)
+            ON CONFLICT(old_path) DO UPDATE SET new_path = excluded.new_path, http_status = excluded.http_status
+            """,
+            (old_clean, new_clean, code),
+        )
+    return RedirectResponse(url=f"{ADMIN_BASE}?tab=redirects&msg={quote_plus(f'Saved {code} redirect {old_clean} → {new_clean}')}", status_code=302)
+
+
+@router.post(f"{ADMIN_BASE}/redirects/delete")
+async def admin_delete_redirect(request: Request, redirect_id: int = Form(...)):
+    if not is_authenticated(request):
+        return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
+    with db_cursor() as cur:
+        cur.execute("DELETE FROM legacy_redirects WHERE id = ?", (redirect_id,))
+    return RedirectResponse(url=f"{ADMIN_BASE}?tab=redirects&msg=Redirect+Deleted", status_code=302)
+
+
+@router.post(f"{ADMIN_BASE}/security/clear-logs")
+async def admin_clear_security_logs(request: Request):
+    if not is_authenticated(request):
+        return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
+    with db_cursor() as cur:
+        cur.execute("DELETE FROM security_events")
+    return RedirectResponse(url=f"{ADMIN_BASE}?tab=security&msg=Security+Event+Logs+Cleared", status_code=302)
 

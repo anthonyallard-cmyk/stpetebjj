@@ -325,6 +325,7 @@ def ensure_cms_schema():
         user_cols = {row["name"] for row in cur.fetchall()}
         user_extra_cols = [
             ("email", "TEXT DEFAULT 'info@stpetebjj.com'"),
+            ("display_name", "TEXT DEFAULT ''"),
             ("reset_token", "TEXT DEFAULT ''"),
             ("reset_expires_at", "TEXT DEFAULT ''"),
             ("failed_attempts", "INTEGER DEFAULT 0"),

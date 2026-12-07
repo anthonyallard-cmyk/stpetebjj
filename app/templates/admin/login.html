@@ -1,18 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Admin Console — St. Pete Brazilian Jiu-Jitsu</title>
+    <script>
+        if (localStorage.getItem('spb_admin_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
 </head>
-<body class="bg-[#09090B] text-white min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md rounded-3xl bg-[#131317] border border-white/10 p-8 shadow-2xl space-y-6">
+<body class="bg-[#F4F6F9] dark:bg-[#09090B] text-slate-900 dark:text-white min-h-screen flex items-center justify-center p-4 transition-colors">
+    <button type="button" onclick="const d=document.documentElement.classList.toggle('dark');localStorage.setItem('spb_admin_theme',d?'dark':'light');"
+            title="Toggle Light / Dark Mode"
+            class="fixed top-4 right-4 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-white/10 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 shadow-xs hover:bg-slate-50 dark:hover:bg-zinc-800 transition">
+        <span class="dark:hidden">🌙 Dark</span>
+        <span class="hidden dark:inline">☀️ Light</span>
+    </button>
+
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-[#131317] border border-slate-200 dark:border-white/10 p-8 shadow-xl space-y-6">
         <div class="text-center space-y-2">
-            <img src="/static/images/logo-circle.png" alt="St. Pete BJJ" class="w-20 h-20 mx-auto rounded-full border border-[#CE1E36]">
-            <h1 class="font-bold text-2xl">St. Pete BJJ Admin Console</h1>
-            <p class="text-xs text-zinc-400">
+            <div class="w-20 h-20 mx-auto rounded-full bg-white p-1 border-2 border-[#CE1E36] shadow-sm flex items-center justify-center">
+                <img src="/static/images/logo-medallion.png" alt="St. Pete BJJ" class="w-full h-full object-contain rounded-full">
+            </div>
+            <h1 class="font-extrabold text-2xl text-slate-900 dark:text-white">St. Pete BJJ Admin Console</h1>
+            <p class="text-xs text-slate-500 dark:text-zinc-400">
                 {% if mode == 'forgot' %}
                 Admin Password Recovery via Plesk SMTP
                 {% elif mode == 'reset' %}
@@ -24,13 +41,13 @@
         </div>
 
         {% if error %}
-        <div class="p-3.5 rounded-xl bg-red-950/90 border border-red-500/40 text-red-200 text-xs font-medium text-center">
+        <div class="p-3.5 rounded-xl bg-red-50 dark:bg-red-950/90 border border-red-200 dark:border-red-500/40 text-red-700 dark:text-red-200 text-xs font-semibold text-center">
             {{ error }}
         </div>
         {% endif %}
 
         {% if msg %}
-        <div class="p-3.5 rounded-xl bg-emerald-950/90 border border-emerald-500/40 text-emerald-200 text-xs font-medium text-center">
+        <div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/90 border border-emerald-200 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-200 text-xs font-semibold text-center">
             {{ msg }}
         </div>
         {% endif %}
@@ -38,15 +55,15 @@
         {% if mode == 'forgot' %}
         <form action="{{ admin_path }}/forgot-password" method="post" class="space-y-4">
             <div>
-                <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1">Admin Email or Username</label>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">Admin Email or Username</label>
                 <input type="text" name="identifier" required placeholder="info@stpetebjj.com"
-                       class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white focus:border-[#CE1E36] focus:outline-none">
+                       class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:border-[#CE1E36] focus:outline-none">
             </div>
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#CE1E36] hover:bg-[#b0162b] font-bold text-sm uppercase tracking-wider transition">
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#CE1E36] hover:bg-[#b0162b] text-white font-bold text-sm uppercase tracking-wider shadow-sm transition">
                 Send Branded Reset Email
             </button>
             <div class="text-center pt-1">
-                <a href="{{ admin_path }}/login" class="text-xs text-zinc-400 hover:text-white">&larr; Back to Admin Login</a>
+                <a href="{{ admin_path }}/login" class="text-xs text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white">&larr; Back to Admin Login</a>
             </div>
         </form>
 
@@ -54,16 +71,16 @@
         <form action="{{ admin_path }}/reset-password" method="post" class="space-y-4">
             <input type="hidden" name="token" value="{{ token }}">
             <div>
-                <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1">New Password (min 8 characters)</label>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">New Password (min 8 characters)</label>
                 <input type="password" name="new_password" required minlength="8" placeholder="••••••••••••"
-                       class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white focus:border-[#CE1E36] focus:outline-none">
+                       class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:border-[#CE1E36] focus:outline-none">
             </div>
             <div>
-                <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1">Confirm New Password</label>
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">Confirm New Password</label>
                 <input type="password" name="confirm_password" required minlength="8" placeholder="••••••••••••"
-                       class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white focus:border-[#CE1E36] focus:outline-none">
+                       class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:border-[#CE1E36] focus:outline-none">
             </div>
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#CE1E36] hover:bg-[#b0162b] font-bold text-sm uppercase tracking-wider transition">
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#CE1E36] hover:bg-[#b0162b] text-white font-bold text-sm uppercase tracking-wider shadow-sm transition">
                 Save New Password
             </button>
         </form>
@@ -71,24 +88,26 @@
         {% else %}
         <form action="{{ admin_path }}/login" method="post" class="space-y-4">
             <div>
-                <label class="block text-xs uppercase tracking-wider text-zinc-400 mb-1">Email or Username</label>
-                <input type="text" name="username" required placeholder="info@stpetebjj.com" autocomplete="username" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white focus:border-[#CE1E36] focus:outline-none">
+                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">Email or Username</label>
+                <input type="text" name="username" required placeholder="info@stpetebjj.com" autocomplete="username"
+                       class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:border-[#CE1E36] focus:outline-none">
             </div>
             <div>
                 <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs uppercase tracking-wider text-zinc-400">Password</label>
-                    <a href="{{ admin_path }}/forgot-password" class="text-xs text-[#FF4D64] hover:underline font-medium">Forgot Password?</a>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">Password</label>
+                    <a href="{{ admin_path }}/forgot-password" class="text-xs text-[#CE1E36] dark:text-[#FF4D64] hover:underline font-semibold">Forgot Password?</a>
                 </div>
-                <input type="password" name="password" required placeholder="••••••••••••" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white focus:border-[#CE1E36] focus:outline-none">
+                <input type="password" name="password" required placeholder="••••••••••••" autocomplete="current-password"
+                       class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 border border-slate-300 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:border-[#CE1E36] focus:outline-none">
             </div>
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#CE1E36] hover:bg-[#b0162b] font-bold text-sm uppercase tracking-wider transition">
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-[#CE1E36] hover:bg-[#b0162b] text-white font-bold text-sm uppercase tracking-wider shadow-sm transition">
                 Sign In to Admin Console
             </button>
         </form>
         {% endif %}
 
-        <div class="text-center border-t border-white/10 pt-4">
-            <a href="/" class="text-xs text-zinc-500 hover:text-white">&larr; Return to Public Website</a>
+        <div class="text-center border-t border-slate-200 dark:border-white/10 pt-4">
+            <a href="/" class="text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white">&larr; Return to Public Website</a>
         </div>
     </div>
 </body>
