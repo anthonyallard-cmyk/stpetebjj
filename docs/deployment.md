@@ -53,11 +53,14 @@ ssh hostinger-vps "systemctl restart stpetebjj-web"
 ## 3. Deploying Updates from Windows
 
 ### Option A: Sync code over SSH (recommended — preserves server DB & uploads)
-From PowerShell on Windows (repo root `H:\site_conversions\stpetebjj-python`):
+From PowerShell on Windows (repo root `H:\site_conversions\stpetebjj-python`). Always archive to a temp file + `scp` (Windows PowerShell 5.1 corrupts raw binary pipes):
 
 ```powershell
-# Pack only code & static assets (excludes data/stpetebjj.db, .env, .git, venv, backups, admin uploads)
-tar --exclude=".git" --exclude=".env" --exclude="venv" --exclude=".venv" --exclude="__pycache__" --exclude="backups/*" --exclude="data/stpetebjj.db*" --exclude="static/uploads/admin/*" -cf - . | ssh hostinger-vps "tar -xf - --no-same-owner -C /var/www/vhosts/tampabusinesswebsites.com/stpetebjj.tampabusinesswebsites.com && bash /var/www/vhosts/tampabusinesswebsites.com/stpetebjj.tampabusinesswebsites.com/scripts/deploy.sh"
+$tar = "$env:TEMP\stpetebjj-update.tar.gz"
+tar --exclude=".git" --exclude=".env" --exclude="venv" --exclude=".venv" --exclude="__pycache__" --exclude="backups/*" --exclude="data/stpetebjj.db*" --exclude="static/uploads/admin/*" -czf $tar .
+scp $tar hostinger-vps:/tmp/stpetebjj-update.tar.gz
+Remove-Item $tar -Force
+ssh hostinger-vps "tar -xzf /tmp/stpetebjj-update.tar.gz --no-same-owner -C /var/www/vhosts/tampabusinesswebsites.com/stpetebjj.tampabusinesswebsites.com && rm -f /tmp/stpetebjj-update.tar.gz && bash /var/www/vhosts/tampabusinesswebsites.com/stpetebjj.tampabusinesswebsites.com/scripts/deploy.sh"
 ```
 
 ### Option B: Run `scripts/deploy.sh` directly on the VPS
