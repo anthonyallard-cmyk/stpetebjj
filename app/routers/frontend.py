@@ -304,6 +304,21 @@ async def news_archive_page(
     return templates.TemplateResponse(request, "news.html", ctx)
 
 
+@router.get("/free-class", response_class=HTMLResponse)
+async def free_class_page(request: Request):
+    ctx = get_common_context(request)
+    ctx.update({
+        "meta_title": "Book Your Free Intro Class & Electronic Waiver | St. Pete Brazilian Jiu-Jitsu",
+        "meta_description": "Reserve your 100% free introductory Brazilian Jiu-Jitsu class in St. Petersburg, FL and sign your electronic waiver online through ZenPlanner. Free loaner Gi provided!",
+    })
+    return templates.TemplateResponse(request, "free_class.html", ctx)
+
+
+@router.get("/free-trial")
+async def free_trial_redirect():
+    return RedirectResponse(url="/free-class", status_code=301)
+
+
 @router.get("/contact", response_class=HTMLResponse)
 async def contact_page(request: Request):
     ctx = get_common_context(request)

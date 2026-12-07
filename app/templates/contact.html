@@ -44,10 +44,27 @@
 </section>
 
 <!-- Balanced 2 Rows x 2 Columns Grid:
-     Row 1: [1] Contact Information & Map   | [2] Book Free Class or Send Message
-     Row 2: [3] ZenPlanner Free Trial Portal | [4] Frequently Asked Questions -->
+     Row 1: [1] Contact Information & Map          | [2] General Questions, Visitors & Privates Form
+     Row 2: [3] Book Free Intro Class (ZenPlanner) | [4] Frequently Asked Questions -->
 <section id="free-trial" class="py-16 bg-[#09090B] border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+        <!-- Prominent Free Intro Class Self-Signup Banner -->
+        <div class="rounded-3xl bg-gradient-to-r from-[#CE1E36] to-[#9B1225] p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div class="space-y-1.5 max-w-2xl">
+                <div class="text-[11px] font-mono-tech uppercase tracking-widest text-white/80 font-bold">Fastest Way to Start • Electronic Waiver Included</div>
+                <h2 class="font-display font-black text-2xl sm:text-3xl text-white">Want to Try a Free Intro Class? Sign Up Online in 60 Seconds!</h2>
+                <p class="text-sm text-white/90">
+                    No need to email or wait for a reply — pick your class on our live ZenPlanner schedule, sign your waiver electronically, and show up 10–15 minutes early.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+                <a href="/free-class" class="px-6 py-3.5 rounded-xl bg-white text-[#09090B] hover:bg-zinc-100 font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg transition">
+                    Book Free Class &amp; Sign Waiver &rarr;
+                </a>
+            </div>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
 
             <!-- ROW 1, COL 1: Contact Information & Academy Map -->
@@ -115,14 +132,14 @@
                 </div>
             </div>
 
-            <!-- ROW 1, COL 2: Direct Free Class & Inquiry Form (Protected by reCAPTCHA v3) -->
+            <!-- ROW 1, COL 2: General Inquiries, Visitors & Private Lessons Form -->
             <div class="bezel-card h-full">
                 <div class="bezel-card-inner p-6 sm:p-8 flex flex-col justify-between h-full space-y-5">
                     <div>
-                        <span class="px-2.5 py-1 rounded bg-[#CE1E36]/20 text-[#FF4D64] font-mono-tech text-[11px] font-bold uppercase">Instant Confirmation</span>
-                        <h2 class="font-display font-extrabold text-2xl text-white mt-2">Book Free Class or Send Message</h2>
+                        <span class="px-2.5 py-1 rounded bg-[#CE1E36]/20 text-[#FF4D64] font-mono-tech text-[11px] font-bold uppercase">Questions, Drop-Ins &amp; Privates</span>
+                        <h2 class="font-display font-extrabold text-2xl text-white mt-2">Send a Message</h2>
                         <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-                            Remember: for your first class, a clean loaner Gi uniform is provided at no charge!
+                            For free intro classes, please <a href="/free-class" class="text-[#CE1E36] font-bold underline">book directly online here</a>. Use this form for general questions, visiting drop-ins, or private lessons.
                         </p>
                     </div>
 
@@ -143,80 +160,63 @@
                             <input type="email" name="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white focus:border-[#CE1E36] focus:outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-mono-tech uppercase text-zinc-400 mb-1">Class / Inquiry Topic</label>
+                            <label class="block text-xs font-mono-tech uppercase text-zinc-400 mb-1">Inquiry Topic</label>
                             <select name="program_interest" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white focus:border-[#CE1E36] focus:outline-none">
-                                <option value="Free Introductory Class (Fundamentals)">Free Introductory Class (Fundamentals)</option>
-                                <option value="Juniors BJJ (Ages 12-18)">Juniors Fundamentals (Ages 12–18)</option>
-                                <option value="Advanced Gi / No-Gi BJJ">Advanced Gi / No-Gi Grappling</option>
+                                <option value="General Question">General Academy Question</option>
                                 <option value="Visitor Single Drop-In ($20)">Visitor Drop-In / BJJ Globetrotter</option>
-                                <option value="Private Instruction">Private Instruction Inquiry</option>
+                                <option value="Private Instruction">Private 1-on-1 Instruction Inquiry</option>
+                                <option value="Juniors BJJ (Ages 12-18)">Juniors Program Question (Ages 12–18)</option>
+                                <option value="Seminar / Academy Event">Seminar or Group Inquiry</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-mono-tech uppercase text-zinc-400 mb-1">Message / Preferred Class Day</label>
+                            <label class="block text-xs font-mono-tech uppercase text-zinc-400 mb-1">Message</label>
                             <textarea name="message" rows="4" placeholder="How can we help you?" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white focus:border-[#CE1E36] focus:outline-none"></textarea>
                         </div>
                         <button type="submit" class="btn-crimson w-full py-3.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider">
-                            Send Request &rarr;
+                            Send Message &rarr;
                         </button>
                         <div class="form-status-box hidden"></div>
                     </form>
                 </div>
             </div>
 
-            <!-- ROW 2, COL 1: ZenPlanner Free Trial Direct Widget (Preserved from Original /contact Page) -->
+            <!-- ROW 2, COL 1: Direct Link to Dedicated Full-Width ZenPlanner Free Class & E-Waiver Page -->
             <div class="bezel-card h-full">
-                <div class="bezel-card-inner p-6 sm:p-8 space-y-4 h-full">
-                    <div>
-                        <span class="px-2.5 py-1 rounded bg-[#CE1E36]/20 text-[#FF4D64] font-mono-tech text-[11px] font-bold uppercase">Live Class Selection</span>
-                        <h2 class="font-display font-extrabold text-2xl text-white mt-2">ZenPlanner Free Trial Portal</h2>
-                        <p class="text-xs sm:text-sm text-zinc-400 mt-1">
-                            Pick an upcoming Fundamentals, No-Gi, or Takedowns session directly from our live schedule:
-                        </p>
+                <div class="bezel-card-inner p-6 sm:p-8 flex flex-col justify-between space-y-6 h-full">
+                    <div class="space-y-4">
+                        <div>
+                            <span class="px-2.5 py-1 rounded bg-[#CE1E36]/20 text-[#FF4D64] font-mono-tech text-[11px] font-bold uppercase">Live Class Selection &amp; E-Waiver</span>
+                            <h2 class="font-display font-extrabold text-2xl text-white mt-2">Book Your Free Intro Class</h2>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1 leading-relaxed">
+                                Register directly through our live ZenPlanner Free Trial portal — your spot is reserved instantly and your electronic waiver is signed and stored automatically.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3 text-xs sm:text-sm text-zinc-300">
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                                <span class="w-6 h-6 rounded-lg bg-[#CE1E36] text-white font-display font-black text-xs flex items-center justify-center shrink-0">1</span>
+                                <span><strong class="text-white">Pick Your Class:</strong> Choose any upcoming Gi or No-Gi Fundamentals session.</span>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                                <span class="w-6 h-6 rounded-lg bg-[#CE1E36] text-white font-display font-black text-xs flex items-center justify-center shrink-0">2</span>
+                                <span><strong class="text-white">Sign Electronic Waiver:</strong> Complete the digital waiver right inside ZenPlanner.</span>
+                            </div>
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                                <span class="w-6 h-6 rounded-lg bg-[#CE1E36] text-white font-display font-black text-xs flex items-center justify-center shrink-0">3</span>
+                                <span><strong class="text-white">Free Loaner Gi Ready:</strong> Arrive 10–15 minutes early in athletic clothes.</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="zenplanner-shell">
-                        <div id="freetrial_39e9efab-01e0-43e6-8211-e2b1288fa494"></div>
-                        <script type="text/javascript">
-                        (function(win, doc, zenJSHost, src, module, partitionApiKey, widgetInstanceId) {
-                            win.zenplanner = win.zenplanner || {};
-                            win.zenplanner.directLoadArgs = win.zenplanner.directLoadArgs || [];
-                            var tryCount = 0, intervalId = null;
-                            function afterLoad() {
-                                if (win.zenplanner.directLoader !== undefined && window.zenplanner.directLoader !== null) {
-                                    clearInterval(intervalId);
-                                    for (var i = 0, l = win.zenplanner.directLoadArgs.length; i < l; i++) {
-                                        if (win.zenplanner.directLoadArgs[i].widgetInstanceId === widgetInstanceId) {
-                                            win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
-                                        }
-                                    }
-                                } else if (tryCount++ > 200) {
-                                    clearInterval(intervalId);
-                                }
-                            }
-                            if (win.zenplanner.directLoader === undefined || win.zenplanner.directLoader === null) {
-                                win.zenplanner.directLoadArgs.push({
-                                    module: module,
-                                    partitionApiKey: partitionApiKey,
-                                    widgetInstanceId: widgetInstanceId
-                                });
-                                var s = doc.createElement('script');
-                                s.async = 1;
-                                s.src = zenJSHost + '/' + src;
-                                doc.head.appendChild(s);
-                                intervalId = setInterval(afterLoad, 50);
-                            } else {
-                                win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
-                            }
-                        })(
-                            window,
-                            document,
-                            'https://studio.zenplanner.com',
-                            'zenplanner/studio/target/zp-widget-direct.js',
-                            'freetrial',
-                            'e5375747-e005-479f-bf4c-a6963ec54790',
-                            '39e9efab-01e0-43e6-8211-e2b1288fa494'
-                        );
-                        </script>
+
+                    <div class="space-y-3">
+                        <a href="/free-class" class="btn-crimson w-full py-4 rounded-xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider text-center block">
+                            Go to Free Class Signup &rarr;
+                        </a>
+                        <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener"
+                           class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-display font-bold text-xs uppercase tracking-wider text-white text-center block transition">
+                            Open ZenPlanner Full-Screen Portal &#8599;
+                        </a>
                     </div>
                 </div>
             </div>

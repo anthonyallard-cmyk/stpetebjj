@@ -77,7 +77,7 @@ PROVIDER_LABELS = {
 }
 
 ALLOWED_ACTIONS = {
-    "free_trial": {"type": "free_trial", "label": "Start 30-Day Free Trial", "url": "/contact#trial-form"},
+    "free_trial": {"type": "free_trial", "label": "Book Free Intro Class & Sign Waiver", "url": "/free-class"},
     "schedule": {"type": "schedule", "label": "View Class Schedule", "url": "/#schedule"},
     "pricing": {"type": "pricing", "label": "Memberships & Rates", "url": "/#memberships"},
     "instructors": {"type": "instructors", "label": "Meet the Professors", "url": "/st-pete-jiu-jitsu-professors"},

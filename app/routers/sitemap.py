@@ -28,7 +28,8 @@ def get_all_public_urls() -> list[dict]:
         {"loc": "/dt_team/professor-eduardo-veio-de-lima", "priority": "0.85", "changefreq": "monthly", "lastmod": today, "title": 'Professor Eduardo "Veio" de Lima — 6th Degree Black Belt'},
         {"loc": "/st-pete-bjj-photo-galleries", "priority": "0.85", "changefreq": "monthly", "lastmod": today, "title": "St. Pete BJJ — Photo Galleries"},
         {"loc": "/news", "priority": "0.85", "changefreq": "weekly", "lastmod": today, "title": "Mat Corner — Academy News & Belt Promotions"},
-        {"loc": "/contact", "priority": "0.90", "changefreq": "monthly", "lastmod": today, "title": "Contact St. Pete BJJ & Book Your Free Class"},
+        {"loc": "/contact", "priority": "0.90", "changefreq": "monthly", "lastmod": today, "title": "Contact St. Pete BJJ"},
+        {"loc": "/free-class", "priority": "0.95", "changefreq": "weekly", "lastmod": today, "title": "Book Your Free Intro Class & Electronic Waiver"},
         {"loc": "/qa", "priority": "0.80", "changefreq": "monthly", "lastmod": today, "title": "Frequently Asked Questions (FAQ)"},
         {"loc": "/sitemap", "priority": "0.60", "changefreq": "monthly", "lastmod": today, "title": "Sitemap"},
     ]

@@ -19,7 +19,7 @@
                 {{ program.short_desc }}
             </p>
             <div class="flex flex-wrap gap-4 pt-2">
-                <a href="/contact#free-trial" class="btn-crimson px-6 py-3.5 rounded-xl font-display font-bold text-sm uppercase tracking-wider">
+                <a href="/free-class" class="btn-crimson px-6 py-3.5 rounded-xl font-display font-bold text-sm uppercase tracking-wider">
                     Try Your First Class Free
                 </a>
                 <a href="/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2" class="px-6 py-3.5 rounded-xl bg-white text-[#09090B] font-display font-bold text-sm uppercase tracking-wider hover:bg-zinc-200 transition">
@@ -77,21 +77,23 @@
                     <div class="bezel-card-inner overflow-hidden">
                         <img src="{{ program.image }}" alt="{{ program.name }}" class="w-full h-64 object-cover">
                         <div class="p-6 space-y-4">
+                            <span class="px-2.5 py-1 rounded bg-[#CE1E36]/20 text-[#FF4D64] font-mono-tech text-[11px] font-bold uppercase">Instant Online Signup</span>
                             <h3 class="font-display font-extrabold text-xl text-white">Ready to Step on the Mats?</h3>
-                            <p class="text-sm text-zinc-400">
-                                Your first introductory class is 100% free and includes a clean loaner Gi uniform. No long-term contracts, ever.
+                            <p class="text-sm text-zinc-400 leading-relaxed">
+                                Reserve your 100% free introductory class and sign your electronic waiver online through ZenPlanner in under 60 seconds. A clean loaner Gi is provided at no charge — no long-term contracts, ever.
                             </p>
-                            <form class="bjj-inquiry-form space-y-3">
-                                <input type="text" name="website_url" class="hidden" tabindex="-1" autocomplete="off">
-                                <input type="hidden" name="program_interest" value="{{ program.name }}">
-                                <input type="text" name="name" required placeholder="Your Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white">
-                                <input type="tel" name="phone" required placeholder="Phone / Text Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white">
-                                <input type="email" name="email" required placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-white/15 text-sm text-white">
-                                <button type="submit" class="btn-crimson w-full py-3.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider">
+                            <div class="space-y-2.5 pt-1">
+                                <a href="/free-class" class="btn-crimson w-full py-3.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider text-center block">
                                     Book Free {{ program.name }} Session &rarr;
-                                </button>
-                                <div class="form-status-box hidden"></div>
-                            </form>
+                                </a>
+                                <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener"
+                                   class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-display font-bold text-xs uppercase tracking-wider text-white text-center block transition">
+                                    Open ZenPlanner Full-Screen &#8599;
+                                </a>
+                            </div>
+                            <div class="text-xs text-zinc-400 text-center pt-1">
+                                Questions? Text <a href="tel:17276194255" class="text-[#FF4D64] font-semibold hover:underline">(727) 619-4255</a> or <a href="/contact" class="underline hover:text-white">contact us</a>.
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -36,6 +36,7 @@ class Settings:
     ZENPLANNER_PARTITION_KEY: str = "e5375747-e005-479f-bf4c-a6963ec54790"
     ZENPLANNER_CALENDAR_ID: str = "6c9eb298-1fa2-455c-b545-e89677f1cd74"
     ZENPLANNER_FREETRIAL_ID: str = "39e9efab-01e0-43e6-8211-e2b1288fa494"
+    ZENPLANNER_FREETRIAL_PORTAL_URL: str = "https://stpetebjj.sites.zenplanner.com/freeTrial.cfm"
     ZENPLANNER_MEMBERSHIP_ID: str = "ca2040c1-5909-4d97-871e-9f13e6fdab19"
     ZENPLANNER_PORTAL_IFRAME: str = "https://stpetebjj.zenplanner.com/zenplanner/portal/sign-up-now.cfm?type=Membership&FRAME=true"
     ZENPLANNER_PORTAL_URL: str = "https://stpetebjj.zenplanner.com/zenplanner/portal/sign-up-now.cfm"

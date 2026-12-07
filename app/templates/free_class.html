@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Ensure the ZenPlanner Studio Direct iframe renders cleanly at full width without collapsing to 0x0 */
+    #freetrial_{{ settings.ZENPLANNER_FREETRIAL_ID }},
+    #freetrial_{{ settings.ZENPLANNER_FREETRIAL_ID }} iframe {
+        width: 100% !important;
+        min-height: 700px;
+        border: 0;
+        display: block;
+    }
+</style>
+
+<!-- 1. Hero Header -->
+<section class="relative pt-14 pb-12 bg-[#09090B] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-3xl">
+            <div class="flex items-center gap-3">
+                <span class="w-8 h-[2px] bg-[#CE1E36]"></span>
+                <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-[#FF4D64]">
+                    100% Free Introductory Class • Electronic Waiver Included
+                </span>
+            </div>
+            <h1 class="font-display font-black text-4xl sm:text-5xl text-white">
+                Book Your <span class="text-[#CE1E36]">Free Intro Class</span>
+            </h1>
+            <p class="text-zinc-300 text-base sm:text-lg leading-relaxed">
+                Pick an upcoming class directly on our live ZenPlanner schedule and sign your electronic waiver online in under 60 seconds — no emails or phone calls required.
+            </p>
+        </div>
+
+        <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener"
+           class="btn-crimson px-6 py-3.5 rounded-xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 shrink-0 self-start lg:self-end">
+            <span>Open Full-Screen Signup</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+    </div>
+</section>
+
+<!-- 2. Quick 3-Step Visual Strip -->
+<section class="py-8 bg-zinc-50 dark:bg-[#0D0D11] border-b border-zinc-200 dark:border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white dark:bg-[#131317] border border-zinc-200 dark:border-white/10 shadow-xs">
+                <span class="w-9 h-9 rounded-xl bg-[#CE1E36] text-white font-display font-black text-base flex items-center justify-center shrink-0">1</span>
+                <div>
+                    <div class="font-display font-bold text-sm text-[#09090B] dark:text-white">Pick Your Class Below</div>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Choose any Fundamentals Gi or No-Gi session that fits your schedule.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white dark:bg-[#131317] border border-zinc-200 dark:border-white/10 shadow-xs">
+                <span class="w-9 h-9 rounded-xl bg-[#CE1E36] text-white font-display font-black text-base flex items-center justify-center shrink-0">2</span>
+                <div>
+                    <div class="font-display font-bold text-sm text-[#09090B] dark:text-white">Sign Electronic Waiver</div>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">ZenPlanner automatically prompts you to sign &amp; stores your waiver digitally.</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white dark:bg-[#131317] border border-zinc-200 dark:border-white/10 shadow-xs">
+                <span class="w-9 h-9 rounded-xl bg-[#CE1E36] text-white font-display font-black text-base flex items-center justify-center shrink-0">3</span>
+                <div>
+                    <div class="font-display font-bold text-sm text-[#09090B] dark:text-white">Show Up 10–15 Min Early</div>
+                    <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5">Wear a t-shirt &amp; athletic shorts. We provide a clean loaner Gi for free!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Full-Width Framed ZenPlanner Free Trial & Electronic Waiver Widget -->
+<section class="py-12 bg-white dark:bg-[#09090B]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+        <div class="rounded-3xl bg-white dark:bg-[#131317] border border-zinc-200 dark:border-white/10 shadow-xl overflow-hidden">
+            <!-- Portal Top Bar -->
+            <div class="px-5 sm:px-7 py-4 bg-zinc-50 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="font-display font-extrabold text-sm sm:text-base text-[#09090B] dark:text-white">
+                        Live ZenPlanner Free Class &amp; Waiver Registration
+                    </span>
+                </div>
+                <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener"
+                   class="text-xs font-bold text-[#CE1E36] hover:underline inline-flex items-center gap-1">
+                    <span>Having trouble or on Safari? Open full-screen portal</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+            </div>
+
+            <!-- Framed ZenPlanner Widget Container (Always Clean Light Surface for ZenPlanner Form Readability) -->
+            <div class="relative bg-white p-4 sm:p-6 min-h-[700px]">
+                <div id="zp-loading-banner" class="flex flex-col items-center justify-center py-20 text-center space-y-3">
+                    <div class="w-9 h-9 border-4 border-zinc-200 border-t-[#CE1E36] rounded-full animate-spin"></div>
+                    <div class="text-sm font-semibold text-zinc-700">Loading live ZenPlanner class schedule &amp; waiver portal...</div>
+                    <p class="text-xs text-zinc-500 max-w-md">
+                        If your browser blocks embedded widgets, you can register directly in a new tab:
+                    </p>
+                    <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener"
+                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#CE1E36] text-white text-xs font-bold uppercase tracking-wider hover:bg-red-700 transition">
+                        Open ZenPlanner Free Class Portal &rarr;
+                    </a>
+                </div>
+
+                <div id="freetrial_{{ settings.ZENPLANNER_FREETRIAL_ID }}"></div>
+                <script type="text/javascript">
+                (function(win, doc, zenJSHost, src, module, partitionApiKey, widgetInstanceId) {
+                    win.zenplanner = win.zenplanner || {};
+                    win.zenplanner.directLoadArgs = win.zenplanner.directLoadArgs || [];
+                    var tryCount = 0, intervalId = null;
+                    function hideLoader() {
+                        var el = doc.getElementById('zp-loading-banner');
+                        if (el) el.style.display = 'none';
+                    }
+                    function bindFrameWatch() {
+                        var container = doc.getElementById(module + '_' + widgetInstanceId);
+                        if (!container) return;
+                        var observer = new MutationObserver(function() {
+                            var iframe = container.querySelector('iframe');
+                            if (iframe) {
+                                iframe.style.width = '100%';
+                                iframe.style.minHeight = '700px';
+                                iframe.addEventListener('load', hideLoader);
+                                setTimeout(hideLoader, 2500);
+                                observer.disconnect();
+                            }
+                        });
+                        observer.observe(container, { childList: true, subtree: true });
+                    }
+                    bindFrameWatch();
+                    function afterLoad() {
+                        if (win.zenplanner.directLoader !== undefined && win.zenplanner.directLoader !== null) {
+                            clearInterval(intervalId);
+                            for (var i = 0, l = win.zenplanner.directLoadArgs.length; i < l; i++) {
+                                if (win.zenplanner.directLoadArgs[i].widgetInstanceId === widgetInstanceId) {
+                                    win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
+                                }
+                            }
+                        } else if (tryCount++ > 200) {
+                            clearInterval(intervalId);
+                        }
+                    }
+                    if (win.zenplanner.directLoader === undefined || win.zenplanner.directLoader === null) {
+                        win.zenplanner.directLoadArgs.push({
+                            module: module,
+                            partitionApiKey: partitionApiKey,
+                            widgetInstanceId: widgetInstanceId
+                        });
+                        var s = doc.createElement('script');
+                        s.async = 1;
+                        s.src = zenJSHost + '/' + src;
+                        doc.head.appendChild(s);
+                        intervalId = setInterval(afterLoad, 50);
+                    } else {
+                        win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
+                    }
+                })(
+                    window,
+                    document,
+                    'https://studio.zenplanner.com',
+                    'zenplanner/studio/target/zp-widget-direct.js',
+                    'freetrial',
+                    '{{ settings.ZENPLANNER_PARTITION_KEY }}',
+                    '{{ settings.ZENPLANNER_FREETRIAL_ID }}'
+                );
+                </script>
+            </div>
+
+            <!-- Bottom Fallback & Help Strip -->
+            <div class="px-5 sm:px-7 py-4 bg-zinc-50 dark:bg-zinc-900/90 border-t border-zinc-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-zinc-600 dark:text-zinc-400">
+                <div>
+                    <strong class="text-[#09090B] dark:text-white">5540 Haines Rd N, St. Petersburg, FL 33714</strong> • Questions? Text us at <a href="tel:17276194255" class="text-[#CE1E36] font-bold hover:underline">(727) 619-4255</a>
+                </div>
+                <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener"
+                   class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#09090B] dark:bg-white text-white dark:text-[#09090B] font-bold hover:opacity-90 transition shrink-0">
+                    Open Full-Screen ZenPlanner Portal &rarr;
+                </a>
+            </div>
+        </div>
+
+        <!-- Compact First-Timer FAQ Accordion -->
+        <div class="pt-6 space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <div class="text-xs font-mono-tech uppercase tracking-widest text-[#CE1E36]">Before Your First Class</div>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-[#09090B] dark:text-white">Common First-Timer Questions</h2>
+                </div>
+                <a href="/contact" class="text-xs font-bold text-[#CE1E36] hover:underline">Visiting from another gym or private lesson inquiry? Contact us &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {% for faq in faqs[:6] %}
+                <div class="rounded-2xl bg-zinc-50 dark:bg-[#131317] border border-zinc-200 dark:border-white/10 overflow-hidden">
+                    <button type="button" class="faq-toggle w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 hover:bg-zinc-100 dark:hover:bg-white/5 transition">
+                        <span class="font-display font-bold text-sm text-[#09090B] dark:text-white">{{ faq.question }}</span>
+                        <svg class="faq-icon w-4 h-4 text-[#CE1E36] shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <div class="px-4 pb-4 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed hidden">
+                        {{ faq.answer | safe }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
