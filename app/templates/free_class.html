@@ -6,7 +6,7 @@
     #freetrial_{{ settings.ZENPLANNER_FREETRIAL_ID }},
     #freetrial_{{ settings.ZENPLANNER_FREETRIAL_ID }} iframe {
         width: 100% !important;
-        min-height: 700px;
+        min-height: 480px;
         border: 0;
         display: block;
     }
@@ -88,7 +88,7 @@
             </div>
 
             <!-- Framed ZenPlanner Widget Container (Always Clean Light Surface for ZenPlanner Form Readability) -->
-            <div class="relative bg-white p-4 sm:p-6 min-h-[700px]">
+            <div class="relative bg-white p-4 sm:p-6 min-h-[480px]">
                 <div id="zp-loading-banner" class="flex flex-col items-center justify-center py-20 text-center space-y-3">
                     <div class="w-9 h-9 border-4 border-zinc-200 border-t-[#CE1E36] rounded-full animate-spin"></div>
                     <div class="text-sm font-semibold text-zinc-700">Loading live ZenPlanner class schedule &amp; waiver portal...</div>
@@ -118,7 +118,7 @@
                             var iframe = container.querySelector('iframe');
                             if (iframe) {
                                 iframe.style.width = '100%';
-                                iframe.style.minHeight = '700px';
+                                iframe.style.minHeight = '480px';
                                 iframe.addEventListener('load', hideLoader);
                                 setTimeout(hideLoader, 2500);
                                 observer.disconnect();
