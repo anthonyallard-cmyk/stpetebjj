@@ -80,10 +80,18 @@ async def admin_login_submit(
     password: str = Form(...),
 ):
     ip_addr = get_client_ip(request)
+    ident = username.strip()
     with db_cursor() as cur:
         cur.execute(
-            "SELECT id, username, password_hash, failed_attempts FROM users WHERE username = ? AND is_active = 1",
-            (username.strip(),),
+            """
+            SELECT id, username, password_hash, failed_attempts
+            FROM users
+            WHERE (LOWER(username) = LOWER(?) OR LOWER(email) = LOWER(?))
+              AND is_active = 1
+            ORDER BY CASE WHEN LOWER(username) = LOWER(?) THEN 0 ELSE 1 END
+            LIMIT 1
+            """,
+            (ident, ident, ident),
         )
         user = cur.fetchone()
         if user and verify_password(password, user["password_hash"]):
