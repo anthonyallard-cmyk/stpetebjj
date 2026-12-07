@@ -329,7 +329,7 @@ async def html_sitemap_page(request: Request):
     ctx = get_common_context(request)
     ctx.update({
         "urls": get_all_public_urls(),
-        "meta_title": "HTML Sitemap | St. Pete Brazilian Jiu-Jitsu",
+        "meta_title": "Sitemap | St. Pete Brazilian Jiu-Jitsu",
         "meta_description": "Complete index of pages, class schedules, programs, instructors, photo galleries, and Mat Corner articles on St. Pete Brazilian Jiu-Jitsu.",
     })
     return templates.TemplateResponse(request, "sitemap_html.html", ctx)

@@ -30,7 +30,7 @@ def get_all_public_urls() -> list[dict]:
         {"loc": "/news", "priority": "0.85", "changefreq": "weekly", "lastmod": today, "title": "Mat Corner — Academy News & Belt Promotions"},
         {"loc": "/contact", "priority": "0.90", "changefreq": "monthly", "lastmod": today, "title": "Contact St. Pete BJJ & Book Your Free Class"},
         {"loc": "/qa", "priority": "0.80", "changefreq": "monthly", "lastmod": today, "title": "Frequently Asked Questions (FAQ)"},
-        {"loc": "/sitemap", "priority": "0.60", "changefreq": "monthly", "lastmod": today, "title": "HTML Sitemap"},
+        {"loc": "/sitemap", "priority": "0.60", "changefreq": "monthly", "lastmod": today, "title": "Sitemap"},
     ]
 
     with db_cursor() as cur:
