@@ -48,10 +48,88 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 2.5 Auto-center active pill in Mobile Quick-Nav strip
-    const mobileStripActive = document.querySelector('nav[aria-label="Mobile Quick Navigation"] a.bg-\\[\\#CE1E36\\]');
-    if (mobileStripActive && typeof mobileStripActive.scrollIntoView === "function") {
-        mobileStripActive.scrollIntoView({ inline: "center", block: "nearest" });
+    // 2.5 Auto-center active pill in Mobile Quick-Nav strip + Homepage Scroll-Spy (iPhone, iPad & Desktop)
+    const mobileStrip = document.getElementById("mobile-quick-nav-strip");
+    const centerMobilePill = (el, smooth) => {
+        if (!mobileStrip || !el) return;
+        const targetLeft = Math.max(0, el.offsetLeft - (mobileStrip.clientWidth - el.offsetWidth) / 2);
+        mobileStrip.scrollTo({ left: targetLeft, behavior: smooth ? "smooth" : "auto" });
+    };
+
+    const initialMobileActive = mobileStrip ? mobileStrip.querySelector("a.bg-\\[\\#CE1E36\\]") : null;
+    if (initialMobileActive) {
+        centerMobilePill(initialMobileActive, false);
+    }
+
+    const spySections = Array.from(document.querySelectorAll("[data-spy-section]"));
+    if (spySections.length > 1) {
+        const desktopNav = document.getElementById("desktop-main-nav");
+        const desktopActive = ["text-[#CE1E36]", "bg-red-50", "dark:text-white", "dark:bg-white/10", "font-bold"];
+        const desktopInactive = ["text-zinc-700", "dark:text-zinc-300", "hover:text-[#CE1E36]", "dark:hover:text-white", "hover:bg-zinc-100", "dark:hover:bg-white/5"];
+        const mobileActive = ["bg-[#CE1E36]", "text-white"];
+        const mobileInactive = ["text-zinc-700", "dark:text-zinc-300", "hover:text-[#CE1E36]"];
+
+        let currentKey = "";
+        let ticking = false;
+
+        const applyActiveNavKey = (key) => {
+            if (!key || key === currentKey) return;
+            currentKey = key;
+
+            if (desktopNav) {
+                desktopNav.querySelectorAll("[data-nav-key]").forEach((el) => {
+                    const isMatch = el.getAttribute("data-nav-key") === key;
+                    desktopActive.forEach((c) => el.classList.toggle(c, isMatch));
+                    desktopInactive.forEach((c) => el.classList.toggle(c, !isMatch));
+                });
+            }
+
+            if (mobileStrip) {
+                let matchedMobile = null;
+                mobileStrip.querySelectorAll("[data-nav-key]").forEach((el) => {
+                    const isMatch = el.getAttribute("data-nav-key") === key;
+                    mobileActive.forEach((c) => el.classList.toggle(c, isMatch));
+                    mobileInactive.forEach((c) => el.classList.toggle(c, !isMatch));
+                    if (isMatch) matchedMobile = el;
+                });
+                if (matchedMobile) {
+                    centerMobilePill(matchedMobile, true);
+                }
+            }
+        };
+
+        const updateScrollSpy = () => {
+            ticking = false;
+            const headerH = header ? header.offsetHeight : 80;
+            const triggerY = window.scrollY + headerH + Math.min(160, window.innerHeight * 0.25);
+
+            // If near very bottom of page, highlight final section
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+                applyActiveNavKey(spySections[spySections.length - 1].getAttribute("data-spy-section"));
+                return;
+            }
+
+            let activeKey = spySections[0].getAttribute("data-spy-section");
+            for (let i = 0; i < spySections.length; i++) {
+                const sec = spySections[i];
+                const top = sec.getBoundingClientRect().top + window.scrollY;
+                if (top <= triggerY) {
+                    activeKey = sec.getAttribute("data-spy-section");
+                }
+            }
+            applyActiveNavKey(activeKey);
+        };
+
+        const onScrollSpy = () => {
+            if (!ticking) {
+                ticking = true;
+                window.requestAnimationFrame(updateScrollSpy);
+            }
+        };
+
+        window.addEventListener("scroll", onScrollSpy, { passive: true });
+        window.addEventListener("resize", onScrollSpy, { passive: true });
+        updateScrollSpy();
     }
 
     // 3. Live Search Autocomplete (Header & Mobile)

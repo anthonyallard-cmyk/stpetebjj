@@ -181,13 +181,13 @@
                 </a>
 
                 <!-- Desktop Navigation Links (Clean, Compact & 100% Original Slugs) -->
-                <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm font-semibold">
-                    <a href="/" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if current_path == '/' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Home</a>
-                    <a href="/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if 'schedule' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Schedule</a>
+                <nav id="desktop-main-nav" class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-sm font-semibold">
+                    <a href="/" data-nav-key="home" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if current_path == '/' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Home</a>
+                    <a href="/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2" data-nav-key="schedule" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if 'schedule' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Schedule</a>
 
                     <!-- Classes Dropdown -->
                     <div class="relative group">
-                        <button type="button" class="px-2.5 xl:px-3 py-2 rounded-lg inline-flex items-center gap-1 transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if current_path in ('/fundamentals-classes', '/advanced-classes') else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">
+                        <button type="button" data-nav-key="classes" class="px-2.5 xl:px-3 py-2 rounded-lg inline-flex items-center gap-1 transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if current_path in ('/fundamentals-classes', '/advanced-classes') else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">
                             <span>Classes</span>
                             <svg class="w-3.5 h-3.5 text-zinc-400 group-hover:rotate-180 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </button>
@@ -207,10 +207,10 @@
                         </div>
                     </div>
 
-                    <a href="/membership" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if 'membership' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Membership</a>
-                    <a href="/st-pete-jiu-jitsu-professors" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if 'professor' in current_path or 'staff' in current_path or 'dt_team' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Instructors</a>
-                    <a href="/st-pete-bjj-photo-galleries" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if 'galler' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Photos</a>
-                    <a href="/contact" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if current_path == '/contact' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Contact</a>
+                    <a href="/membership" data-nav-key="membership" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if 'membership' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Membership</a>
+                    <a href="/st-pete-jiu-jitsu-professors" data-nav-key="instructors" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if 'professor' in current_path or 'staff' in current_path or 'dt_team' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Instructors</a>
+                    <a href="/st-pete-bjj-photo-galleries" data-nav-key="photos" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if 'galler' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Photos</a>
+                    <a href="/contact" data-nav-key="contact" class="px-2.5 xl:px-3 py-2 rounded-lg transition {{ 'text-[#CE1E36] bg-red-50 dark:text-white dark:bg-white/10 font-bold' if current_path == '/contact' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36] dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-white/5' }}">Contact</a>
                 </nav>
 
                 <!-- Search Autocomplete + Light/Dark Mode Toggle + Free Intro Class CTA + Mobile Menu Button -->
@@ -267,16 +267,15 @@
 
         <!-- Always-Visible Mobile Quick-Nav Strip (< lg, gives iPhone users immediate top navigation like iPad) -->
         <nav aria-label="Mobile Quick Navigation" class="lg:hidden border-t border-zinc-200 dark:border-white/10 bg-zinc-50/95 dark:bg-[#101014]/95">
-            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar px-3 py-1.5 text-xs font-bold">
-                <a href="/" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if current_path == '/' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Home</a>
-                <a href="/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if 'schedule' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Schedule</a>
-                <a href="/fundamentals-classes" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if current_path == '/fundamentals-classes' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Fundamentals</a>
-                <a href="/advanced-classes" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if current_path == '/advanced-classes' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Advanced</a>
-                <a href="/membership" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if 'membership' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Membership</a>
-                <a href="/st-pete-jiu-jitsu-professors" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if 'professor' in current_path or 'staff' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Instructors</a>
-                <a href="/st-pete-bjj-photo-galleries" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if 'galler' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Photos</a>
-                <a href="/contact" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if current_path == '/contact' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Contact</a>
-                <a href="/qa" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if current_path == '/qa' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">FAQ</a>
+            <div id="mobile-quick-nav-strip" class="flex items-center gap-1 overflow-x-auto no-scrollbar px-3 py-1.5 text-xs font-bold">
+                <a href="/" data-nav-key="home" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if current_path == '/' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Home</a>
+                <a href="/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2" data-nav-key="schedule" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if 'schedule' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Schedule</a>
+                <a href="/fundamentals-classes" data-nav-key="classes" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if current_path in ('/fundamentals-classes', '/advanced-classes') else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Classes</a>
+                <a href="/membership" data-nav-key="membership" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if 'membership' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Membership</a>
+                <a href="/st-pete-jiu-jitsu-professors" data-nav-key="instructors" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if 'professor' in current_path or 'staff' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Instructors</a>
+                <a href="/st-pete-bjj-photo-galleries" data-nav-key="photos" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if 'galler' in current_path else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Photos</a>
+                <a href="/contact" data-nav-key="contact" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if current_path == '/contact' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">Contact</a>
+                <a href="/qa" data-nav-key="faq" class="px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition {{ 'bg-[#CE1E36] text-white' if current_path == '/qa' else 'text-zinc-700 dark:text-zinc-300 hover:text-[#CE1E36]' }}">FAQ</a>
             </div>
         </nav>
 
@@ -735,7 +734,7 @@
     {% if site.get('recaptcha_site_key') and current_path == '/contact' %}
     <script src="https://www.google.com/recaptcha/api.js?render={{ site.get('recaptcha_site_key') }}" async defer></script>
     {% endif %}
-    <script src="/static/js/main.js?v=5"></script>
+    <script src="/static/js/main.js?v=6"></script>
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>
