@@ -25,12 +25,26 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 2. Mobile Navigation Drawer
+    // 2. Mobile Navigation Drawer (Toggle + Outside Click / Escape Close)
     const mobileBtn = document.getElementById("mobile-menu-btn");
     const mobileMenu = document.getElementById("mobile-menu");
     if (mobileBtn && mobileMenu) {
-        mobileBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
+        mobileBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isHidden = mobileMenu.classList.toggle("hidden");
+            mobileBtn.setAttribute("aria-expanded", String(!isHidden));
+        });
+        document.addEventListener("click", (e) => {
+            if (!mobileMenu.classList.contains("hidden") && !mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
+                mobileMenu.classList.add("hidden");
+                mobileBtn.setAttribute("aria-expanded", "false");
+            }
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !mobileMenu.classList.contains("hidden")) {
+                mobileMenu.classList.add("hidden");
+                mobileBtn.setAttribute("aria-expanded", "false");
+            }
         });
     }
 

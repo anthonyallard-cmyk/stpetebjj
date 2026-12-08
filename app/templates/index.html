@@ -2,7 +2,7 @@
 
 {% block content %}
 <!-- 1. WIDESCREEN CINEMATIC HERO SLIDER (Red / White / Obsidian Black) -->
-<section class="hero-dark-keep relative min-h-[640px] lg:min-h-[720px] flex items-center overflow-hidden bg-[#09090B] border-b border-zinc-200 dark:border-white/10">
+<section class="hero-dark-keep relative min-h-[540px] sm:min-h-[640px] lg:min-h-[720px] flex items-center overflow-hidden bg-[#09090B] border-b border-zinc-200 dark:border-white/10">
     <!-- Slide 1: Nano Banana Gi Action + Authentic Enso Crest -->
     <div class="hero-slide active absolute inset-0">
         <div class="slide-bg absolute inset-0 bg-cover bg-center" style="background-image: url('{{ site.get('hero_slide_1', '/static/images/hero-bjj-gi.jpg') }}');"></div>
@@ -32,40 +32,42 @@
     </div>
 
     <!-- Foreground Hero Content -->
-    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-8 space-y-6">
-                <div class="flex flex-wrap items-center gap-3">
-                    <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#CE1E36]/20 border border-[#CE1E36]/50 text-xs sm:text-sm font-mono-tech uppercase tracking-wider text-white">
-                        <span class="w-2 h-2 rounded-full bg-[#CE1E36] animate-ping"></span>
-                        <span>{{ site.get('hero_kicker', "St. Petersburg's Premier Brazilian Jiu-Jitsu Academy") }}</span>
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-24 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-8 space-y-5 sm:space-y-6">
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <div class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-[#CE1E36]/20 border border-[#CE1E36]/50 text-[11px] sm:text-sm font-mono-tech uppercase tracking-wider text-white max-w-full">
+                        <span class="w-2 h-2 rounded-full bg-[#CE1E36] animate-ping shrink-0"></span>
+                        <span class="leading-snug">{{ site.get('hero_kicker', "St. Petersburg's Premier Brazilian Jiu-Jitsu Academy") }}</span>
                     </div>
-                    <a href="{{ site.get('google_maps_url', 'https://maps.app.goo.gl/m6PtQRRiCUu4HEZQ7') }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 hover:border-[#CE1E36] text-xs sm:text-sm font-semibold text-white transition">
+                    <a href="{{ site.get('google_maps_url', 'https://maps.app.goo.gl/m6PtQRRiCUu4HEZQ7') }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 hover:border-[#CE1E36] text-xs sm:text-sm font-semibold text-white transition">
                         <span class="text-amber-400 tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                         <span>{{ site.get('google_rating', '5.0') }} Google Rating ({{ site.get('google_reviews_count', '54') }})</span>
                         <span class="text-xs text-zinc-300 underline">Reviews &#8599;</span>
                     </a>
                 </div>
 
-                <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight leading-[1.03]">
+                <h1 class="font-display font-black text-[2.25rem] sm:text-6xl lg:text-7xl text-white tracking-tight leading-[1.04]">
                     {{ site.get('hero_headline_html', 'AUTHENTIC <span class="text-[#CE1E36]">BRAZILIAN JIU-JITSU</span> IN ST. PETE.') | safe }}
                 </h1>
 
-                <p class="text-lg sm:text-xl text-zinc-200 max-w-2xl leading-relaxed font-normal">
+                <p class="text-base sm:text-xl text-zinc-200 max-w-2xl leading-relaxed font-normal">
                     {{ site.get('hero_subtitle_html', 'Train world-class Gi &amp; No-Gi Jiu-Jitsu, practical Self-Defense, and Judo Takedowns under <strong class="text-white">4th Degree Black Belt Professor Sean Lynch</strong> and our experienced coaching staff. Welcoming, ego-free, and zero long-term contracts.') | safe }}
                 </p>
 
-                <div class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="/free-class" class="btn-crimson px-7 py-4 rounded-xl font-display font-extrabold text-sm sm:text-base uppercase tracking-wider inline-flex items-center gap-2.5">
+                <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
+                    <a href="/free-class" class="btn-crimson px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl font-display font-extrabold text-sm sm:text-base uppercase tracking-wider inline-flex items-center justify-center gap-2.5 text-center">
                         <span>Claim Your Free Intro Class</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                     </a>
-                    <a href="/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2" class="px-6 py-4 rounded-xl bg-white text-[#09090B] hover:bg-zinc-200 font-display font-extrabold text-sm sm:text-base uppercase tracking-wider transition shadow-lg">
-                        View Live Class Schedule
-                    </a>
-                    <a href="/membership" class="px-5 py-4 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 text-white border border-white/15 font-display font-bold text-sm uppercase tracking-wider transition">
-                        Transparent Pricing ($130/mo)
-                    </a>
+                    <div class="grid grid-cols-2 sm:flex gap-2.5 sm:gap-4">
+                        <a href="/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2" class="px-4 sm:px-6 py-3.5 sm:py-4 rounded-xl bg-white text-[#09090B] hover:bg-zinc-200 font-display font-extrabold text-xs sm:text-base uppercase tracking-wider transition shadow-lg text-center">
+                            Class Schedule
+                        </a>
+                        <a href="/membership" class="px-4 sm:px-5 py-3.5 sm:py-4 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 text-white border border-white/15 font-display font-bold text-xs sm:text-sm uppercase tracking-wider transition text-center">
+                            Pricing ($130/mo)
+                        </a>
+                    </div>
                 </div>
 
                 <!-- Key Pillars Row -->
@@ -141,22 +143,22 @@
 <!-- 2. CRIMSON & WHITE AUTHORITY RIBBON -->
 <section class="crimson-banner-keep bg-[#CE1E36] text-white py-5 border-b border-zinc-200 dark:border-white/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-left items-center">
-            <div class="flex flex-col sm:flex-row items-center gap-3">
-                <span class="font-display font-black text-3xl sm:text-4xl text-white">2006</span>
-                <span class="text-xs sm:text-sm font-medium text-white/95 leading-tight">Teaching Authentic BJJ in<br>St. Petersburg, Florida</span>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center sm:text-left items-center">
+            <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3">
+                <span class="font-display font-black text-2xl sm:text-4xl text-white">2006</span>
+                <span class="text-[11px] sm:text-sm font-medium text-white/95 leading-tight">Teaching Authentic BJJ in<br>St. Petersburg, Florida</span>
             </div>
-            <div class="flex flex-col sm:flex-row items-center gap-3">
-                <span class="font-display font-black text-3xl sm:text-4xl text-white">4th°</span>
-                <span class="text-xs sm:text-sm font-medium text-white/95 leading-tight">Black Belt Head Instructor<br>Professor Sean Lynch</span>
+            <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3">
+                <span class="font-display font-black text-2xl sm:text-4xl text-white">4th°</span>
+                <span class="text-[11px] sm:text-sm font-medium text-white/95 leading-tight">Black Belt Head Instructor<br>Professor Sean Lynch</span>
             </div>
-            <div class="flex flex-col sm:flex-row items-center gap-3">
-                <span class="font-display font-black text-3xl sm:text-4xl text-white">100% FREE</span>
-                <span class="text-xs sm:text-sm font-medium text-white/95 leading-tight">First Introductory Class<br>&amp; Free Loaner Gi Uniform</span>
+            <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3">
+                <span class="font-display font-black text-2xl sm:text-4xl text-white">100% FREE</span>
+                <span class="text-[11px] sm:text-sm font-medium text-white/95 leading-tight">First Introductory Class<br>&amp; Free Loaner Gi Uniform</span>
             </div>
-            <div class="flex flex-col sm:flex-row items-center gap-3">
-                <span class="font-display font-black text-3xl sm:text-4xl text-white">$0</span>
-                <span class="text-xs sm:text-sm font-medium text-white/95 leading-tight">Enrollment Contracts<br>100% Month-to-Month</span>
+            <div class="flex flex-col sm:flex-row items-center gap-1.5 sm:gap-3">
+                <span class="font-display font-black text-2xl sm:text-4xl text-white">$0</span>
+                <span class="text-[11px] sm:text-sm font-medium text-white/95 leading-tight">Enrollment Contracts<br>100% Month-to-Month</span>
             </div>
         </div>
     </div>

@@ -29,7 +29,16 @@ html {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
 }
+
+body {
+    overflow-x: clip;
+}
+
+/* Hide horizontal scrollbar on mobile quick-nav strip */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 h1, h2, h3, h4, .font-display {
     font-family: 'Outfit', sans-serif;
@@ -144,25 +153,28 @@ html.dark .site-header.scrolled {
     transform: translateX(0);
 }
 
-/* Minified State when Header/Viewport is Smaller (< 768px) */
-@media (max-width: 767px) {
-    .site-header {
-        height: 68px;
+/* Minified State on Mobile & Tablet (< 1024px where mobile quick-nav + drawer are active) */
+@media (max-width: 1023px) {
+    .site-header,
+    .site-header.scrolled {
+        height: auto;
     }
     .header-logo-slot {
         align-items: center;
     }
-    .header-logo-medallion {
-        width: 48px;
-        height: 48px;
+    .header-logo-medallion,
+    .site-header.scrolled .header-logo-medallion {
+        width: 42px;
+        height: 42px;
         margin-top: 0;
         padding: 2px;
         box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.18);
     }
-    .header-logo-brand-text {
+    .header-logo-brand-text,
+    .site-header.scrolled .header-logo-brand-text {
         opacity: 1;
-        max-width: 220px;
-        margin-left: 0.75rem;
+        max-width: 170px;
+        margin-left: 0.55rem;
         pointer-events: auto;
         transform: translateX(0);
     }
