@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ meta_title or "St. Pete Brazilian Jiu-Jitsu | Premier BJJ & Self-Defense Academy in St. Petersburg, FL" }}</title>
     <meta name="description" content="{{ meta_description or site.get('tagline', 'St. Petersburg Brazilian Jiu-Jitsu, No-Gi Grappling & Self-Defense Academy at 5540 Haines Rd N, St. Petersburg, FL 33714.') }}">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="{% if settings.STAGING_NOINDEX %}noindex, nofollow{% else %}index, follow, max-image-preview:large{% endif %}">
     <link rel="canonical" href="{{ settings.BASE_URL.rstrip('/') }}{{ current_path }}">
 
     <!-- Authentic St. Pete BJJ Favicon & Touch Icons (White Circle Medallion) -->
