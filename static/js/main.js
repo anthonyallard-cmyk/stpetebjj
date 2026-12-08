@@ -132,10 +132,42 @@ document.addEventListener("DOMContentLoaded", () => {
         updateScrollSpy();
     }
 
-    // 3. Live Search Autocomplete (Header & Mobile)
+    // 3. Expandable Header Search Popover + Live Search Autocomplete
+    const searchToggle = document.getElementById("header-search-toggle");
+    const searchPopover = document.getElementById("header-search-popover");
     const searchInput = document.getElementById("header-search-input");
     const searchDropdown = document.getElementById("header-search-dropdown");
     let debounceTimer = null;
+
+    if (searchToggle && searchPopover) {
+        const closeSearchPopover = () => {
+            searchPopover.classList.add("hidden");
+            searchToggle.setAttribute("aria-expanded", "false");
+            if (searchDropdown) searchDropdown.classList.add("hidden");
+        };
+
+        searchToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isHidden = searchPopover.classList.toggle("hidden");
+            searchToggle.setAttribute("aria-expanded", String(!isHidden));
+            if (!isHidden && searchInput) {
+                setTimeout(() => searchInput.focus(), 30);
+            }
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!searchPopover.classList.contains("hidden") && !searchPopover.contains(e.target) && !searchToggle.contains(e.target)) {
+                closeSearchPopover();
+            }
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && !searchPopover.classList.contains("hidden")) {
+                closeSearchPopover();
+                searchToggle.focus();
+            }
+        });
+    }
 
     if (searchInput && searchDropdown) {
         searchInput.addEventListener("input", (e) => {

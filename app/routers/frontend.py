@@ -49,8 +49,7 @@ def load_memberships() -> list[dict]:
         return rows
 
 
-@router.get("/", response_class=HTMLResponse)
-async def home_page(request: Request):
+def _render_home(request: Request, template_name: str = "index.html", compare_rev: str = ""):
     ctx = get_common_context(request)
     with db_cursor() as cur:
         cur.execute("SELECT * FROM instructors WHERE status = 1 AND featured = 1 ORDER BY sort_order ASC")
@@ -62,15 +61,35 @@ async def home_page(request: Request):
         cur.execute("SELECT * FROM posts WHERE status = 1 ORDER BY published_at DESC LIMIT 3")
         recent_posts = [dict(r) for r in cur.fetchall()]
 
+    rev_suffix = f" (Rev {compare_rev.upper()} Preview)" if compare_rev else ""
     ctx.update({
-        "meta_title": "St. Pete Brazilian Jiu-Jitsu | Premier BJJ, No-Gi & Self-Defense Academy in St. Petersburg, FL",
+        "current_path": "/",
+        "compare_rev": compare_rev,
+        "meta_title": f"St. Pete Brazilian Jiu-Jitsu | Premier BJJ, No-Gi & Self-Defense Academy in St. Petersburg, FL{rev_suffix}",
         "meta_description": "Welcome to St. Pete Brazilian Jiu-Jitsu! Train authentic Gi & No-Gi BJJ, Judo Takedowns, and Self-Defense in St. Petersburg, FL under 4th Degree Black Belt Professor Sean Lynch. First class is FREE!",
         "instructors": instructors,
         "memberships": load_memberships(),
         "galleries": galleries,
         "recent_posts": recent_posts,
     })
-    return templates.TemplateResponse(request, "index.html", ctx)
+    return templates.TemplateResponse(request, template_name, ctx)
+
+
+@router.get("/", response_class=HTMLResponse)
+async def home_page(request: Request):
+    return _render_home(request, "index.html", compare_rev="")
+
+
+@router.get("/rev-a", response_class=HTMLResponse)
+@router.get("/rev-a/", response_class=HTMLResponse)
+async def home_rev_a(request: Request):
+    return _render_home(request, "index.html", compare_rev="a")
+
+
+@router.get("/rev-b", response_class=HTMLResponse)
+@router.get("/rev-b/", response_class=HTMLResponse)
+async def home_rev_b(request: Request):
+    return _render_home(request, "index_revb.html", compare_rev="b")
 
 
 @router.get("/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2", response_class=HTMLResponse)
