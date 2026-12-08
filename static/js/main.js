@@ -48,6 +48,12 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // 2.5 Auto-center active pill in Mobile Quick-Nav strip
+    const mobileStripActive = document.querySelector('nav[aria-label="Mobile Quick Navigation"] a.bg-\\[\\#CE1E36\\]');
+    if (mobileStripActive && typeof mobileStripActive.scrollIntoView === "function") {
+        mobileStripActive.scrollIntoView({ inline: "center", block: "nearest" });
+    }
+
     // 3. Live Search Autocomplete (Header & Mobile)
     const searchInput = document.getElementById("header-search-input");
     const searchDropdown = document.getElementById("header-search-dropdown");

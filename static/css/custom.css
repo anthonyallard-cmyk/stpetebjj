@@ -36,6 +36,12 @@ body {
     overflow-x: clip;
 }
 
+/* Keep reCAPTCHA badge (on /contact) above the AI Assistant floating launcher */
+.grecaptcha-badge {
+    bottom: 84px !important;
+    z-index: 30 !important;
+}
+
 /* Hide horizontal scrollbar on mobile quick-nav strip */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

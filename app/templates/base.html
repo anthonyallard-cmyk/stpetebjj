@@ -75,7 +75,7 @@
             }
         }
     </script>
-    <link rel="stylesheet" href="/static/css/custom.css?v=7">
+    <link rel="stylesheet" href="/static/css/custom.css?v=8">
 
     <!-- Schema.org MartialArtsSchool / LocalBusiness JSON-LD -->
     <script type="application/ld+json">
@@ -166,12 +166,12 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 lg:h-full">
             <div class="flex items-center justify-between h-full gap-2 sm:gap-4">
                 <!-- Authentic St. Pete BJJ Circular Medallion Logo -->
-                <a href="/" aria-label="St. Pete Brazilian Jiu-Jitsu Home" class="header-logo-slot group min-w-0">
+                <a href="/" aria-label="St. Pete Brazilian Jiu-Jitsu Home" class="header-logo-slot group min-w-0 shrink">
                     <div id="header-logo-badge" class="header-logo-medallion flex items-center justify-center shrink-0">
                         <img src="{{ site.get('logo_url', '/static/images/logo-medallion.png') }}?v=5" alt="St. Pete Brazilian Jiu-Jitsu Logo" class="w-full h-full object-contain rounded-full">
                     </div>
                     <div class="header-logo-brand-text leading-tight">
-                        <div class="font-display font-black text-sm sm:text-base xl:text-lg tracking-tight text-[#09090B] dark:text-white group-hover:text-[#CE1E36] transition whitespace-nowrap">
+                        <div class="font-display font-black text-[13px] sm:text-base xl:text-lg tracking-tight text-[#09090B] dark:text-white group-hover:text-[#CE1E36] transition whitespace-nowrap">
                             ST. PETE <span class="text-[#CE1E36]">BJJ</span>
                         </div>
                         <div class="hidden sm:block text-[10px] font-mono-tech uppercase tracking-widest text-zinc-500 dark:text-zinc-400 whitespace-nowrap">
@@ -240,7 +240,7 @@
                         type="button"
                         title="Toggle Light / Dark Mode"
                         aria-label="Toggle Light / Dark Mode"
-                        class="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-white/15 text-zinc-700 dark:text-zinc-200 hover:border-[#CE1E36] transition shrink-0"
+                        class="p-1.5 sm:p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-white/15 text-zinc-700 dark:text-zinc-200 hover:border-[#CE1E36] transition shrink-0"
                     >
                         <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
@@ -250,16 +250,16 @@
                         </svg>
                     </button>
 
-                    <a href="/free-class" class="btn-crimson px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-display font-extrabold text-[11px] sm:text-xs tracking-wide uppercase whitespace-nowrap shrink-0">
+                    <a href="/free-class" class="btn-crimson px-2 sm:px-4 py-1.5 sm:py-2.5 rounded-xl font-display font-extrabold text-[10px] sm:text-xs tracking-wide uppercase whitespace-nowrap shrink-0">
                         <span class="sm:hidden">Free Class</span>
                         <span class="hidden sm:inline">Free Intro Class</span>
                     </a>
 
                     <!-- Mobile Menu Button (Always Visible, High Contrast, Never Clipped) -->
                     <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false"
-                        class="lg:hidden inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border border-zinc-900 dark:border-white font-display font-bold text-xs uppercase tracking-wide shrink-0 shadow-xs">
+                        class="lg:hidden inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 border border-zinc-900 dark:border-white font-display font-bold text-[11px] sm:text-xs uppercase tracking-wide shrink-0 shadow-xs">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                        <span>Menu</span>
+                        <span class="hidden min-[360px]:inline">Menu</span>
                     </button>
                 </div>
             </div>
@@ -728,14 +728,14 @@
     </script>
     {% endif %}
 
-    <!-- Google reCAPTCHA v3 Configuration (Loaded from DB site_settings) -->
+    <!-- Google reCAPTCHA v3 Configuration (Loaded only on /contact where the inquiry form lives) -->
     <script>
         window.RECAPTCHA_SITE_KEY = "{{ site.get('recaptcha_site_key', '') }}";
     </script>
-    {% if site.get('recaptcha_site_key') %}
+    {% if site.get('recaptcha_site_key') and current_path == '/contact' %}
     <script src="https://www.google.com/recaptcha/api.js?render={{ site.get('recaptcha_site_key') }}" async defer></script>
     {% endif %}
-    <script src="/static/js/main.js?v=4"></script>
+    <script src="/static/js/main.js?v=5"></script>
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>
