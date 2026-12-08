@@ -1,0 +1,85 @@
+<!-- Faint Dark-Red Painted Enso Splash Circle (Hand-Brushed Texture Inspired by the St. Pete BJJ Logo) -->
+<svg aria-hidden="true" viewBox="0 0 600 600"
+     class="pointer-events-none select-none absolute -right-24 sm:-right-12 lg:right-6 xl:right-16 top-1/2 -translate-y-1/2 w-[340px] sm:w-[440px] lg:w-[520px] h-[340px] sm:h-[440px] lg:h-[520px] z-[1]">
+    <defs>
+        <filter id="spbBrushRough" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="3" seed="11" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <radialGradient id="spbRedSplashGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#CE1E36" stop-opacity="0.11"/>
+            <stop offset="55%" stop-color="#8F1022" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="spbRedBrushMain" x1="15%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stop-color="#CE1E36" stop-opacity="0.26"/>
+            <stop offset="48%" stop-color="#9E1226" stop-opacity="0.21"/>
+            <stop offset="85%" stop-color="#700B19" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#4C0711" stop-opacity="0.08"/>
+        </linearGradient>
+        <linearGradient id="spbRedBrushEdge" x1="80%" y1="0%" x2="20%" y2="100%">
+            <stop offset="0%" stop-color="#FF3B56" stop-opacity="0.19"/>
+            <stop offset="60%" stop-color="#CE1E36" stop-opacity="0.13"/>
+            <stop offset="100%" stop-color="#5A0914" stop-opacity="0.04"/>
+        </linearGradient>
+    </defs>
+
+    <!-- Soft Ambient Dark-Crimson Radial Aura -->
+    <circle cx="300" cy="300" r="280" fill="url(#spbRedSplashGlow)"/>
+
+    <!-- Hand-Brushed Organic Paint Circle Group -->
+    <g filter="url(#spbBrushRough)">
+        <!-- Primary Thick Painted Enso Stroke (Authentic Open Gap at Top-Left Like the Logo) -->
+        <path d="M 358,84
+                 C 472,112 540,218 522,336
+                 C 504,454 396,534 276,522
+                 C 156,510 70,404 82,282
+                 C 92,184 156,110 242,88"
+              fill="none" stroke="url(#spbRedBrushMain)" stroke-width="50" stroke-linecap="round"/>
+
+        <!-- Secondary Offset Brush Pass for Dry-Ink Weight -->
+        <path d="M 372,96
+                 C 468,128 526,224 508,334
+                 C 490,444 388,518 278,504
+                 C 170,490 92,394 102,284"
+              fill="none" stroke="url(#spbRedBrushEdge)" stroke-width="20" stroke-linecap="round"/>
+
+        <!-- Outer Dry-Brush Bristle Streaks -->
+        <path d="M 346,62 C 474,88 556,204 540,336 C 524,462 408,550 278,538"
+              fill="none" stroke="#CE1E36" stroke-opacity="0.17" stroke-width="7" stroke-linecap="round"
+              stroke-dasharray="105 22 58 18 130 28 42 18"/>
+        <path d="M 248,536 C 128,514 50,400 64,272 C 74,174 142,96 232,72"
+              fill="none" stroke="#B0162B" stroke-opacity="0.15" stroke-width="5.5" stroke-linecap="round"
+              stroke-dasharray="88 18 40 20 112 24 32 14"/>
+
+        <!-- Inner Dry-Brush Bristle Streaks -->
+        <path d="M 350,108 C 442,130 502,216 490,320 C 478,424 384,494 282,484 C 180,474 108,386 118,284 C 126,204 180,136 250,112"
+              fill="none" stroke="#FF4D64" stroke-opacity="0.11" stroke-width="3.5" stroke-linecap="round"
+              stroke-dasharray="70 22 44 18 92 26 36 22"/>
+
+        <!-- Wispy Tapered Brush Tail Across the Enso Gap -->
+        <path d="M 232,84 C 266,74 300,72 328,76" fill="none" stroke="#CE1E36" stroke-opacity="0.15" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 244,98 C 272,92 296,91 316,95" fill="none" stroke="#CE1E36" stroke-opacity="0.10" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M 238,70 C 268,62 296,61 318,65" fill="none" stroke="#FF4D64" stroke-opacity="0.11" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Authentic Paint Splash Droplets & Ink Flecks Around the Rim -->
+    <g fill="#CE1E36">
+        <circle cx="548" cy="212" r="5.5" fill-opacity="0.24"/>
+        <circle cx="562" cy="234" r="2.8" fill-opacity="0.20"/>
+        <circle cx="536" cy="176" r="3.2" fill-opacity="0.18"/>
+        <ellipse cx="488" cy="108" rx="7" ry="3.2" transform="rotate(34 488 108)" fill-opacity="0.22"/>
+        <circle cx="464" cy="84" r="3" fill-opacity="0.18"/>
+        <circle cx="550" cy="368" r="4.2" fill-opacity="0.22"/>
+        <circle cx="532" cy="404" r="2.5" fill-opacity="0.18"/>
+        <ellipse cx="458" cy="496" rx="6.5" ry="3" transform="rotate(-38 458 496)" fill-opacity="0.20"/>
+        <circle cx="388" cy="544" r="3.6" fill-opacity="0.18"/>
+        <circle cx="152" cy="492" r="4.8" fill-opacity="0.20"/>
+        <circle cx="122" cy="468" r="2.4" fill-opacity="0.17"/>
+        <ellipse cx="64" cy="362" rx="3" ry="6.5" transform="rotate(-18 64 362)" fill-opacity="0.19"/>
+        <circle cx="56" cy="226" r="3.4" fill-opacity="0.17"/>
+        <circle cx="136" cy="104" r="4.4" fill-opacity="0.20"/>
+        <circle cx="164" cy="84" r="2.4" fill-opacity="0.16"/>
+        <circle cx="290" cy="56" r="3.2" fill-opacity="0.18"/>
+    </g>
+</svg>

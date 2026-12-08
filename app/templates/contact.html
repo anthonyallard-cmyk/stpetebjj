@@ -2,8 +2,9 @@
 
 {% block content %}
 <!-- Contact Page Hero -->
-<section class="hero-dark-keep py-14 bg-[#09090B] border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<section class="hero-dark-keep relative py-14 bg-[#09090B] border-b border-white/10 overflow-hidden">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div class="max-w-2xl space-y-3">
                 <div class="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-widest text-[#FF4D64]">
