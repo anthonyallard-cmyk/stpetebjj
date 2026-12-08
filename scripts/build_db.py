@@ -629,17 +629,6 @@ def init_db():
             3
         ),
         (
-            1139,
-            "Youth BJJ Classes",
-            "youth-bjj-classes",
-            "kids-brazilian-jiu-jitsu",
-            "Youth & Junior Brazilian Jiu-Jitsu",
-            "Historic photos from youth and junior Brazilian Jiu-Jitsu training sessions and self-defense fundamentals.",
-            att_map[1143],
-            [1140, 1141, 1142, 1143, 1144],
-            4
-        ),
-        (
             1145,
             "Physical Fitness",
             "physical-fitness",
