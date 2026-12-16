@@ -92,6 +92,12 @@ async def home_rev_b(request: Request):
     return _render_home(request, "index_revb.html", compare_rev="b")
 
 
+@router.get("/rev-c", response_class=HTMLResponse)
+@router.get("/rev-c/", response_class=HTMLResponse)
+async def home_rev_c(request: Request):
+    return _render_home(request, "index_revc.html", compare_rev="c")
+
+
 @router.get("/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2", response_class=HTMLResponse)
 @router.get("/upcoming-schedule", response_class=HTMLResponse)
 async def schedule_page(request: Request):
