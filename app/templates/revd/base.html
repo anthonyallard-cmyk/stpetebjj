@@ -182,6 +182,16 @@
             visibility: visible;
             transform: translateY(0);
         }
+        /* Clear the overhanging medallion logo when mega-menu opens at top of page; tighten when scrolled */
+        .revd-mega-inner {
+            padding-top: 4.5rem;
+            padding-bottom: 2.5rem;
+            transition: padding-top 0.25s ease;
+        }
+        .revd-header.scrolled .revd-mega-inner {
+            padding-top: 2.25rem;
+            padding-bottom: 2.25rem;
+        }
         .revd-prose p {
             margin-bottom: 1.15rem;
             line-height: 1.75;
@@ -272,7 +282,7 @@
 
         <!-- FULL-WIDTH WHITE MEGA-MENU: TRAIN -->
         <div id="mega-train" class="revd-mega-panel hidden lg:block absolute inset-x-0 top-full bg-white text-[#111113] border-t-[3px] border-[#B8163A] shadow-2xl z-50">
-            <div class="max-w-[1320px] mx-auto px-8 py-9 grid grid-cols-12 gap-8 items-start">
+            <div class="revd-mega-inner max-w-[1320px] mx-auto px-8 grid grid-cols-12 gap-8 items-start">
                 <!-- Col 1: Classes -->
                 <div class="col-span-3 space-y-5">
                     <div class="font-poster text-base tracking-[0.12em] text-zinc-500">CLASSES</div>
@@ -347,7 +357,7 @@
 
         <!-- FULL-WIDTH WHITE MEGA-MENU: ACADEMY -->
         <div id="mega-academy" class="revd-mega-panel hidden lg:block absolute inset-x-0 top-full bg-white text-[#111113] border-t-[3px] border-[#B8163A] shadow-2xl z-50">
-            <div class="max-w-[1320px] mx-auto px-8 py-9 grid grid-cols-12 gap-8 items-start">
+            <div class="revd-mega-inner max-w-[1320px] mx-auto px-8 grid grid-cols-12 gap-8 items-start">
                 <div class="col-span-4 space-y-5">
                     <div class="font-poster text-base tracking-[0.12em] text-zinc-500">OUR PEOPLE</div>
                     <div class="space-y-4">
