@@ -1,0 +1,50 @@
+{% extends "revd/base.html" %}
+{% set p = rev_prefix | default('/rev-d') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">Mat Corner</span>
+        </nav>
+        <h1 class="font-poster text-[56px] sm:text-[82px] leading-[0.88] text-white uppercase">
+            MAT CORNER
+        </h1>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            Belt promotions, guest black belt seminars, and community news from St. Pete Brazilian Jiu-Jitsu.
+        </p>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {% for post in posts %}
+        <article class="bg-white rounded-xl overflow-hidden shadow-sm border border-black/5 flex flex-col justify-between group hover:shadow-xl transition">
+            <div>
+                {% if post.featured_image %}
+                <a href="{{ p }}/news/{{ post.slug }}" class="block h-56 overflow-hidden bg-[#0C0C0E]">
+                    <img src="{{ post.featured_image }}" alt="{{ post.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                </a>
+                {% endif %}
+                <div class="p-6 space-y-2.5">
+                    <div class="text-xs font-mono uppercase text-[#B8163A] font-semibold">{{ post.category or 'Mat Corner' }} &bull; {{ (post.published_at or '')[:10] }}</div>
+                    <h2 class="font-poster text-[30px] leading-[1.0] text-[#111113] group-hover:text-[#B8163A] transition uppercase">
+                        <a href="{{ p }}/news/{{ post.slug }}">{{ post.title }}</a>
+                    </h2>
+                    <p class="text-sm text-zinc-600 line-clamp-3 leading-relaxed">{{ (post.excerpt or post.content) | striptags }}</p>
+                </div>
+            </div>
+            <div class="px-6 pb-6">
+                <a href="{{ p }}/news/{{ post.slug }}" class="text-xs font-bold text-[#B8163A] inline-flex items-center gap-1 hover:gap-2 transition-all">
+                    <span>Read Post</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

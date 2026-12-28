@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ meta_title or "St. Pete Brazilian Jiu-Jitsu | BJJ Classes in St. Petersburg, FL" }}</title>
+    <meta name="description" content="{{ meta_description or 'Welcome to St. Pete Brazilian Jiu-Jitsu! Authentic Gi & No-Gi BJJ, Judo Takedowns, and Self-Defense in St. Petersburg, FL. First introductory class is always FREE!' }}">
+    <meta name="robots" content="{% if settings.STAGING_NOINDEX %}noindex, nofollow{% else %}index, follow, max-image-preview:large{% endif %}">
+    <link rel="canonical" href="{{ settings.BASE_URL.rstrip('/') }}{{ current_path }}">
+
+    <link rel="icon" type="image/png" href="/wp-content/uploads/2016/10/favicon.png?v=3">
+    <link rel="shortcut icon" href="/favicon.ico?v=3">
+    <link rel="apple-touch-icon" href="/wp-content/uploads/2016/10/favicon.png?v=3">
+
+    <!-- Condensed Athletic Display + Clean Sans (Bebas Neue + Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        crimson: {
+                            DEFAULT: '#B8163A',
+                            bright: '#D11A42',
+                            dark: '#96102E',
+                        },
+                        ink: '#0C0C0E',
+                        bone: '#F7F5F0',
+                        stonewarm: '#EAE6DE',
+                    },
+                    fontFamily: {
+                        poster: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            overflow-x: clip;
+            scroll-behavior: smooth;
+        }
+        .font-poster {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            letter-spacing: 0.02em;
+        }
+        .revd-outline-bjj {
+            color: transparent;
+            -webkit-text-stroke: 2.5px #E11D48;
+        }
+        @media (max-width: 640px) {
+            .revd-outline-bjj {
+                -webkit-text-stroke: 1.8px #E11D48;
+            }
+        }
+        .revd-nav-link {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            font-size: 1.22rem;
+            letter-spacing: 0.055em;
+            position: relative;
+        }
+        .revd-nav-active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -4px;
+            height: 2px;
+            background: #B8163A;
+        }
+        .revd-btn {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            letter-spacing: 0.07em;
+            border-radius: 4px;
+            transition: all 0.16s ease;
+        }
+        .revd-mega-panel {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-4px);
+            transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+        }
+        .revd-mega-panel.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .revd-prose p {
+            margin-bottom: 1.15rem;
+            line-height: 1.75;
+        }
+        .revd-prose h2, .revd-prose h3 {
+            font-family: 'Bebas Neue', Impact, sans-serif;
+            letter-spacing: 0.03em;
+            color: #111113;
+            margin-top: 1.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .revd-prose h2 { font-size: 2.25rem; line-height: 1; }
+        .revd-prose h3 { font-size: 1.7rem; line-height: 1.05; }
+        .revd-prose ul {
+            list-style: disc;
+            padding-left: 1.4rem;
+            margin-bottom: 1.25rem;
+        }
+        .revd-prose li { margin-bottom: 0.35rem; }
+        .revd-prose a {
+            color: #B8163A;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            font-weight: 500;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-[#0C0C0E] text-[#111113] font-sans antialiased selection:bg-[#B8163A] selection:text-white min-h-screen flex flex-col">
+
+    {% set p = rev_prefix | default('/rev-d') %}
+
+    <!-- ========================================================================= -->
+    <!-- SINGLE-BAR STARK BLACK HEADER + FULL-WIDTH WHITE MEGA-MENUS               -->
+    <!-- ========================================================================= -->
+    <header id="revd-header" class="sticky top-0 z-50 bg-[#0C0C0E] border-b border-white/10">
+        <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-4">
+            <!-- Medallion Logo + Condensed Stack -->
+            <a href="{{ p or '/' }}" class="flex items-center gap-3 shrink-0 group">
+                <div class="w-12 h-12 sm:w-[54px] sm:h-[54px] rounded-full bg-white p-0.5 border-2 border-[#B8163A] shadow-lg overflow-hidden shrink-0">
+                    <img src="{{ site.get('logo_url', '/static/images/logo-medallion.png') }}?v=5" alt="St. Pete Brazilian Jiu-Jitsu" class="w-full h-full object-contain rounded-full">
+                </div>
+                <div class="leading-none">
+                    <div class="font-poster text-white text-[26px] sm:text-[30px] leading-[0.88] group-hover:text-[#FF4D6D] transition">
+                        ST. PETE
+                    </div>
+                    <div class="font-poster text-zinc-400 text-[15px] sm:text-[17px] tracking-[0.12em] leading-none mt-0.5">
+                        BRAZILIAN JIU-JITSU
+                    </div>
+                </div>
+            </a>
+
+            <!-- 5-Item Clean Desktop Nav -->
+            <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-7 xl:gap-8 text-white">
+                <button type="button" data-mega-trigger="mega-train" aria-expanded="false"
+                        class="revd-nav-link inline-flex items-center gap-1 py-1 text-white hover:text-[#FF4D6D] transition {{ 'revd-nav-active' if active_nav == 'train' else '' }}">
+                    <span>TRAIN</span>
+                    <svg class="mega-chevron w-3.5 h-3.5 text-zinc-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+
+                <button type="button" data-mega-trigger="mega-academy" aria-expanded="false"
+                        class="revd-nav-link inline-flex items-center gap-1 py-1 text-white hover:text-[#FF4D6D] transition {{ 'revd-nav-active' if active_nav == 'academy' else '' }}">
+                    <span>ACADEMY</span>
+                    <svg class="mega-chevron w-3.5 h-3.5 text-zinc-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+
+                <a href="{{ p }}/schedule" class="revd-nav-link py-1 text-white hover:text-[#FF4D6D] transition {{ 'revd-nav-active' if active_nav == 'schedule' else '' }}">SCHEDULE</a>
+                <a href="{{ p }}/memberships" class="revd-nav-link py-1 text-white hover:text-[#FF4D6D] transition {{ 'revd-nav-active' if active_nav == 'memberships' else '' }}">MEMBERSHIPS</a>
+                <a href="{{ p }}/contact" class="revd-nav-link py-1 text-white hover:text-[#FF4D6D] transition {{ 'revd-nav-active' if active_nav == 'contact' else '' }}">CONTACT</a>
+            </nav>
+
+            <!-- Right Actions: Direct SMS + Rectangular Crimson FREE CLASS + Mobile MENU -->
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+                <a href="sms:+17276194255" class="hidden md:inline-flex items-center gap-2 text-white hover:text-[#FF4D6D] text-sm font-semibold tracking-tight transition whitespace-nowrap">
+                    <svg class="w-4 h-4 text-zinc-300 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                    <span>(727) 619-4255</span>
+                </a>
+                <a href="{{ p }}/free-class" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-4 sm:px-5 py-2 sm:py-2.5 text-lg sm:text-[19px] leading-none whitespace-nowrap shadow-md">
+                    FREE CLASS
+                </a>
+                <button id="revd-mobile-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false"
+                        class="lg:hidden inline-flex items-center gap-2 px-3 py-2 rounded border-2 border-white/80 text-white hover:border-[#B8163A] font-poster text-lg leading-none">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <span>MENU</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- FULL-WIDTH WHITE MEGA-MENU: TRAIN -->
+        <div id="mega-train" class="revd-mega-panel hidden lg:block absolute inset-x-0 top-full bg-white text-[#111113] border-t-[3px] border-[#B8163A] shadow-2xl z-50">
+            <div class="max-w-[1320px] mx-auto px-8 py-9 grid grid-cols-12 gap-8 items-start">
+                <!-- Col 1: Classes -->
+                <div class="col-span-3 space-y-5">
+                    <div class="font-poster text-base tracking-[0.12em] text-zinc-500">CLASSES</div>
+                    <div class="space-y-4">
+                        <a href="{{ p }}/fundamentals" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">FUNDAMENTALS</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Start here. A 16-week curriculum built on the basics of BJJ.</p>
+                        </a>
+                        <a href="{{ p }}/advanced" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">ADVANCED</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">For three-stripe white belts and up, with full live sparring.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Programs -->
+                <div class="col-span-3 space-y-5">
+                    <div class="font-poster text-base tracking-[0.12em] text-zinc-500">PROGRAMS</div>
+                    <div class="space-y-4">
+                        <a href="{{ p }}/fundamentals" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">GI JIU-JITSU</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Brazilian Jiu-Jitsu in the gi (uniform).</p>
+                        </a>
+                        <a href="{{ p }}/schedule" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">NO-GI</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Brazilian Jiu-Jitsu without the gi.</p>
+                        </a>
+                        <a href="{{ p }}/schedule" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">JUDO &amp; TAKEDOWNS</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Throws and takedowns.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 3: Join -->
+                <div class="col-span-3 space-y-5">
+                    <div class="font-poster text-base tracking-[0.12em] text-zinc-500">JOIN</div>
+                    <div class="space-y-4">
+                        <a href="{{ p }}/schedule" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">CLASS SCHEDULE</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">See every class this week.</p>
+                        </a>
+                        <a href="{{ p }}/memberships" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">MEMBERSHIPS &amp; RATES</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Month to month, no contract required.</p>
+                        </a>
+                        <a href="{{ p }}/free-class" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">YOUR FIRST CLASS IS FREE</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Welcome to any Fundamentals class.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Col 4: Promo Photo Card -->
+                <div class="col-span-3">
+                    <a href="{{ p }}/free-class" class="block rounded-xl overflow-hidden bg-[#111113] text-white shadow-xl group">
+                        <div class="h-40 overflow-hidden">
+                            <img src="/wp-content/uploads/2016/11/scissorsweepweb.jpg" alt="New to Jiu-Jitsu" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <div class="p-5 space-y-1.5">
+                            <div class="font-poster text-[26px] leading-none text-white">NEW TO JIU-JITSU?</div>
+                            <p class="text-xs text-zinc-300">Your first introductory class is always free.</p>
+                            <div class="pt-1 text-xs font-bold text-[#FF4D6D] inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                                <span>Book a free class</span>
+                                <span>&rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- FULL-WIDTH WHITE MEGA-MENU: ACADEMY -->
+        <div id="mega-academy" class="revd-mega-panel hidden lg:block absolute inset-x-0 top-full bg-white text-[#111113] border-t-[3px] border-[#B8163A] shadow-2xl z-50">
+            <div class="max-w-[1320px] mx-auto px-8 py-9 grid grid-cols-12 gap-8 items-start">
+                <div class="col-span-4 space-y-5">
+                    <div class="font-poster text-base tracking-[0.12em] text-zinc-500">OUR PEOPLE</div>
+                    <div class="space-y-4">
+                        <a href="{{ p }}/instructors" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">INSTRUCTORS</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Meet the black belts and coaches on our mats.</p>
+                        </a>
+                        <a href="{{ p }}/lineage" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">PROFESSOR EDUARDO "VEIO" DE LIMA &amp; LINEAGE</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Where our direct Gracie Brazilian Jiu-Jitsu lineage begins.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-span-4 space-y-5">
+                    <div class="font-poster text-base tracking-[0.12em] text-zinc-500">COMMUNITY &amp; RESOURCES</div>
+                    <div class="space-y-4">
+                        <a href="{{ p }}/photos" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">PHOTO GALLERIES</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Training, seminars, and belt promotions.</p>
+                        </a>
+                        <a href="{{ p }}/news" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">MAT CORNER</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Promotions, seminars, and academy news.</p>
+                        </a>
+                        <a href="{{ p }}/faq" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">FAQ</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">What to expect, what to wear, and what it costs.</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-span-4">
+                    <a href="{{ p }}/contact" class="block rounded-xl overflow-hidden bg-[#111113] text-white shadow-xl group">
+                        <div class="h-40 overflow-hidden">
+                            <img src="/wp-content/uploads/2019/02/BJJ_Promotions_2019-65.jpg" alt="Drop by and train at St. Pete BJJ" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        </div>
+                        <div class="p-5 space-y-1.5">
+                            <div class="font-poster text-[26px] leading-none text-white">DROP BY AND TRAIN</div>
+                            <p class="text-xs text-zinc-300">We welcome guests of all skill levels and visitors from other academies.</p>
+                            <div class="pt-1 text-xs font-bold text-[#FF4D6D] inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                                <span>Plan your visit</span>
+                                <span>&rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="revd-mobile-menu" class="hidden lg:hidden bg-[#121216] border-t border-white/10 px-5 py-5 space-y-4">
+            <div class="grid grid-cols-2 gap-2.5">
+                <a href="{{ p }}/fundamentals" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Fundamentals</a>
+                <a href="{{ p }}/advanced" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Advanced</a>
+                <a href="{{ p }}/schedule" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Schedule</a>
+                <a href="{{ p }}/memberships" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Memberships</a>
+                <a href="{{ p }}/instructors" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Instructors</a>
+                <a href="{{ p }}/lineage" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Lineage</a>
+                <a href="{{ p }}/photos" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Photos</a>
+                <a href="{{ p }}/news" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Mat Corner</a>
+                <a href="{{ p }}/faq" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">FAQ</a>
+                <a href="{{ p }}/contact" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Contact</a>
+            </div>
+            <a href="{{ p }}/free-class" class="revd-btn block w-full py-3 bg-[#B8163A] text-white text-center text-2xl leading-none">BOOK YOUR FREE CLASS</a>
+            <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-sm">
+                <a href="sms:+17276194255" class="text-[#FF4D6D] font-bold">Text (727) 619-4255 (preferred)</a>
+                <a href="tel:17276194255" class="text-zinc-300 underline">Call</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+
+        {% if not hide_prefooter_cta %}
+        <!-- ===================================================================== -->
+        <!-- BOLD CRIMSON PRE-FOOTER CTA ("YOUR FIRST CLASS IS [FREE.]") + SKYWAY  -->
+        <!-- ===================================================================== -->
+        <section class="relative overflow-hidden bg-[#B8163A] text-white pt-20 sm:pt-24 pb-24 sm:pb-28">
+            <svg aria-hidden="true" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice"
+                 class="pointer-events-none select-none absolute inset-x-0 bottom-0 w-full h-[125px] sm:h-[165px] opacity-30">
+                <g stroke="#FFFFFF" stroke-width="1.4" fill="none">
+                    <line x1="520" y1="22" x2="365" y2="178"/>
+                    <line x1="520" y1="34" x2="395" y2="174"/>
+                    <line x1="520" y1="46" x2="425" y2="170"/>
+                    <line x1="520" y1="58" x2="455" y2="167"/>
+                    <line x1="520" y1="22" x2="675" y2="160"/>
+                    <line x1="520" y1="34" x2="645" y2="162"/>
+                    <line x1="520" y1="46" x2="615" y2="164"/>
+                    <line x1="520" y1="58" x2="585" y2="166"/>
+                    <line x1="920" y1="22" x2="765" y2="160"/>
+                    <line x1="920" y1="34" x2="795" y2="162"/>
+                    <line x1="920" y1="46" x2="825" y2="164"/>
+                    <line x1="920" y1="58" x2="855" y2="166"/>
+                    <line x1="920" y1="22" x2="1075" y2="178"/>
+                    <line x1="920" y1="34" x2="1045" y2="174"/>
+                    <line x1="920" y1="46" x2="1015" y2="170"/>
+                    <line x1="920" y1="58" x2="985" y2="167"/>
+                </g>
+                <g fill="#FFFFFF" fill-opacity="0.75">
+                    <polygon points="516,12 524,12 526,170 514,170"/>
+                    <polygon points="916,12 924,12 926,170 914,170"/>
+                    <path d="M 0,210 Q 320,175 520,164 Q 720,152 920,164 Q 1120,175 1440,210 L 1440,218 Q 1120,183 920,172 Q 720,160 520,172 Q 320,183 0,218 Z"/>
+                </g>
+            </svg>
+
+            <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+                <div class="max-w-2xl space-y-6">
+                    <h2 class="font-poster text-[58px] sm:text-[88px] lg:text-[104px] leading-[0.88] text-white uppercase">
+                        YOUR FIRST<br>
+                        CLASS IS
+                        <span class="inline-block bg-[#0C0C0E] text-white px-5 py-1.5 ml-1 align-middle shadow-2xl">FREE.</span>
+                    </h2>
+                    <p class="text-white/90 text-base sm:text-lg max-w-lg leading-relaxed">
+                        We welcome new students to any Fundamentals class. Pick a class and sign your electronic waiver online in 60 seconds, or stop in any time!
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                        <a href="{{ p }}/free-class" class="revd-btn bg-[#0C0C0E] hover:bg-zinc-900 text-white px-8 py-4 text-[22px] leading-none text-center shadow-xl">
+                            BOOK YOUR FREE CLASS
+                        </a>
+                        <a href="{{ p }}/schedule" class="revd-btn border border-white/80 hover:bg-white/10 text-white px-8 py-4 text-[22px] leading-none text-center">
+                            SEE THE SCHEDULE
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endif %}
+    </main>
+
+    <!-- Photo Lightbox Modal (Used on Photos & Gallery Pages) -->
+    <div id="revd-lightbox" class="hidden fixed inset-0 z-[60] bg-black/95 backdrop-blur-md items-center justify-center p-4">
+        <button id="revd-lb-close" type="button" aria-label="Close" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-zinc-900 border border-white/20 text-white text-2xl flex items-center justify-center hover:bg-[#B8163A] transition">&times;</button>
+        <button id="revd-lb-prev" type="button" aria-label="Previous" class="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-zinc-900/90 border border-white/20 text-white text-xl flex items-center justify-center hover:bg-[#B8163A] transition">&#8592;</button>
+        <div class="max-w-5xl max-h-[86vh] flex flex-col items-center">
+            <img id="revd-lb-img" src="" alt="St. Pete BJJ Photo" class="max-h-[78vh] w-auto rounded-lg border border-white/15 shadow-2xl object-contain">
+            <p id="revd-lb-caption" class="mt-3 text-sm text-zinc-300 font-medium text-center"></p>
+        </div>
+        <button id="revd-lb-next" type="button" aria-label="Next" class="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-zinc-900/90 border border-white/20 text-white text-xl flex items-center justify-center hover:bg-[#B8163A] transition">&#8594;</button>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- CLEAN 4-COLUMN STARK BLACK FOOTER (WITH STEALTH SKYWAY WATERMARK)         -->
+    <!-- ========================================================================= -->
+    <footer class="relative overflow-hidden bg-[#0C0C0E] text-zinc-400 pt-16 pb-12 border-t border-white/10">
+        <svg aria-hidden="true" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice"
+             class="pointer-events-none select-none absolute inset-x-0 bottom-0 w-full h-[220px] opacity-60">
+            <g stroke="#3F3F46" stroke-opacity="0.30" stroke-width="1.4" fill="none">
+                <line x1="520" y1="40" x2="355" y2="215"/>
+                <line x1="520" y1="54" x2="395" y2="210"/>
+                <line x1="520" y1="68" x2="435" y2="205"/>
+                <line x1="520" y1="40" x2="685" y2="195"/>
+                <line x1="520" y1="54" x2="645" y2="197"/>
+                <line x1="520" y1="68" x2="605" y2="200"/>
+                <line x1="920" y1="40" x2="755" y2="195"/>
+                <line x1="920" y1="54" x2="795" y2="197"/>
+                <line x1="920" y1="68" x2="835" y2="200"/>
+                <line x1="920" y1="40" x2="1085" y2="215"/>
+                <line x1="920" y1="54" x2="1045" y2="210"/>
+                <line x1="920" y1="68" x2="1005" y2="205"/>
+            </g>
+            <g fill="#52525B" fill-opacity="0.22">
+                <polygon points="516,30 524,30 527,205 513,205"/>
+                <polygon points="916,30 924,30 927,205 913,205"/>
+                <path d="M 0,260 Q 320,215 520,200 Q 720,185 920,200 Q 1120,215 1440,260 L 1440,268 Q 1120,223 920,208 Q 720,193 520,208 Q 320,223 0,268 Z"/>
+            </g>
+        </svg>
+
+        <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <div class="lg:col-span-4 space-y-4">
+                    <a href="{{ p or '/' }}" class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-white p-0.5 border-2 border-[#B8163A] overflow-hidden shrink-0">
+                            <img src="/static/images/logo-medallion.png" alt="St. Pete BJJ" class="w-full h-full object-contain rounded-full">
+                        </div>
+                        <div class="leading-none">
+                            <div class="font-poster text-white text-[26px] leading-[0.88]">ST. PETE</div>
+                            <div class="font-poster text-zinc-400 text-[15px] tracking-[0.12em]">BRAZILIAN JIU-JITSU</div>
+                        </div>
+                    </a>
+                    <p class="text-sm text-zinc-400 leading-relaxed max-w-xs">
+                        A welcoming and positive environment to bring your skills to the next level.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-2 space-y-3">
+                    <h2 class="font-poster text-2xl text-white tracking-wider">VISIT</h2>
+                    <a href="{{ site.get('google_maps_url', 'https://maps.app.goo.gl/m6PtQRRiCUu4HEZQ7') }}" target="_blank" rel="noopener"
+                       class="block text-sm text-white underline underline-offset-4 hover:text-[#FF4D6D] leading-relaxed">
+                        5540 Haines Rd N<br>
+                        St. Petersburg, FL 33714
+                    </a>
+                </div>
+
+                <div class="lg:col-span-3 space-y-3">
+                    <h2 class="font-poster text-2xl text-white tracking-wider">REACH US</h2>
+                    <ul class="space-y-2.5 text-sm">
+                        <li>
+                            <a href="sms:+17276194255" class="text-white underline underline-offset-4 hover:text-[#FF4D6D] font-medium">Text (727) 619-4255</a>
+                            <span class="text-zinc-400"> (preferred)</span>
+                        </li>
+                        <li>
+                            <a href="tel:17276194255" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Call (727) 619-4255</a>
+                        </li>
+                        <li>
+                            <a href="mailto:info@stpetebjj.com" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">info@stpetebjj.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3 space-y-3">
+                    <h2 class="font-poster text-2xl text-white tracking-wider">EXPLORE</h2>
+                    <ul class="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+                        <li><a href="{{ p }}/schedule" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Schedule</a></li>
+                        <li><a href="{{ p }}/memberships" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Memberships</a></li>
+                        <li><a href="{{ p }}/instructors" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Instructors</a></li>
+                        <li><a href="{{ p }}/photos" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Photos</a></li>
+                        <li><a href="{{ p }}/news" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Mat Corner</a></li>
+                        <li><a href="{{ p }}/faq" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">FAQ</a></li>
+                        <li><a href="{{ p }}/contact" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Contact</a></li>
+                        <li><a href="/wp-content/uploads/2017/01/Waiver.pdf" target="_blank" rel="noopener" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Waiver (PDF)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <div>&copy; 2026 St. Pete BJJ. All rights reserved.</div>
+                <div class="flex items-center gap-3">
+                    {% for soc in social_links %}
+                    <a href="{{ soc.url }}" target="_blank" rel="noopener" title="{{ soc.name }}" aria-label="{{ soc.name }}"
+                       class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-zinc-300 hover:text-white hover:border-[#B8163A] transition">
+                        {{ soc.icon_svg | safe }}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% if show_preview_switcher %}
+    <!-- Floating Preview Comparison Switcher (Rev A | Rev B | Rev C | Rev D Full Site) -->
+    <div id="rev-compare-switcher" class="fixed bottom-4 left-3 sm:left-4 z-50 inline-flex items-center gap-1 p-1.5 rounded-full bg-[#0C0C0E]/95 border border-white/20 shadow-2xl text-xs font-bold backdrop-blur-md">
+        <span class="hidden sm:inline px-2.5 text-[10px] font-mono uppercase tracking-wider text-zinc-400">Preview:</span>
+        <a href="/rev-a" class="px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev A</a>
+        <a href="/rev-b" class="px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev B</a>
+        <a href="/rev-c" class="px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev C</a>
+        <a href="/rev-d" class="px-2.5 py-1.5 rounded-full bg-[#B8163A] text-white shadow transition">Rev D</a>
+    </div>
+    {% endif %}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Mobile Menu
+            const mobBtn = document.getElementById("revd-mobile-btn");
+            const mobMenu = document.getElementById("revd-mobile-menu");
+            if (mobBtn && mobMenu) {
+                mobBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const isHidden = mobMenu.classList.toggle("hidden");
+                    mobBtn.setAttribute("aria-expanded", String(!isHidden));
+                });
+            }
+
+            // 2. Full-Width Mega-Menus (Click + Outside Click + Escape)
+            const triggers = Array.from(document.querySelectorAll("[data-mega-trigger]"));
+            const panels = Array.from(document.querySelectorAll(".revd-mega-panel"));
+            const closeAllMegas = () => {
+                panels.forEach(p => p.classList.remove("open"));
+                triggers.forEach(t => {
+                    t.setAttribute("aria-expanded", "false");
+                    const chev = t.querySelector(".mega-chevron");
+                    if (chev) chev.style.transform = "rotate(0deg)";
+                });
+            };
+            triggers.forEach((btn) => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const targetId = btn.getAttribute("data-mega-trigger");
+                    const panel = document.getElementById(targetId);
+                    if (!panel) return;
+                    const alreadyOpen = panel.classList.contains("open");
+                    closeAllMegas();
+                    if (!alreadyOpen) {
+                        panel.classList.add("open");
+                        btn.setAttribute("aria-expanded", "true");
+                        const chev = btn.querySelector(".mega-chevron");
+                        if (chev) chev.style.transform = "rotate(180deg)";
+                    }
+                });
+            });
+            document.addEventListener("click", (e) => {
+                const header = document.getElementById("revd-header");
+                if (header && !header.contains(e.target)) {
+                    closeAllMegas();
+                    if (mobMenu && !mobMenu.classList.contains("hidden")) {
+                        mobMenu.classList.add("hidden");
+                        if (mobBtn) mobBtn.setAttribute("aria-expanded", "false");
+                    }
+                }
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    closeAllMegas();
+                    if (mobMenu) mobMenu.classList.add("hidden");
+                }
+            });
+
+            // 3. FAQ Accordions (+/- circles)
+            document.querySelectorAll(".revd-faq-toggle").forEach((toggle) => {
+                toggle.addEventListener("click", () => {
+                    const body = toggle.nextElementSibling;
+                    const icon = toggle.querySelector(".revd-faq-icon");
+                    const isOpen = !body.classList.contains("hidden");
+                    if (isOpen) {
+                        body.classList.add("hidden");
+                        toggle.setAttribute("aria-expanded", "false");
+                        if (icon) {
+                            icon.textContent = "+";
+                            icon.classList.remove("bg-[#B8163A]");
+                            icon.classList.add("bg-[#111113]");
+                        }
+                    } else {
+                        body.classList.remove("hidden");
+                        toggle.setAttribute("aria-expanded", "true");
+                        if (icon) {
+                            icon.textContent = "−";
+                            icon.classList.remove("bg-[#111113]");
+                            icon.classList.add("bg-[#B8163A]");
+                        }
+                    }
+                });
+            });
+
+            // 4. Photo Lightbox
+            const lb = document.getElementById("revd-lightbox");
+            const lbImg = document.getElementById("revd-lb-img");
+            const lbCap = document.getElementById("revd-lb-caption");
+            const lbTriggers = Array.from(document.querySelectorAll("[data-lightbox-src]"));
+            if (lb && lbImg && lbTriggers.length > 0) {
+                let idx = 0;
+                const show = (i) => {
+                    idx = (i + lbTriggers.length) % lbTriggers.length;
+                    const el = lbTriggers[idx];
+                    lbImg.src = el.getAttribute("data-lightbox-src");
+                    if (lbCap) lbCap.textContent = el.getAttribute("data-lightbox-caption") || "";
+                    lb.classList.remove("hidden");
+                    lb.classList.add("flex");
+                };
+                const close = () => {
+                    lb.classList.add("hidden");
+                    lb.classList.remove("flex");
+                };
+                lbTriggers.forEach((el, i) => el.addEventListener("click", (e) => { e.preventDefault(); show(i); }));
+                document.getElementById("revd-lb-close")?.addEventListener("click", close);
+                document.getElementById("revd-lb-prev")?.addEventListener("click", () => show(idx - 1));
+                document.getElementById("revd-lb-next")?.addEventListener("click", () => show(idx + 1));
+                lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+                document.addEventListener("keydown", (e) => {
+                    if (lb.classList.contains("hidden")) return;
+                    if (e.key === "Escape") close();
+                    if (e.key === "ArrowLeft") show(idx - 1);
+                    if (e.key === "ArrowRight") show(idx + 1);
+                });
+            }
+        });
+    </script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

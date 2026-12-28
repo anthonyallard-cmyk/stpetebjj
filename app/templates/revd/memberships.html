@@ -1,0 +1,146 @@
+{% extends "revd/base.html" %}
+{% set p = rev_prefix | default('/rev-d') %}
+
+{% block content %}
+<!-- Dark Inner Hero with Breadcrumb & Faint Dark-Red Enso Splash Ring -->
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">Memberships &amp; Rates</span>
+        </nav>
+        <h1 class="font-poster text-[56px] sm:text-[80px] leading-[0.9] text-white uppercase">
+            MEMBERSHIPS &amp; RATES
+        </h1>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            Your first introductory class is always free. We welcome new students to any Fundamentals class. Month to month — zero long-term contracts.
+        </p>
+    </div>
+</section>
+
+<!-- Warm Bone Rates Section (Exact Black "MOST POPULAR" + White Black-Top-Rule Cards) -->
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16">
+
+        <!-- Monthly & Unlimited Membership Rates -->
+        <div class="space-y-8">
+            <h2 class="font-poster text-[46px] sm:text-[60px] leading-[0.9] text-[#111113] uppercase">
+                MEMBERSHIP RATES
+            </h2>
+
+            {% set ns = namespace(recurring=[], packs=[]) %}
+            {% for m in memberships %}
+                {% if m.slug in ('unlimited-monthly', 'unlimited-juniors', '6-months-unlimited') or 'month' in (m.billing_period | lower) %}
+                    {% set ns.recurring = ns.recurring + [m] %}
+                {% elif 'free' not in (m.slug | lower) %}
+                    {% set ns.packs = ns.packs + [m] %}
+                {% endif %}
+            {% endfor %}
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+                {% for m in ns.recurring %}
+                <div class="relative rounded-xl shadow-md flex flex-col justify-between p-8 pt-9 {{ 'bg-[#0C0C0E] text-white border-t-4 border-[#B8163A]' if m.featured else 'bg-white text-[#111113] border-t-4 border-[#111113]' }}">
+                    {% if m.featured %}
+                    <span class="absolute -top-3.5 left-7 bg-[#B8163A] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-[3px] shadow">
+                        MOST POPULAR
+                    </span>
+                    {% endif %}
+
+                    <div class="space-y-4">
+                        <h3 class="font-poster text-[32px] leading-none uppercase {{ 'text-white' if m.featured else 'text-[#111113]' }}">
+                            {{ m.name }}
+                        </h3>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-poster text-[68px] leading-[0.85] {{ 'text-white' if m.featured else 'text-[#111113]' }}">
+                                {{ m.price_display }}
+                            </span>
+                            <span class="text-sm font-medium {{ 'text-zinc-300' if m.featured else 'text-zinc-600' }}">
+                                {{ m.billing_period }}
+                            </span>
+                        </div>
+                        <p class="text-sm leading-relaxed {{ 'text-zinc-300' if m.featured else 'text-zinc-600' }}">
+                            {{ m.description }}
+                        </p>
+                        {% if m.features %}
+                        <ul class="space-y-2 pt-3 border-t {{ 'border-white/15 text-zinc-200' if m.featured else 'border-zinc-200 text-zinc-700' }} text-sm">
+                            {% for feat in m.features %}
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#B8163A] font-bold">&#10003;</span>
+                                <span>{{ feat }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+
+                    <div class="pt-7">
+                        {% if m.external_url %}
+                        <a href="{{ m.external_url }}" target="_blank" rel="noopener"
+                           class="revd-btn block w-full py-3.5 text-center text-[20px] leading-none {{ 'bg-[#B8163A] hover:bg-[#D11A42] text-white' if m.featured else 'bg-[#0C0C0E] hover:bg-[#B8163A] text-white' }}">
+                            REGISTER ONLINE &#8599;
+                        </a>
+                        {% else %}
+                        <a href="{{ p }}/free-class" class="revd-btn block w-full py-3.5 text-center text-[20px] leading-none bg-[#B8163A] hover:bg-[#D11A42] text-white">
+                            START WITH FREE CLASS
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Individual Class Rates & Packages -->
+        {% if ns.packs %}
+        <div class="space-y-8">
+            <h2 class="font-poster text-[42px] sm:text-[54px] leading-[0.9] text-[#111113] uppercase">
+                INDIVIDUAL CLASS RATES &amp; PACKAGES
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                {% for m in ns.packs %}
+                <div class="bg-white rounded-xl shadow-sm border-t-4 border-[#111113] p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <h3 class="font-poster text-[28px] leading-none text-[#111113] uppercase">{{ m.name }}</h3>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-poster text-[52px] leading-[0.85] text-[#111113]">{{ m.price_display }}</span>
+                            <span class="text-xs font-medium text-zinc-500">{{ m.billing_period }}</span>
+                        </div>
+                        <p class="text-sm text-zinc-600 leading-relaxed">{{ m.description }}</p>
+                    </div>
+                    <div>
+                        {% if m.external_url %}
+                        <a href="{{ m.external_url }}" target="_blank" rel="noopener" class="revd-btn block w-full py-3 text-center text-[18px] leading-none border border-[#111113] hover:bg-[#111113] hover:text-white text-[#111113]">
+                            PURCHASE ON ZENPLANNER &#8599;
+                        </a>
+                        {% else %}
+                        <a href="sms:+17276194255" class="revd-btn block w-full py-3 text-center text-[18px] leading-none border border-[#111113] hover:bg-[#111113] hover:text-white text-[#111113]">
+                            TEXT (727) 619-4255
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Discounts & Visitors Note -->
+        <div class="bg-[#EAE6DE] rounded-2xl p-8 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-2">
+                <h3 class="font-poster text-[32px] leading-none text-[#111113] uppercase">DISCOUNTS AVAILABLE</h3>
+                <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+                    We proudly offer discounts for <strong>students, military/veterans, law enforcement, and families</strong> training together. Text <a href="sms:+17276194255" class="text-[#B8163A] font-semibold underline underline-offset-4">(727) 619-4255</a> or ask Professor Sean at the academy.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-poster text-[32px] leading-none text-[#111113] uppercase">VISITORS &amp; BJJ GLOBETROTTERS</h3>
+                <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+                    Traveling through St. Petersburg? We welcome guests from all affiliations and proudly recognize <strong>BJJ Globetrotters</strong> members. Drop-in mat fee is $20 — no gym politics, ever.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

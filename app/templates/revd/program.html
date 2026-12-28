@@ -1,0 +1,97 @@
+{% extends "revd/base.html" %}
+{% set p = rev_prefix | default('/rev-d') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">{{ program.name }}</span>
+        </nav>
+        <div>
+            <span class="inline-block bg-[#B8163A] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[3px] mb-3">
+                {{ 'Start here' if 'fundamental' in program.slug else 'Three stripes and up' }}
+            </span>
+            <h1 class="font-poster text-[56px] sm:text-[82px] leading-[0.88] text-white uppercase">
+                {{ program.name }}
+            </h1>
+        </div>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            {{ program.short_desc }}
+        </p>
+        <div class="flex flex-wrap gap-3.5 pt-2">
+            <a href="{{ p }}/free-class" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none">
+                TRY YOUR FIRST CLASS FREE
+            </a>
+            <a href="{{ p }}/schedule" class="revd-btn border border-white/75 hover:bg-white/10 text-white px-7 py-3.5 text-[20px] leading-none">
+                VIEW WEEKLY SCHEDULE
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7 space-y-8">
+            <div class="rounded-xl overflow-hidden shadow-lg bg-[#0C0C0E]">
+                <img src="{{ '/wp-content/uploads/2019/05/Slide-1.jpg' if 'fundamental' in program.slug else '/wp-content/uploads/2016/11/guardpassweb.jpg' }}"
+                     alt="{{ program.name }}" class="w-full h-[320px] sm:h-[400px] object-cover">
+            </div>
+
+            <div class="revd-prose text-base sm:text-[17px] text-zinc-800">
+                {{ program.description | safe }}
+            </div>
+
+            <div class="pt-4">
+                <h2 class="font-poster text-[38px] leading-none text-[#111113] uppercase mb-5">WHAT YOU'LL LEARN</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-[#111113] shadow-sm space-y-1.5">
+                        <div class="font-poster text-xl text-[#B8163A]">01</div>
+                        <h3 class="font-poster text-[26px] leading-none text-[#111113]">STAND-UP &amp; SELF-DEFENSE</h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">Clinches, grip breaks, headlock escapes, safe breakfalls, and high-percentage takedowns.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-[#111113] shadow-sm space-y-1.5">
+                        <div class="font-poster text-xl text-[#B8163A]">02</div>
+                        <h3 class="font-poster text-[26px] leading-none text-[#111113]">GUARD &amp; SWEEPS</h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">Closed guard, half guard, open guard retention, and leverage-based sweeps to reverse top position.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-[#111113] shadow-sm space-y-1.5">
+                        <div class="font-poster text-xl text-[#B8163A]">03</div>
+                        <h3 class="font-poster text-[26px] leading-none text-[#111113]">GUARD PASSING &amp; PINS</h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">Pressure and mobility passing into side control, knee-on-belly, mount, and back control.</p>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-[#111113] shadow-sm space-y-1.5">
+                        <div class="font-poster text-xl text-[#B8163A]">04</div>
+                        <h3 class="font-poster text-[26px] leading-none text-[#111113]">ESCAPES &amp; SUBMISSIONS</h3>
+                        <p class="text-sm text-zinc-600 leading-relaxed">Systematic pin escapes paired with high-percentage chokes and joint locks.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+            <div class="bg-[#0C0C0E] text-white rounded-xl overflow-hidden shadow-xl border-t-4 border-[#B8163A]">
+                <div class="p-8 space-y-5">
+                    <h3 class="font-poster text-[36px] leading-[0.95] text-white uppercase">READY TO STEP ON THE MATS?</h3>
+                    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                        Your first introductory class is always free. Pick any Fundamentals class on our live ZenPlanner schedule and sign your electronic waiver in under 60 seconds — we'll have a clean loaner gi waiting for you.
+                    </p>
+                    <div class="space-y-3 pt-1">
+                        <a href="{{ p }}/free-class" class="revd-btn block w-full py-4 bg-[#B8163A] hover:bg-[#D11A42] text-white text-center text-[21px] leading-none">
+                            BOOK YOUR FREE CLASS
+                        </a>
+                        <a href="{{ p }}/schedule" class="revd-btn block w-full py-3.5 border border-white/60 hover:bg-white/10 text-white text-center text-[20px] leading-none">
+                            VIEW CLASS SCHEDULE
+                        </a>
+                    </div>
+                    <div class="pt-3 border-t border-white/15 text-xs text-zinc-400">
+                        Questions? <a href="sms:+17276194255" class="text-white underline underline-offset-4 font-semibold">Text (727) 619-4255</a> (preferred)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

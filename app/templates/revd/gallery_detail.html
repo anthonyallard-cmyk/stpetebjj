@@ -1,0 +1,41 @@
+{% extends "revd/base.html" %}
+{% set p = rev_prefix | default('/rev-d') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <a href="{{ p }}/photos" class="underline underline-offset-4 hover:text-white">Photos</a>
+            <span>/</span>
+            <span class="text-zinc-300">{{ gallery.title }}</span>
+        </nav>
+        <h1 class="font-poster text-[52px] sm:text-[78px] leading-[0.88] text-white uppercase">{{ gallery.title }}</h1>
+        <p class="text-zinc-300 text-base sm:text-lg max-w-2xl">{{ gallery.description }} ({{ photos | length }} photos — click any image to view full screen)</p>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-20">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {% for photo in photos %}
+            <a href="{{ photo.image_url }}"
+               data-lightbox-src="{{ photo.image_url }}"
+               data-lightbox-caption="{{ photo.title or gallery.title }}"
+               class="group block rounded-xl overflow-hidden bg-[#0C0C0E] aspect-square shadow-sm">
+                <img src="{{ photo.image_url }}" alt="{{ photo.title or gallery.title }}" loading="lazy"
+                     class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="pt-4 border-t border-zinc-300">
+            <a href="{{ p }}/photos" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B8163A] border-b border-[#B8163A] pb-1 hover:text-[#111113] hover:border-[#111113] transition">
+                &larr; Back to All Photo Galleries
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

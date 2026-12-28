@@ -5,7 +5,7 @@ from starlette.middleware.sessions import SessionMiddleware
 from app.config import settings, STATIC_DIR, UPLOADS_DIR, DB_PATH
 from app.database import ensure_cms_schema
 from app.middleware import CanonicalAndSecurityMiddleware
-from app.routers import sitemap, quote, admin, chat, frontend
+from app.routers import sitemap, quote, admin, chat, revd, frontend
 from app.services.geo_security import load_geo_db
 
 
@@ -44,4 +44,5 @@ app.include_router(sitemap.router)
 app.include_router(quote.router)
 app.include_router(admin.router)
 app.include_router(chat.router)
+app.include_router(revd.router)
 app.include_router(frontend.router)

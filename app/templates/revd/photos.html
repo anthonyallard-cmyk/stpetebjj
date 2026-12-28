@@ -1,0 +1,46 @@
+{% extends "revd/base.html" %}
+{% set p = rev_prefix | default('/rev-d') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">Photo Galleries</span>
+        </nav>
+        <h1 class="font-poster text-[56px] sm:text-[82px] leading-[0.88] text-white uppercase">
+            PHOTO GALLERIES
+        </h1>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            Explore {{ all_photos | length }} candid photos across {{ galleries | length }} galleries from daily Gi &amp; No-Gi training, belt promotions, seminars, and team camaraderie.
+        </p>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {% for gal in galleries %}
+        <a href="{{ p }}/photos/{{ gal.slug }}" class="group bg-white rounded-xl overflow-hidden shadow-sm border border-black/5 hover:shadow-xl transition flex flex-col">
+            <div class="relative h-64 overflow-hidden bg-[#0C0C0E]">
+                <img src="{{ gal.cover_image }}" alt="{{ gal.title }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                <span class="absolute top-3 right-3 bg-[#0C0C0E]/90 text-white text-xs font-mono font-bold px-3 py-1 rounded">
+                    {{ gal.photo_count }} Photos
+                </span>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+                <div class="space-y-1.5">
+                    <h2 class="font-poster text-[32px] leading-none text-[#111113] group-hover:text-[#B8163A] transition uppercase">{{ gal.title }}</h2>
+                    <p class="text-sm text-zinc-600 leading-relaxed">{{ gal.description }}</p>
+                </div>
+                <div class="text-xs font-bold text-[#B8163A] inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                    <span>Open Album</span>
+                    <span>&rarr;</span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

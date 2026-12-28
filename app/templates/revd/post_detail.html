@@ -1,0 +1,35 @@
+{% extends "revd/base.html" %}
+{% set p = rev_prefix | default('/rev-d') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-14 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <a href="{{ p }}/news" class="underline underline-offset-4 hover:text-white">Mat Corner</a>
+        </nav>
+        <div class="text-xs font-mono uppercase text-[#FF4D6D]">{{ post.category or 'Mat Corner' }} &bull; {{ (post.published_at or '')[:10] }}</div>
+        <h1 class="font-poster text-[48px] sm:text-[72px] leading-[0.9] text-white uppercase">{{ post.title }}</h1>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-14 sm:py-20">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-8">
+        {% if post.featured_image %}
+        <div class="rounded-2xl overflow-hidden shadow-lg bg-[#0C0C0E]">
+            <img src="{{ post.featured_image }}" alt="{{ post.title }}" class="w-full max-h-[480px] object-cover">
+        </div>
+        {% endif %}
+        <div class="bg-white rounded-2xl p-8 sm:p-12 shadow-sm border border-black/5 revd-prose text-base sm:text-[17px] text-zinc-800">
+            {{ post.content | safe }}
+        </div>
+        <div>
+            <a href="{{ p }}/news" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B8163A] border-b border-[#B8163A] pb-1 hover:text-[#111113] hover:border-[#111113] transition">
+                &larr; Back to Mat Corner
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "revd/base.html" %}
+{% set p = rev_prefix | default('/rev-d') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">Instructors</span>
+        </nav>
+        <h1 class="font-poster text-[56px] sm:text-[82px] leading-[0.88] text-white uppercase">
+            INSTRUCTORS
+        </h1>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            Meet the black belt professors, national Judo &amp; wrestling champions, and seasoned grappling coaches who lead classes every day on the mats at St. Pete Brazilian Jiu-Jitsu.
+        </p>
+        <div class="pt-2">
+            <a href="{{ p }}/lineage" class="inline-flex items-center gap-2 text-sm font-semibold text-[#FF4D6D] border-b border-[#FF4D6D] pb-1 hover:text-white hover:border-white transition">
+                <span>Explore our BJJ Lineage (Carlos Gracie Jr. &rarr; Eduardo "Veio" de Lima &rarr; Sean Lynch)</span>
+                <span>&rarr;</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
+        {% for inst in instructors %}
+        <article class="bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div class="lg:col-span-4 bg-[#0C0C0E] relative min-h-[320px]">
+                <img src="{{ inst.image }}" alt="{{ inst.name }}" class="w-full h-full object-cover object-top">
+                <span class="absolute bottom-4 left-4 bg-[#0C0C0E]/90 border border-white/15 text-white text-xs font-mono uppercase px-3 py-1.5 rounded">
+                    {{ inst.rank }}
+                </span>
+            </div>
+            <div class="lg:col-span-8 p-7 sm:p-10 space-y-4 flex flex-col justify-between">
+                <div class="space-y-3">
+                    {% if inst.lineage %}
+                    <div class="text-xs font-mono uppercase tracking-wider text-zinc-500">{{ inst.lineage }}</div>
+                    {% endif %}
+                    <div>
+                        <h2 class="font-poster text-[42px] sm:text-[52px] leading-[0.92] text-[#111113] uppercase">
+                            <a href="{{ p }}/instructors/{{ inst.slug }}" class="hover:text-[#B8163A] transition">{{ inst.name }}</a>
+                        </h2>
+                        <div class="text-sm font-semibold text-[#B8163A] mt-1">{{ inst.role }} &bull; {{ inst.rank }}</div>
+                    </div>
+                    <div class="revd-prose text-sm sm:text-base text-zinc-700 leading-relaxed pt-1">
+                        {{ inst.bio | safe }}
+                    </div>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

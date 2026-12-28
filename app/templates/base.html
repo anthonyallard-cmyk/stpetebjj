@@ -530,17 +530,20 @@
     </footer>
 
     {% if compare_rev %}
-    <!-- Unobtrusive Rev A / Rev B / Rev C Preview Switcher (Shown ONLY on /rev-a, /rev-b, /rev-c) -->
+    <!-- Unobtrusive Rev A / Rev B / Rev C / Rev D Preview Switcher -->
     <div id="rev-compare-switcher" class="fixed {{ 'bottom-16' if is_admin else 'bottom-4' }} left-3 sm:left-4 z-40 inline-flex items-center gap-1 p-1.5 rounded-full bg-[#09090B]/95 border border-white/15 shadow-2xl text-xs font-bold backdrop-blur-md">
         <span class="hidden sm:inline px-2.5 text-[10px] font-mono-tech uppercase tracking-wider text-zinc-400">Preview:</span>
-        <a href="/rev-a" class="px-3 py-1.5 rounded-full transition {{ 'bg-[#CE1E36] text-white shadow' if compare_rev == 'a' else 'text-zinc-300 hover:text-white hover:bg-white/10' }}" {% if compare_rev == 'a' %}style="color:#FFFFFF !important;"{% endif %}>
+        <a href="/rev-a" class="px-2.5 py-1.5 rounded-full transition {{ 'bg-[#CE1E36] text-white shadow' if compare_rev == 'a' else 'text-zinc-300 hover:text-white hover:bg-white/10' }}" {% if compare_rev == 'a' %}style="color:#FFFFFF !important;"{% endif %}>
             Rev A
         </a>
-        <a href="/rev-b" class="px-3 py-1.5 rounded-full transition {{ 'bg-[#CE1E36] text-white shadow' if compare_rev == 'b' else 'text-zinc-300 hover:text-white hover:bg-white/10' }}" {% if compare_rev == 'b' %}style="color:#FFFFFF !important;"{% endif %}>
+        <a href="/rev-b" class="px-2.5 py-1.5 rounded-full transition {{ 'bg-[#CE1E36] text-white shadow' if compare_rev == 'b' else 'text-zinc-300 hover:text-white hover:bg-white/10' }}" {% if compare_rev == 'b' %}style="color:#FFFFFF !important;"{% endif %}>
             Rev B
         </a>
-        <a href="/rev-c" class="px-3 py-1.5 rounded-full transition {{ 'bg-[#CE1E36] text-white shadow' if compare_rev == 'c' else 'text-zinc-300 hover:text-white hover:bg-white/10' }}" {% if compare_rev == 'c' %}style="color:#FFFFFF !important;"{% endif %}>
+        <a href="/rev-c" class="px-2.5 py-1.5 rounded-full transition {{ 'bg-[#CE1E36] text-white shadow' if compare_rev == 'c' else 'text-zinc-300 hover:text-white hover:bg-white/10' }}" {% if compare_rev == 'c' %}style="color:#FFFFFF !important;"{% endif %}>
             Rev C
+        </a>
+        <a href="/rev-d" class="px-2.5 py-1.5 rounded-full transition {{ 'bg-[#CE1E36] text-white shadow' if compare_rev == 'd' else 'text-zinc-300 hover:text-white hover:bg-white/10' }}" {% if compare_rev == 'd' %}style="color:#FFFFFF !important;"{% endif %}>
+            Rev D
         </a>
     </div>
     {% endif %}
