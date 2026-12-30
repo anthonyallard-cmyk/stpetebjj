@@ -1,12 +1,13 @@
 import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Query
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from app.config import TEMPLATES_DIR
 from app.database import db_cursor
 from app.routers.frontend import get_common_context, load_memberships
+from app.services.zenplanner_schedule import fetch_week_schedule
 
 router = APIRouter(prefix="/rev-e")
 january_router = APIRouter()
@@ -160,10 +161,12 @@ async def root_january_special(request: Request):
 
 @router.get("/schedule", response_class=HTMLResponse)
 @router.get("/schedule/", response_class=HTMLResponse)
-async def reve_schedule(request: Request):
+async def reve_schedule(request: Request, week: int = Query(0, ge=-1, le=4)):
+    schedule_data = fetch_week_schedule(week_offset=week)
     ctx = _reve_ctx(
         request,
         active_nav="schedule",
+        schedule=schedule_data,
         meta_title="BJJ Class Schedule | St. Pete Brazilian Jiu-Jitsu",
     )
     return templates.TemplateResponse(request, "reve/schedule.html", ctx)

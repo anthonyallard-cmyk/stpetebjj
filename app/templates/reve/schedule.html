@@ -19,70 +19,156 @@
     </div>
 </section>
 
-<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-20">
+<section class="bg-[#F7F5F0] text-[#111113] py-14 sm:py-20">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
+        <!-- Header & Program Legend -->
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <h2 class="font-poster text-[42px] sm:text-[54px] leading-none text-[#111113] uppercase">
-                THIS WEEK ON THE MAT
-            </h2>
+            <div>
+                <h2 class="font-poster text-[42px] sm:text-[54px] leading-none text-[#111113] uppercase">
+                    UPCOMING CLASSES ON THE MAT
+                </h2>
+                <p class="text-xs sm:text-sm text-zinc-500 mt-1">
+                    Synced live with ZenPlanner • Updated automatically
+                </p>
+            </div>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-700">
                 <span><a href="{{ p }}/fundamentals" class="text-[#B8163A] font-bold underline underline-offset-4">Fundamentals:</a> 12-week curriculum, beginners welcome</span>
                 <span><a href="{{ p }}/advanced" class="text-[#B8163A] font-bold underline underline-offset-4">Advanced:</a> three stripes on white belt or higher</span>
             </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-lg border border-black/5 p-5 sm:p-8 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 text-xs text-zinc-500">
-                <span>Live academy calendar • Powered by ZenPlanner Studio</span>
-                <a href="https://stpetebjj.zenplanner.com/zenplanner/portal/calendar.cfm" target="_blank" rel="noopener" class="text-[#B8163A] font-semibold underline underline-offset-4">
-                    Schedule not showing? Open on ZenPlanner &#8599;
+        <!-- Clean Live Responsive Schedule Card (Zero Broken Third-Party Iframes!) -->
+        <div class="bg-white rounded-2xl shadow-lg border border-black/5 overflow-hidden">
+            <!-- Top Controls Bar: Week Switcher + Filter Pills + Full ZenPlanner Portal Link -->
+            <div class="px-5 sm:px-8 py-5 bg-[#0C0C0E] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Week Navigation -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    {% if schedule.week_offset > 0 %}
+                    <a href="{{ p }}/schedule?week={{ schedule.week_offset - 1 }}"
+                       class="px-3.5 py-2 rounded bg-white/10 hover:bg-white/20 text-xs font-bold uppercase tracking-wider transition">
+                        &larr; Prev Week
+                    </a>
+                    {% endif %}
+                    <a href="{{ p }}/schedule?week=0"
+                       class="px-3.5 py-2 rounded text-xs font-bold uppercase tracking-wider transition {{ 'bg-[#B8163A] text-white' if schedule.week_offset == 0 else 'bg-white/10 hover:bg-white/20 text-zinc-200' }}">
+                        This Week
+                    </a>
+                    <a href="{{ p }}/schedule?week=1"
+                       class="px-3.5 py-2 rounded text-xs font-bold uppercase tracking-wider transition {{ 'bg-[#B8163A] text-white' if schedule.week_offset == 1 else 'bg-white/10 hover:bg-white/20 text-zinc-200' }}">
+                        Next Week
+                    </a>
+                    {% if schedule.week_offset < 3 %}
+                    <a href="{{ p }}/schedule?week={{ schedule.week_offset + 1 }}"
+                       class="px-3.5 py-2 rounded bg-white/10 hover:bg-white/20 text-xs font-bold uppercase tracking-wider transition">
+                        +1 Week &rarr;
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Direct Member ZenPlanner Calendar Link -->
+                <a href="https://stpetebjj.sites.zenplanner.com/calendar.cfm" target="_blank" rel="noopener"
+                   class="text-xs font-bold text-[#FF4D6D] hover:text-white underline underline-offset-4 inline-flex items-center gap-1 self-start lg:self-center">
+                    <span>Open Full Calendar in ZenPlanner</span>
+                    <span>&#8599;</span>
                 </a>
             </div>
 
-            <div id="calendar_6c9eb298-1fa2-455c-b545-e89677f1cd74" class="min-h-[420px]"></div>
-            <script type="text/javascript">
-            (function(win, doc, zenJSHost, src, module, partitionApiKey, widgetInstanceId) {
-                win.zenplanner = win.zenplanner || {};
-                win.zenplanner.directLoadArgs = win.zenplanner.directLoadArgs || [];
-                var tryCount = 0, intervalId = null;
-                function afterLoad() {
-                    if (win.zenplanner.directLoader !== undefined && win.zenplanner.directLoader !== null) {
-                        clearInterval(intervalId);
-                        for (var i = 0, l = win.zenplanner.directLoadArgs.length; i < l; i++) {
-                            if (win.zenplanner.directLoadArgs[i].widgetInstanceId === widgetInstanceId) {
-                                win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
-                            }
-                        }
-                    } else if (tryCount++ > 200) {
-                        clearInterval(intervalId);
-                    }
-                }
-                if (win.zenplanner.directLoader === undefined || win.zenplanner.directLoader === null) {
-                    win.zenplanner.directLoadArgs.push({
-                        module: module,
-                        partitionApiKey: partitionApiKey,
-                        widgetInstanceId: widgetInstanceId
-                    });
-                    var s = doc.createElement('script');
-                    s.async = 1;
-                    s.src = zenJSHost + '/' + src;
-                    doc.head.appendChild(s);
-                    intervalId = setInterval(afterLoad, 50);
-                } else {
-                    win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
-                }
-            })(
-                window,
-                document,
-                'https://studio.zenplanner.com',
-                'zenplanner/studio/target/zp-widget-direct.js',
-                'calendar',
-                'e5375747-e005-479f-bf4c-a6963ec54790',
-                '6c9eb298-1fa2-455c-b545-e89677f1cd74'
-            );
-            </script>
+            <!-- Interactive Category Filter Pills -->
+            <div class="px-5 sm:px-8 py-4 bg-[#F7F5F0] border-b border-zinc-200 flex flex-wrap items-center gap-2">
+                <button type="button" data-sched-filter="all" class="sched-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#111113] text-white transition">All Classes</button>
+                <button type="button" data-sched-filter="fundamentals" class="sched-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 text-zinc-700 hover:border-[#B8163A] transition">Fundamentals (Beginners)</button>
+                <button type="button" data-sched-filter="advanced" class="sched-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 text-zinc-700 hover:border-[#B8163A] transition">Advanced (3+ Stripes)</button>
+                <button type="button" data-sched-filter="nogi" class="sched-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 text-zinc-700 hover:border-[#B8163A] transition">No-Gi</button>
+                <button type="button" data-sched-filter="takedowns" class="sched-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-zinc-300 text-zinc-700 hover:border-[#B8163A] transition">Takedowns &amp; Open Mat</button>
+            </div>
+
+            <!-- Live Day-by-Day Class Schedule -->
+            <div class="p-5 sm:p-8">
+                {% if schedule.live_ok and schedule.days %}
+                <div id="sched-days-list" class="space-y-8">
+                    {% for day in schedule.days %}
+                    <div class="sched-day-group space-y-3">
+                        <div class="flex items-center justify-between border-b-2 border-[#111113] pb-2">
+                            <h3 class="font-poster text-[30px] sm:text-[34px] leading-none text-[#111113] uppercase">
+                                {{ day.date_label }}
+                            </h3>
+                            <span class="text-xs font-mono text-zinc-500">{{ day.sessions | length }} {{ 'class' if day.sessions|length == 1 else 'classes' }}</span>
+                        </div>
+
+                        <div class="divide-y divide-zinc-200">
+                            {% for s in day.sessions %}
+                            <div class="sched-session-row py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 {{ 'opacity-55' if s.canceled else '' }}"
+                                 data-cat="{{ s.category }}"
+                                 data-nogi="{{ 'true' if s.is_nogi else 'false' }}">
+                                <div class="flex items-start sm:items-center gap-4 min-w-0">
+                                    <!-- Crisp Time Pill -->
+                                    <div class="w-24 shrink-0 font-mono text-sm font-bold text-[#111113] pt-0.5 sm:pt-0">
+                                        {{ s.time }}
+                                    </div>
+                                    <!-- Class Name, Badge & Instructor -->
+                                    <div class="min-w-0 space-y-1">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="font-bold text-base text-[#111113] {{ 'line-through' if s.canceled else '' }}">{{ s.title }}</span>
+                                            {% if s.canceled %}
+                                            <span class="px-2 py-0.5 rounded-[3px] bg-zinc-200 text-zinc-700 text-[10px] font-bold uppercase tracking-wider">Canceled</span>
+                                            {% elif s.category == 'fundamentals' %}
+                                            <span class="px-2 py-0.5 rounded-[3px] bg-[#B8163A] text-white text-[10px] font-bold uppercase tracking-wider">Beginners Welcome</span>
+                                            {% elif s.category == 'advanced' %}
+                                            <span class="px-2 py-0.5 rounded-[3px] bg-[#111113] text-white text-[10px] font-bold uppercase tracking-wider">3+ Stripes</span>
+                                            {% elif s.category == 'takedowns' %}
+                                            <span class="px-2 py-0.5 rounded-[3px] bg-zinc-800 text-white text-[10px] font-bold uppercase tracking-wider">Takedowns</span>
+                                            {% elif s.category == 'open-mat' %}
+                                            <span class="px-2 py-0.5 rounded-[3px] bg-zinc-200 text-zinc-800 text-[10px] font-bold uppercase tracking-wider">Open Mat</span>
+                                            {% else %}
+                                            <span class="px-2 py-0.5 rounded-[3px] bg-zinc-200 text-zinc-800 text-[10px] font-bold uppercase tracking-wider">All Levels</span>
+                                            {% endif %}
+                                        </div>
+                                        {% if s.instructor %}
+                                        <div class="text-xs text-zinc-500">Instructor: <span class="font-medium text-zinc-700">{{ s.instructor }}</span></div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+                                <!-- Right Action -->
+                                {% if not s.canceled %}
+                                <div class="sm:shrink-0 pl-28 sm:pl-0">
+                                    {% if s.is_beginner_friendly %}
+                                    <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener"
+                                       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] bg-[#B8163A] hover:bg-[#D11A42] text-white text-xs font-bold uppercase tracking-wider transition">
+                                        <span>Try Free</span>
+                                        <span>&#8599;</span>
+                                    </a>
+                                    {% else %}
+                                    <a href="https://stpetebjj.sites.zenplanner.com/calendar.cfm" target="_blank" rel="noopener"
+                                       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] border border-zinc-300 hover:border-[#111113] text-zinc-700 hover:text-[#111113] text-xs font-bold uppercase tracking-wider transition">
+                                        <span>Member RSVP</span>
+                                        <span>&#8599;</span>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div id="sched-empty-filter" class="hidden py-12 text-center text-zinc-600 text-sm">
+                    No classes match that filter for this week — try switching to <strong>Next Week</strong> or <strong>All Classes</strong>.
+                </div>
+                {% else %}
+                <div class="py-12 text-center space-y-4">
+                    <p class="text-zinc-700 text-base">View our live weekly class schedule directly on ZenPlanner:</p>
+                    <a href="https://stpetebjj.sites.zenplanner.com/calendar.cfm" target="_blank" rel="noopener"
+                       class="revd-btn inline-block bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none">
+                        OPEN LIVE SCHEDULE ON ZENPLANNER &#8599;
+                    </a>
+                </div>
+                {% endif %}
+            </div>
         </div>
 
+        <!-- First-Timer Guidance Callout -->
         <div class="bg-[#EAE6DE] rounded-2xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-8 space-y-3">
                 <h2 class="font-poster text-[38px] sm:text-[48px] leading-[0.95] text-[#111113] uppercase">
@@ -93,8 +179,8 @@
                 </p>
             </div>
             <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-                <a href="{{ p }}/free-class" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none">
-                    BOOK YOUR FREE FIRST CLASS
+                <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none">
+                    BOOK YOUR FREE FIRST CLASS &#8599;
                 </a>
                 <a href="{{ p }}/faq" class="revd-btn border border-[#111113] hover:bg-[#111113] hover:text-white text-[#111113] px-6 py-3.5 text-[20px] leading-none">
                     FIRST-CLASS FAQ
@@ -103,4 +189,53 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const btns = Array.from(document.querySelectorAll(".sched-filter-btn"));
+    const rows = Array.from(document.querySelectorAll(".sched-session-row"));
+    const dayGroups = Array.from(document.querySelectorAll(".sched-day-group"));
+    const emptyMsg = document.getElementById("sched-empty-filter");
+
+    btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const filter = btn.getAttribute("data-sched-filter");
+            btns.forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle("bg-[#111113]", active);
+                b.classList.toggle("text-white", active);
+                b.classList.toggle("bg-white", !active);
+                b.classList.toggle("border", !active);
+                b.classList.toggle("border-zinc-300", !active);
+                b.classList.toggle("text-zinc-700", !active);
+            });
+
+            let visibleTotal = 0;
+            rows.forEach((row) => {
+                const cat = row.getAttribute("data-cat");
+                const isNogi = row.getAttribute("data-nogi") === "true";
+                let show = false;
+                if (filter === "all") show = true;
+                else if (filter === "nogi") show = isNogi;
+                else if (filter === "takedowns") show = (cat === "takedowns" || cat === "open-mat");
+                else show = (cat === filter);
+
+                row.classList.toggle("hidden", !show);
+                if (show) visibleTotal++;
+            });
+
+            dayGroups.forEach((grp) => {
+                const anyVisible = grp.querySelectorAll(".sched-session-row:not(.hidden)").length > 0;
+                grp.classList.toggle("hidden", !anyVisible);
+            });
+
+            if (emptyMsg) {
+                emptyMsg.classList.toggle("hidden", visibleTotal > 0);
+            }
+        });
+    });
+});
+</script>
 {% endblock %}
