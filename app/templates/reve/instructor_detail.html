@@ -1,0 +1,42 @@
+{% extends "reve/base.html" %}
+{% set p = rev_prefix | default('/rev-e') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-14 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <a href="{{ p }}/instructors" class="underline underline-offset-4 hover:text-white">Instructors</a>
+            <span>/</span>
+            <span class="text-zinc-300">{{ instructor.name }}</span>
+        </nav>
+        <h1 class="font-poster text-[52px] sm:text-[78px] leading-[0.88] text-white uppercase">{{ instructor.name }}</h1>
+        <p class="text-[#FF4D6D] font-semibold text-base sm:text-lg">{{ instructor.role }} &bull; {{ instructor.rank }}</p>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-4">
+            <div class="rounded-2xl overflow-hidden shadow-xl bg-[#0C0C0E]">
+                <img src="{{ instructor.image }}" alt="{{ instructor.name }}" class="w-full h-auto object-cover">
+            </div>
+            <div class="mt-6">
+                <a href="{{ p }}/instructors" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B8163A] border-b border-[#B8163A] pb-1 hover:text-[#111113] hover:border-[#111113] transition">
+                    &larr; All St. Pete BJJ Instructors
+                </a>
+            </div>
+        </div>
+        <div class="lg:col-span-8 bg-white rounded-2xl p-8 sm:p-12 shadow-sm border border-black/5 space-y-5">
+            {% if instructor.lineage %}
+            <div class="text-xs font-mono uppercase tracking-wider text-zinc-500">{{ instructor.lineage }}</div>
+            {% endif %}
+            <div class="revd-prose text-base sm:text-[17px] text-zinc-800">
+                {{ instructor.bio | safe }}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "reve/base.html" %}
+{% set p = rev_prefix | default('/rev-e') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">Advanced Classes</span>
+        </nav>
+        <div>
+            <span class="inline-block bg-[#B8163A] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[3px] mb-3">
+                Three Stripes on White Belt or Higher
+            </span>
+            <h1 class="font-poster text-[56px] sm:text-[82px] leading-[0.88] text-white uppercase">
+                ADVANCED CLASSES
+            </h1>
+        </div>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            Deeper technical exploration, problem-solving, and live training led by our experienced black belt coaching staff.
+        </p>
+        <div class="flex flex-wrap gap-3.5 pt-2">
+            <a href="{{ p }}/free-class" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none">
+                BOOK YOUR FREE FIRST CLASS
+            </a>
+            <a href="{{ p }}/schedule" class="revd-btn border border-white/75 hover:bg-white/10 text-white px-7 py-3.5 text-[20px] leading-none">
+                VIEW WEEKLY SCHEDULE
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7 space-y-8">
+            <div class="rounded-xl overflow-hidden shadow-lg bg-[#0C0C0E]">
+                <img src="/wp-content/uploads/2016/11/guardpassweb.jpg" alt="St. Pete BJJ Advanced Classes" class="w-full h-[320px] sm:h-[400px] object-cover">
+            </div>
+
+            <div class="space-y-5 text-base sm:text-[18px] text-zinc-800 leading-[1.75]">
+                <p>
+                    Our Advanced classes build on the Fundamentals through deeper technical exploration, problem-solving and live training. Instructors bring their own expertise, interests and discoveries to the mats, allowing students to explore different approaches and develop a jiu-jitsu game of their own.
+                </p>
+                <p class="font-semibold text-[#111113]">
+                    Advanced classes are open to students with three stripes on their white belt or higher.
+                </p>
+            </div>
+
+            <div class="bg-[#EAE6DE] rounded-xl p-7 space-y-2 border border-black/5">
+                <h2 class="font-poster text-[32px] leading-none text-[#111113] uppercase">VISITING FROM ANOTHER ACADEMY?</h2>
+                <p class="text-sm sm:text-base text-zinc-700 leading-relaxed">
+                    Experienced students visiting St. Petersburg are always welcome on our mats. Our single-class drop-in rate is $20, and we proudly recognize BJJ Globetrotters members.
+                </p>
+            </div>
+        </div>
+
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+            <div class="bg-[#0C0C0E] text-white rounded-xl overflow-hidden shadow-xl border-t-4 border-[#B8163A]">
+                <div class="p-8 space-y-5">
+                    <h3 class="font-poster text-[36px] leading-[0.95] text-white uppercase">TRAIN WITH US</h3>
+                    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                        Your first class is free, with no obligation to join. Train both Gi and No-Gi alongside welcoming, experienced training partners.
+                    </p>
+                    <div class="space-y-3 pt-1">
+                        <a href="{{ p }}/free-class" class="revd-btn block w-full py-4 bg-[#B8163A] hover:bg-[#D11A42] text-white text-center text-[21px] leading-none">
+                            BOOK YOUR FREE FIRST CLASS
+                        </a>
+                        <a href="{{ p }}/schedule" class="revd-btn block w-full py-3.5 border border-white/60 hover:bg-white/10 text-white text-center text-[20px] leading-none">
+                            VIEW CLASS SCHEDULE
+                        </a>
+                    </div>
+                    <div class="pt-3 border-t border-white/15 text-xs text-zinc-400">
+                        Questions? <a href="sms:+17276194255" class="text-white underline underline-offset-4 font-semibold">Text (727) 619-4255</a> (preferred)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

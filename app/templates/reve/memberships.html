@@ -1,0 +1,161 @@
+{% extends "reve/base.html" %}
+{% set p = rev_prefix | default('/rev-e') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">Memberships &amp; Rates</span>
+        </nav>
+        <h1 class="font-poster text-[56px] sm:text-[80px] leading-[0.9] text-white uppercase">
+            MEMBERSHIPS &amp; RATES
+        </h1>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-3xl leading-relaxed">
+            Our regular memberships are billed month to month, with no long-term commitment. We require 15 days’ notice to cancel. Your first class is always free, so come train with us and see if the academy is right for you.
+        </p>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16">
+        <!-- January Special Callout Banner -->
+        <div class="bg-[#0C0C0E] text-white rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border-l-4 border-[#B8163A]">
+            <div class="space-y-1">
+                <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#FF4D6D]">New Year Promotion &bull; January 1–31, 2027</div>
+                <div class="font-poster text-[34px] leading-none text-white uppercase">TWO MONTHS OF JIU-JITSU + A FREE GI FOR JUST $199</div>
+                <p class="text-sm text-zinc-300">Designed exclusively for brand-new beginners with no prior BJJ experience.</p>
+            </div>
+            <a href="{{ p }}/january-special" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none shrink-0 text-center">
+                GET STARTED FOR $199 &rarr;
+            </a>
+        </div>
+
+        <!-- Monthly & Unlimited Membership Rates -->
+        <div class="space-y-8">
+            <h2 class="font-poster text-[46px] sm:text-[60px] leading-[0.9] text-[#111113] uppercase">
+                MEMBERSHIP RATES
+            </h2>
+
+            {% set ns = namespace(recurring=[], packs=[]) %}
+            {% for m in memberships %}
+                {% if m.slug in ('unlimited-monthly', 'unlimited-juniors', '6-months-unlimited') or 'month' in (m.billing_period | lower) %}
+                    {% set ns.recurring = ns.recurring + [m] %}
+                {% elif 'free' not in (m.slug | lower) %}
+                    {% set ns.packs = ns.packs + [m] %}
+                {% endif %}
+            {% endfor %}
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+                {% for m in ns.recurring %}
+                <div class="relative rounded-xl shadow-md flex flex-col justify-between p-8 pt-9 {{ 'bg-[#0C0C0E] text-white border-t-4 border-[#B8163A]' if m.featured else 'bg-white text-[#111113] border-t-4 border-[#111113]' }}">
+                    {% if m.featured %}
+                    <span class="absolute -top-3.5 left-7 bg-[#B8163A] text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-[3px] shadow">
+                        MOST POPULAR
+                    </span>
+                    {% endif %}
+
+                    <div class="space-y-4">
+                        <h3 class="font-poster text-[32px] leading-none uppercase {{ 'text-white' if m.featured else 'text-[#111113]' }}">
+                            {{ m.name }}
+                        </h3>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-poster text-[68px] leading-[0.85] {{ 'text-white' if m.featured else 'text-[#111113]' }}">
+                                {{ m.price_display }}
+                            </span>
+                            <span class="text-sm font-medium {{ 'text-zinc-300' if m.featured else 'text-zinc-600' }}">
+                                {{ m.billing_period }}
+                            </span>
+                        </div>
+                        <p class="text-sm leading-relaxed {{ 'text-zinc-300' if m.featured else 'text-zinc-600' }}">
+                            {{ m.clean_description }}
+                        </p>
+                        {% if m.clean_features %}
+                        <ul class="space-y-2 pt-3 border-t {{ 'border-white/15 text-zinc-200' if m.featured else 'border-zinc-200 text-zinc-700' }} text-sm">
+                            {% for feat in m.clean_features %}
+                            <li class="flex items-start gap-2">
+                                <span class="text-[#B8163A] font-bold">&#10003;</span>
+                                <span>{{ feat }}</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </div>
+
+                    <div class="pt-7">
+                        {% if m.external_url %}
+                        <a href="{{ m.external_url }}" target="_blank" rel="noopener"
+                           class="revd-btn block w-full py-3.5 text-center text-[20px] leading-none {{ 'bg-[#B8163A] hover:bg-[#D11A42] text-white' if m.featured else 'bg-[#0C0C0E] hover:bg-[#B8163A] text-white' }}">
+                            REGISTER ONLINE &#8599;
+                        </a>
+                        {% else %}
+                        <a href="{{ p }}/free-class" class="revd-btn block w-full py-3.5 text-center text-[20px] leading-none bg-[#B8163A] hover:bg-[#D11A42] text-white">
+                            BOOK YOUR FREE FIRST CLASS
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Individual Class Rates & Packages -->
+        {% if ns.packs %}
+        <div class="space-y-8">
+            <h2 class="font-poster text-[42px] sm:text-[54px] leading-[0.9] text-[#111113] uppercase">
+                INDIVIDUAL CLASS RATES &amp; PACKAGES
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                {% for m in ns.packs %}
+                <div class="bg-white rounded-xl shadow-sm border-t-4 border-[#111113] p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <h3 class="font-poster text-[28px] leading-none text-[#111113] uppercase">{{ m.name }}</h3>
+                        <div class="flex items-baseline gap-2">
+                            <span class="font-poster text-[52px] leading-[0.85] text-[#111113]">{{ m.price_display }}</span>
+                            <span class="text-xs font-medium text-zinc-500">{{ m.billing_period }}</span>
+                        </div>
+                        <p class="text-sm text-zinc-600 leading-relaxed">{{ m.clean_description }}</p>
+                    </div>
+                    <div>
+                        {% if m.external_url %}
+                        <a href="{{ m.external_url }}" target="_blank" rel="noopener" class="revd-btn block w-full py-3 text-center text-[18px] leading-none border border-[#111113] hover:bg-[#111113] hover:text-white text-[#111113]">
+                            PURCHASE ON ZENPLANNER &#8599;
+                        </a>
+                        {% else %}
+                        <a href="sms:+17276194255" class="revd-btn block w-full py-3 text-center text-[18px] leading-none border border-[#111113] hover:bg-[#111113] hover:text-white text-[#111113]">
+                            TEXT (727) 619-4255
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Billing Terms, Discounts & Visitors -->
+        <div class="bg-[#EAE6DE] rounded-2xl p-8 sm:p-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-2">
+                <h3 class="font-poster text-[30px] leading-none text-[#111113] uppercase">MONTH-TO-MONTH TERMS</h3>
+                <p class="text-sm text-zinc-700 leading-relaxed">
+                    Our regular memberships are billed month to month, with no long-term commitment. We require 15 days’ notice to cancel.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-poster text-[30px] leading-none text-[#111113] uppercase">DISCOUNTS AVAILABLE</h3>
+                <p class="text-sm text-zinc-700 leading-relaxed">
+                    We offer discounts for <strong>students, military/veterans, law enforcement, and families</strong>. Text <a href="sms:+17276194255" class="text-[#B8163A] font-semibold underline underline-offset-4">(727) 619-4255</a> for details.
+                </p>
+            </div>
+            <div class="space-y-2">
+                <h3 class="font-poster text-[30px] leading-none text-[#111113] uppercase">VISITORS WELCOME</h3>
+                <p class="text-sm text-zinc-700 leading-relaxed">
+                    We welcome visiting students from all academies and affiliations. Our single-class drop-in rate is $20, and we recognize <strong>BJJ Globetrotters</strong> members.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

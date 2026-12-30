@@ -1,0 +1,107 @@
+{% extends "reve/base.html" %}
+{% set p = rev_prefix | default('/rev-e') %}
+
+{% block content %}
+<!-- Dark Inner Hero: LIFE ON THE MATS -->
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">Life on the Mats</span>
+        </nav>
+        <h1 class="font-poster text-[56px] sm:text-[82px] leading-[0.88] text-white uppercase">
+            LIFE ON THE MATS
+        </h1>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            Get a glimpse of everyday life at St. Pete BJJ, from classes and training sessions to seminars, promotions and time spent together on the mats.
+        </p>
+        <div class="pt-2">
+            <a href="https://www.instagram.com/StPeteBJJ/" target="_blank" rel="noopener"
+               class="revd-btn inline-flex items-center gap-2.5 bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none shadow-lg">
+                <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>FOLLOW US ON INSTAGRAM</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Representative Academy Photo Showcase (Click Any Photo for Fullscreen Lightbox) -->
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-20">
+        <div class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="font-poster text-[42px] sm:text-[56px] leading-[0.9] text-[#111113] uppercase">
+                        AROUND THE ACADEMY
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-600 mt-1">Click any photo to view full screen.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {% for item in featured_photos %}
+                <a href="{{ item.src }}"
+                   data-lightbox-src="{{ item.src }}"
+                   data-lightbox-caption="{{ item.caption }}"
+                   class="group relative rounded-xl overflow-hidden bg-[#0C0C0E] aspect-[4/3] shadow-md block">
+                    <img src="{{ item.src }}" alt="{{ item.caption }}" loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-5">
+                        <span class="text-white text-sm font-semibold">{{ item.caption }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Latest Instagram Feed Section (@StPeteBJJ) -->
+        <div class="bg-white rounded-2xl shadow-sm border border-black/5 p-7 sm:p-10 space-y-7">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-zinc-200">
+                <div class="flex items-center gap-4">
+                    <div class="w-16 h-16 rounded-full bg-white p-0.5 border-2 border-[#B8163A] shadow shrink-0 overflow-hidden">
+                        <img src="/static/images/logo-medallion.png?v=5" alt="@StPeteBJJ on Instagram" class="w-full h-full object-contain rounded-full">
+                    </div>
+                    <div>
+                        <div class="font-poster text-[32px] sm:text-[38px] leading-none text-[#111113] uppercase">LATEST FROM @STPETEBJJ</div>
+                        <p class="text-sm text-zinc-600 mt-0.5">Daily training moments, belt promotions, seminars, and community updates on Instagram.</p>
+                    </div>
+                </div>
+                <a href="https://www.instagram.com/StPeteBJJ/" target="_blank" rel="noopener"
+                   class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none text-center shrink-0">
+                    FOLLOW US ON INSTAGRAM &#8599;
+                </a>
+            </div>
+
+            {% if site.get('instagram_embed_html') %}
+            <!-- Live Auto-Updating Instagram Feed Embed (Configured via Admin Settings) -->
+            <div class="w-full">
+                {{ site.get('instagram_embed_html') | safe }}
+            </div>
+            {% else %}
+            <!-- Live Visual Preview Grid (Automatically Replaced Once Instagram Feed Widget Token/Embed Is Connected in Admin) -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                {% for item in instagram_preview_photos %}
+                <a href="https://www.instagram.com/StPeteBJJ/" target="_blank" rel="noopener"
+                   class="group relative aspect-square rounded-lg overflow-hidden bg-[#0C0C0E] block">
+                    <img src="{{ item.src }}" alt="{{ item.caption }}" loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="text-white text-xs font-bold uppercase tracking-wider">View on IG &#8599;</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+            <div class="text-center pt-2">
+                <a href="https://www.instagram.com/StPeteBJJ/" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B8163A] border-b border-[#B8163A] pb-1 hover:text-[#111113] hover:border-[#111113] transition">
+                    <span>See more posts from @StPeteBJJ on Instagram</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "reve/base.html" %}
+{% set p = rev_prefix | default('/rev-e') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">Class Schedule</span>
+        </nav>
+        <h1 class="font-poster text-[56px] sm:text-[80px] leading-[0.9] text-white uppercase">
+            CLASS SCHEDULE
+        </h1>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            Your first class is free, with no obligation to join. We recommend Gi Fundamentals for beginners.
+        </p>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-20">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <h2 class="font-poster text-[42px] sm:text-[54px] leading-none text-[#111113] uppercase">
+                THIS WEEK ON THE MAT
+            </h2>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-700">
+                <span><a href="{{ p }}/fundamentals" class="text-[#B8163A] font-bold underline underline-offset-4">Fundamentals:</a> 12-week curriculum, beginners welcome</span>
+                <span><a href="{{ p }}/advanced" class="text-[#B8163A] font-bold underline underline-offset-4">Advanced:</a> three stripes on white belt or higher</span>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-black/5 p-5 sm:p-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 text-xs text-zinc-500">
+                <span>Live academy calendar • Powered by ZenPlanner Studio</span>
+                <a href="https://stpetebjj.zenplanner.com/zenplanner/portal/calendar.cfm" target="_blank" rel="noopener" class="text-[#B8163A] font-semibold underline underline-offset-4">
+                    Schedule not showing? Open on ZenPlanner &#8599;
+                </a>
+            </div>
+
+            <div id="calendar_6c9eb298-1fa2-455c-b545-e89677f1cd74" class="min-h-[420px]"></div>
+            <script type="text/javascript">
+            (function(win, doc, zenJSHost, src, module, partitionApiKey, widgetInstanceId) {
+                win.zenplanner = win.zenplanner || {};
+                win.zenplanner.directLoadArgs = win.zenplanner.directLoadArgs || [];
+                var tryCount = 0, intervalId = null;
+                function afterLoad() {
+                    if (win.zenplanner.directLoader !== undefined && win.zenplanner.directLoader !== null) {
+                        clearInterval(intervalId);
+                        for (var i = 0, l = win.zenplanner.directLoadArgs.length; i < l; i++) {
+                            if (win.zenplanner.directLoadArgs[i].widgetInstanceId === widgetInstanceId) {
+                                win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
+                            }
+                        }
+                    } else if (tryCount++ > 200) {
+                        clearInterval(intervalId);
+                    }
+                }
+                if (win.zenplanner.directLoader === undefined || win.zenplanner.directLoader === null) {
+                    win.zenplanner.directLoadArgs.push({
+                        module: module,
+                        partitionApiKey: partitionApiKey,
+                        widgetInstanceId: widgetInstanceId
+                    });
+                    var s = doc.createElement('script');
+                    s.async = 1;
+                    s.src = zenJSHost + '/' + src;
+                    doc.head.appendChild(s);
+                    intervalId = setInterval(afterLoad, 50);
+                } else {
+                    win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
+                }
+            })(
+                window,
+                document,
+                'https://studio.zenplanner.com',
+                'zenplanner/studio/target/zp-widget-direct.js',
+                'calendar',
+                'e5375747-e005-479f-bf4c-a6963ec54790',
+                '6c9eb298-1fa2-455c-b545-e89677f1cd74'
+            );
+            </script>
+        </div>
+
+        <div class="bg-[#EAE6DE] rounded-2xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-3">
+                <h2 class="font-poster text-[38px] sm:text-[48px] leading-[0.95] text-[#111113] uppercase">
+                    FIRST TIME? CHOOSE A FUNDAMENTALS CLASS.
+                </h2>
+                <p class="text-zinc-700 text-base leading-relaxed">
+                    Your first class is free, with no obligation to join. No experience or equipment is necessary. We recommend Gi Fundamentals for beginners — arrive 10 minutes early and we'll fit you with a clean loaner gi and introduce you to your training partner.
+                </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+                <a href="{{ p }}/free-class" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none">
+                    BOOK YOUR FREE FIRST CLASS
+                </a>
+                <a href="{{ p }}/faq" class="revd-btn border border-[#111113] hover:bg-[#111113] hover:text-white text-[#111113] px-6 py-3.5 text-[20px] leading-none">
+                    FIRST-CLASS FAQ
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

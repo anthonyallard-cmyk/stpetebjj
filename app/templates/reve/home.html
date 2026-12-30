@@ -1,0 +1,373 @@
+{% extends "reve/base.html" %}
+{% set p = rev_prefix | default('/rev-e') %}
+
+{% block content %}
+<!-- 0. SUBTLE JANUARY NEW YEAR SPECIAL ANNOUNCEMENT RIBBON -->
+<div class="bg-[#B8163A] text-white border-b border-black/15">
+    <div class="max-w-[1320px] mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm">
+        <div class="flex items-center gap-2 font-medium text-center sm:text-left">
+            <span class="px-2 py-0.5 rounded-[3px] bg-[#0C0C0E] text-white font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">Jan 1–31</span>
+            <span><strong>New Year Special:</strong> Two Months of Fundamentals Jiu-Jitsu + a Free Gi for Just <strong>$199</strong></span>
+        </div>
+        <a href="{{ p }}/january-special" class="font-bold underline underline-offset-4 hover:text-zinc-200 whitespace-nowrap">
+            View Offer &rarr;
+        </a>
+    </div>
+</div>
+
+<!-- 1. BOLD SPLIT HERO (SEAN'S EXACT COPY + REAL TEAM ON THE MATS) -->
+<section class="relative bg-[#0C0C0E] min-h-[560px] sm:min-h-[640px] lg:min-h-[690px] flex items-center overflow-hidden">
+    <div class="absolute inset-0 lg:left-[26%]">
+        <img src="/wp-content/uploads/2019/05/Slide2web.jpg"
+             alt="The St. Pete Brazilian Jiu-Jitsu team gathered on the blue mats in front of the academy's red wall"
+             class="w-full h-full object-cover object-[center_35%] lg:object-center">
+        <div class="absolute inset-0 bg-[#0C0C0E]/72 lg:bg-transparent"></div>
+        <div class="hidden lg:block absolute inset-0" style="background: linear-gradient(90deg, #0C0C0E 0%, #0C0C0E 15%, rgba(12,12,14,0.88) 32%, rgba(12,12,14,0.38) 54%, rgba(12,12,14,0.08) 78%, rgba(12,12,14,0.12) 100%);"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0C0C0E]/80 via-transparent to-[#0C0C0E]/35"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-24 w-full">
+        <div class="max-w-[560px] space-y-5">
+            <div class="font-poster text-[#FF4D6D] text-xl sm:text-2xl tracking-[0.09em] uppercase">
+                Brazilian Jiu-Jitsu in St. Petersburg, Florida
+            </div>
+
+            <h1 class="font-poster text-white text-[3.75rem] sm:text-[6.25rem] lg:text-[7.25rem] leading-[0.88] tracking-tight uppercase">
+                ST. PETE <span class="revd-outline-bjj">BJJ</span>
+            </h1>
+
+            <p class="text-zinc-200 text-base sm:text-[18px] leading-[1.68] font-normal">
+                Learn a new skill, challenge yourself, and become part of a community that enjoys training together. Whether you’re completely new to jiu-jitsu or have years of experience, you’ll find experienced instructors, supportive training partners and a welcoming place to improve.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+                <a href="{{ p }}/free-class" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-4 text-[21px] leading-none text-center shadow-lg">
+                    BOOK YOUR FREE FIRST CLASS
+                </a>
+                <a href="{{ p }}/schedule" class="revd-btn border border-white/75 hover:border-white hover:bg-white/10 text-white px-7 py-4 text-[21px] leading-none text-center">
+                    VIEW THE SCHEDULE
+                </a>
+            </div>
+
+            <p class="text-sm text-zinc-300 font-medium">
+                No experience necessary. We’ll provide a clean loaner gi.
+            </p>
+
+            <div class="pt-1">
+                <a href="{{ site.get('google_maps_url', 'https://maps.app.goo.gl/m6PtQRRiCUu4HEZQ7') }}" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-2 text-xs sm:text-sm text-zinc-300 hover:text-white transition">
+                    <span class="text-amber-400 tracking-tight">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <span class="font-semibold text-white">{{ site.get('google_rating', '5.0') }} Google Rating</span>
+                    <span class="text-zinc-400">({{ site.get('google_reviews_count', '54') }} reviews)</span>
+                    <span class="text-[#FF4D6D] underline underline-offset-4">Read reviews &#8599;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. CRIMSON "AT A GLANCE" 4-COLUMN BAR -->
+<section aria-label="At a glance" class="bg-[#B8163A] text-white">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 py-8 sm:py-9">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x lg:divide-white/20">
+            <div class="lg:pr-8">
+                <div class="font-poster text-[44px] sm:text-[52px] leading-[0.9] text-white">FREE</div>
+                <div class="text-sm text-white/90 mt-1">first class • clean loaner gi</div>
+            </div>
+            <div class="lg:px-8">
+                <div class="font-poster text-[44px] sm:text-[52px] leading-[0.9] text-white">MONTHLY</div>
+                <div class="text-sm text-white/90 mt-1">no long-term commitment ($130/mo)</div>
+            </div>
+            <div class="lg:px-8">
+                <div class="font-poster text-[44px] sm:text-[52px] leading-[0.9] text-white">12+</div>
+                <div class="text-sm text-white/90 mt-1">ages 12 and older welcome</div>
+            </div>
+            <a href="sms:+17276194255" class="lg:pl-8 block group">
+                <div class="font-poster text-[44px] sm:text-[52px] leading-[0.9] text-white group-hover:underline">TEXT</div>
+                <div class="text-sm text-white/90 mt-1">(727) 619-4255 (preferred)</div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 3. WARM BONE EDITORIAL: "GI AND NO-GI" + "FITNESS" + 01-04 LIST -->
+<section class="bg-[#F7F5F0] text-[#111113] py-20 sm:py-28">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-20 sm:space-y-28">
+        <!-- Row 1: Gi & No-Gi (Sean's Exact Copy) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div class="lg:col-span-5">
+                <h2 class="font-poster text-[48px] sm:text-[62px] leading-[0.93] text-[#111113] uppercase">
+                    TRAIN GI. TRAIN NO-GI.<br>BECOME A MORE COMPLETE GRAPPLER.
+                </h2>
+            </div>
+            <div class="lg:col-span-7 text-base sm:text-[19px] text-zinc-800 leading-[1.7] max-w-2xl">
+                <p>
+                    Our program embraces both traditional <a href="{{ p }}/fundamentals" class="text-[#B8163A] font-medium underline underline-offset-4 hover:text-[#96102E]">gi jiu-jitsu</a> and <a href="{{ p }}/schedule" class="text-[#B8163A] font-medium underline underline-offset-4 hover:text-[#96102E]">no-gi grappling</a>. Each develops different skills, and training in both gives students a deeper understanding of the art. Explore both styles and discover what you enjoy most.
+                </p>
+            </div>
+        </div>
+
+        <!-- Row 2: Fitness (Sean's Exact Copy) + 4th-Degree Belt Bar + Action Photo + 01-04 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div class="lg:col-span-4 space-y-6">
+                <h2 class="font-poster text-[48px] sm:text-[62px] leading-[0.93] text-[#111113] uppercase">
+                    GET IN SHAPE WHILE<br>LEARNING SOMETHING NEW
+                </h2>
+                <div class="h-2.5 w-48 bg-[#111113] flex overflow-hidden" aria-label="4th Degree Black Belt Rank Bar">
+                    <div class="w-[56%] bg-[#111113]"></div>
+                    <div class="w-[34%] bg-[#B8163A] flex items-center justify-evenly px-1">
+                        <span class="w-[3px] h-full bg-white"></span>
+                        <span class="w-[3px] h-full bg-white"></span>
+                        <span class="w-[3px] h-full bg-white"></span>
+                        <span class="w-[3px] h-full bg-white"></span>
+                    </div>
+                    <div class="w-[10%] bg-[#111113]"></div>
+                </div>
+                <p class="text-base sm:text-[17px] text-zinc-800 leading-[1.7]">
+                    Jiu-jitsu is a workout with a purpose. Every class presents new challenges, encourages problem-solving and helps you develop fitness, confidence and practical skills. Along the way, you’ll meet people who share your enthusiasm for learning.
+                </p>
+            </div>
+
+            <div class="lg:col-span-4">
+                <div class="rounded-xl overflow-hidden shadow-xl bg-[#0C0C0E] aspect-[4/5]">
+                    <img src="/wp-content/uploads/2016/11/scrambleweb.jpg"
+                         alt="Live Brazilian Jiu-Jitsu training in front of the St. Pete BJJ wall logo"
+                         class="w-full h-full object-cover object-left">
+                </div>
+            </div>
+
+            <div class="lg:col-span-4 pt-2">
+                <ol class="divide-y divide-zinc-900 border-b border-zinc-900">
+                    <li class="py-4 first:pt-0 flex items-baseline gap-4">
+                        <span class="font-poster text-2xl text-[#B8163A] leading-none">01</span>
+                        <span class="font-poster text-[38px] sm:text-[46px] text-[#111113] leading-[0.95] uppercase">FITNESS</span>
+                    </li>
+                    <li class="py-4 flex items-baseline gap-4">
+                        <span class="font-poster text-2xl text-[#B8163A] leading-none">02</span>
+                        <span class="font-poster text-[38px] sm:text-[46px] text-[#111113] leading-[0.95] uppercase">PROBLEM-SOLVING</span>
+                    </li>
+                    <li class="py-4 flex items-baseline gap-4">
+                        <span class="font-poster text-2xl text-[#B8163A] leading-none">03</span>
+                        <span class="font-poster text-[38px] sm:text-[46px] text-[#111113] leading-[0.95] uppercase">PRACTICAL SKILLS</span>
+                    </li>
+                    <li class="py-4 flex items-baseline gap-4">
+                        <span class="font-poster text-2xl text-[#B8163A] leading-none">04</span>
+                        <span class="font-poster text-[38px] sm:text-[46px] text-[#111113] leading-[0.95] uppercase">CONFIDENCE</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. STARK BLACK "OUR CLASSES" (12-WEEK FUNDAMENTALS & ADVANCED COPY) -->
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-20 sm:py-28">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <h2 class="font-poster text-[56px] sm:text-[72px] leading-[0.9] text-white uppercase">OUR CLASSES</h2>
+            <a href="{{ p }}/schedule" class="text-sm font-semibold text-[#FF4D6D] hover:text-white underline underline-offset-4 transition">
+                View live weekly schedule &rarr;
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+            <a href="{{ p }}/fundamentals" class="group rounded-xl overflow-hidden bg-[#15151A] border border-white/10 hover:border-[#B8163A] transition flex flex-col">
+                <div class="relative h-72 sm:h-80 overflow-hidden bg-black">
+                    <img src="/wp-content/uploads/2019/05/Slide-1.jpg" alt="Professor Sean Lynch teaching Fundamentals BJJ" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-4 left-4 bg-[#B8163A] text-white text-xs font-bold px-3.5 py-1.5 rounded-[3px] shadow">Start here</span>
+                </div>
+                <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2.5">
+                        <h3 class="font-poster text-[38px] leading-none text-white group-hover:text-[#FF4D6D] transition">FUNDAMENTALS CLASSES</h3>
+                        <p class="text-zinc-300 text-base leading-relaxed">
+                            Our 12-week Fundamentals curriculum introduces the essential positions, movements and techniques of Brazilian Jiu-Jitsu. New students can begin at any point and are paired with a more experienced student to help them get comfortable on the mats.
+                        </p>
+                    </div>
+                    <div class="text-[#FF4D6D] font-semibold text-sm inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                        <span>Explore Fundamentals</span>
+                        <span>&rarr;</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="{{ p }}/advanced" class="group rounded-xl overflow-hidden bg-[#15151A] border border-white/10 hover:border-[#B8163A] transition flex flex-col">
+                <div class="relative h-72 sm:h-80 overflow-hidden bg-black">
+                    <img src="/wp-content/uploads/2016/11/guardpassweb.jpg" alt="Advanced Brazilian Jiu-Jitsu" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <span class="absolute top-4 left-4 bg-[#B8163A] text-white text-xs font-bold px-3.5 py-1.5 rounded-[3px] shadow">Three stripes &amp; higher</span>
+                </div>
+                <div class="p-7 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
+                    <div class="space-y-2.5">
+                        <h3 class="font-poster text-[38px] leading-none text-white group-hover:text-[#FF4D6D] transition">ADVANCED CLASSES</h3>
+                        <p class="text-zinc-300 text-base leading-relaxed">
+                            Our Advanced classes build on the Fundamentals through deeper technical exploration, problem-solving and live training — open to students with three stripes on their white belt or higher.
+                        </p>
+                    </div>
+                    <div class="text-[#FF4D6D] font-semibold text-sm inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
+                        <span>Explore Advanced</span>
+                        <span>&rarr;</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <a href="{{ p }}/fundamentals" class="group flex items-center gap-4 p-4 rounded-xl bg-[#15151A] border border-white/10 hover:border-[#B8163A] transition">
+                <img src="/wp-content/uploads/2016/11/armbarweb.jpg" alt="Gi Jiu-Jitsu" class="w-16 h-16 rounded-lg object-cover shrink-0">
+                <div>
+                    <h4 class="font-poster text-[26px] leading-none text-white group-hover:text-[#FF4D6D] transition">GI JIU-JITSU</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-1">Traditional Brazilian Jiu-Jitsu in the gi.</p>
+                </div>
+            </a>
+            <a href="{{ p }}/schedule" class="group flex items-center gap-4 p-4 rounded-xl bg-[#15151A] border border-white/10 hover:border-[#B8163A] transition">
+                <img src="/wp-content/uploads/2016/11/scissorsweepweb.jpg" alt="No-Gi Grappling" class="w-16 h-16 rounded-lg object-cover shrink-0">
+                <div>
+                    <h4 class="font-poster text-[26px] leading-none text-white group-hover:text-[#FF4D6D] transition">NO-GI</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-1">Brazilian Jiu-Jitsu without the gi.</p>
+                </div>
+            </a>
+            <a href="{{ p }}/schedule" class="group flex items-center gap-4 p-4 rounded-xl bg-[#15151A] border border-white/10 hover:border-[#B8163A] transition">
+                <img src="/wp-content/uploads/2015/09/1532000_636794079699663_806380614_n.jpg" alt="Judo and Takedowns" class="w-16 h-16 rounded-lg object-cover shrink-0">
+                <div>
+                    <h4 class="font-poster text-[26px] leading-none text-white group-hover:text-[#FF4D6D] transition">JUDO &amp; TAKEDOWNS</h4>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-1">Throws, wrestling entries, and takedowns.</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- 5. FULL-BLEED "GUEST INSTRUCTORS & SEMINARS" -->
+<section class="relative min-h-[440px] sm:min-h-[520px] flex items-center overflow-hidden bg-[#0C0C0E]">
+    <img src="/wp-content/uploads/2016/12/seangregrichweb.jpg" alt="Guest black belt instructors and seminars at St. Pete BJJ" class="absolute inset-0 w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0C0C0E]/55 via-[#0C0C0E]/25 to-[#0C0C0E]/45"></div>
+
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 py-14 w-full flex justify-center lg:justify-end">
+        <div class="bg-[#B8163A] text-white p-8 sm:p-11 rounded-xl shadow-2xl max-w-md space-y-5">
+            <h2 class="font-poster text-[44px] sm:text-[54px] leading-[0.92] text-white uppercase">
+                GUEST INSTRUCTORS<br>&amp; SEMINARS
+            </h2>
+            <p class="text-white/95 text-base leading-relaxed">
+                In addition to our regular class schedule, we often welcome guest instructors and offer seminars from top competitors and teachers in the Brazilian Jiu-Jitsu world.
+            </p>
+            <div class="pt-1">
+                <a href="{{ p }}/life-on-the-mats" class="inline-flex items-center gap-2 font-semibold text-sm text-white border-b-2 border-white/80 hover:border-white pb-1 transition">
+                    <span>See Life on the Mats</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. OUR COMMUNITY: 7-COLUMN B&W INSTRUCTORS + "FUN. WELCOMING. CLEAN." -->
+<section class="bg-[#F7F5F0] text-[#111113] py-20 sm:py-28">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-24 sm:space-y-32">
+        <div class="space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <h2 class="font-poster text-[48px] sm:text-[66px] leading-[0.92] text-[#111113] uppercase max-w-2xl">
+                    LEARN FROM BLACK BELTS<br>WHO STILL LOVE TO TRAIN
+                </h2>
+                <a href="{{ p }}/instructors" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B8163A] border-b border-[#B8163A] pb-1 hover:text-[#111113] hover:border-[#111113] transition self-start md:self-end shrink-0">
+                    <span>Meet the instructors</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                {% for inst in instructors %}
+                <a href="{{ p }}/instructors/{{ inst.slug }}" class="group block space-y-2.5">
+                    <div class="aspect-[3/4] rounded-xl overflow-hidden bg-zinc-900 shadow-sm">
+                        <img src="{{ inst.image }}" alt="{{ inst.name }}" class="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 group-hover:scale-105 transition duration-300">
+                    </div>
+                    <div class="space-y-0.5">
+                        <h3 class="font-poster text-[22px] leading-[1.0] text-[#111113] group-hover:text-[#B8163A] transition uppercase">
+                            {{ inst.name | replace('Professor ', '') | replace('Coach ', '') }}
+                        </h3>
+                        <p class="text-[12px] text-zinc-600 leading-snug">{{ inst.rank }}</p>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div class="lg:col-span-7 grid grid-cols-12 gap-4">
+                <div class="col-span-6">
+                    <div class="rounded-xl overflow-hidden shadow-lg h-[360px] sm:h-[440px] bg-zinc-900">
+                        <img src="/wp-content/uploads/2016/11/classphotoweb.jpg" alt="St. Pete BJJ students smiling on the mats" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div class="col-span-6 flex flex-col gap-4">
+                    <div class="rounded-xl overflow-hidden shadow-lg h-[172px] sm:h-[212px] bg-zinc-900">
+                        <img src="/wp-content/uploads/2019/02/BJJ_Promotions_2019-65.jpg" alt="Belt promotions at St. Pete BJJ" class="w-full h-full object-cover">
+                    </div>
+                    <div class="rounded-xl overflow-hidden shadow-lg h-[172px] sm:h-[212px] bg-zinc-900">
+                        <img src="/wp-content/uploads/2019/05/AJ1web.jpg" alt="Technical rolling at St. Pete BJJ" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6">
+                <h2 class="font-poster text-[56px] sm:text-[74px] leading-[0.88] text-[#111113] uppercase">
+                    FUN.<br>WELCOMING.<br>CLEAN.
+                </h2>
+                <p class="text-base sm:text-[18px] text-zinc-800 leading-[1.7]">
+                    We take pride in providing a clean, welcoming environment where people of all backgrounds and experience levels can enjoy training together. Whether you're starting your jiu-jitsu journey or visiting from another academy, you're welcome on our mats.
+                </p>
+                <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                    <a href="{{ p }}/contact" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none">
+                        CONTACT US
+                    </a>
+                    <a href="{{ site.get('google_maps_url', 'https://maps.app.goo.gl/m6PtQRRiCUu4HEZQ7') }}" target="_blank" rel="noopener"
+                       class="revd-btn border border-[#111113] hover:bg-[#111113] hover:text-white text-[#111113] px-7 py-3.5 text-[20px] leading-none">
+                        GET DIRECTIONS
+                    </a>
+                </div>
+                <div class="pt-1 text-xs sm:text-sm text-zinc-600 flex flex-wrap gap-x-5 gap-y-2">
+                    <a href="{{ p }}/memberships" class="text-[#B8163A] font-semibold underline underline-offset-4 hover:text-[#111113]">Month-to-month rates ($130/mo) &rarr;</a>
+                    <a href="{{ p }}/life-on-the-mats" class="text-zinc-800 font-semibold underline underline-offset-4 hover:text-[#B8163A]">Life on the Mats &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. WARM STONE FAQ ACCORDION (SEAN'S UPDATED FAQ WORDING) -->
+<section class="bg-[#EAE6DE] text-[#111113] py-20 sm:py-28">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-5 space-y-5">
+                <h2 class="font-poster text-[56px] sm:text-[74px] leading-[0.88] text-[#111113] uppercase">
+                    NEW TO<br>JIU-JITSU?<br>START HERE.
+                </h2>
+                <p class="text-base sm:text-lg text-zinc-700">
+                    Straight answers to the questions we hear most.
+                </p>
+                <div class="pt-1">
+                    <a href="{{ p }}/faq" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B8163A] border-b border-[#B8163A] pb-1 hover:text-[#111113] hover:border-[#111113] transition">
+                        <span>All frequently asked questions</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3.5">
+                {% for faq in reve_faqs[:6] %}
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-black/5">
+                    <button type="button" class="revd-faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 transition" aria-expanded="{{ 'true' if loop.first else 'false' }}">
+                        <span class="font-bold text-base sm:text-[17px] text-[#111113]">{{ faq.question }}</span>
+                        <span class="revd-faq-icon w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-lg leading-none shrink-0 {{ 'bg-[#B8163A]' if loop.first else 'bg-[#111113]' }}">
+                            {{ '−' if loop.first else '+' }}
+                        </span>
+                    </button>
+                    <div class="px-6 pb-6 text-sm sm:text-[15px] text-zinc-700 leading-relaxed {{ '' if loop.first else 'hidden' }}">
+                        {{ faq.answer | safe }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

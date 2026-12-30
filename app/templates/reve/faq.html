@@ -1,0 +1,39 @@
+{% extends "reve/base.html" %}
+{% set p = rev_prefix | default('/rev-e') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">FAQ</span>
+        </nav>
+        <h1 class="font-poster text-[56px] sm:text-[82px] leading-[0.88] text-white uppercase">
+            FREQUENTLY ASKED QUESTIONS
+        </h1>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            Straight answers to everything you need to know before your first Brazilian Jiu-Jitsu class. Have another question? <a href="sms:+17276194255" class="text-white underline underline-offset-4 font-semibold">Text (727) 619-4255</a>.
+        </p>
+    </div>
+</section>
+
+<section class="bg-[#EAE6DE] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-3.5">
+        {% for faq in reve_faqs %}
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden border border-black/5">
+            <button type="button" class="revd-faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-zinc-50 transition" aria-expanded="{{ 'true' if loop.first else 'false' }}">
+                <span class="font-bold text-base sm:text-[17px] text-[#111113]">{{ faq.question }}</span>
+                <span class="revd-faq-icon w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-lg leading-none shrink-0 {{ 'bg-[#B8163A]' if loop.first else 'bg-[#111113]' }}">
+                    {{ '−' if loop.first else '+' }}
+                </span>
+            </button>
+            <div class="px-6 pb-6 text-sm sm:text-[15px] text-zinc-700 leading-relaxed {{ '' if loop.first else 'hidden' }}">
+                {{ faq.answer | safe }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

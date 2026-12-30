@@ -1,0 +1,94 @@
+{% extends "reve/base.html" %}
+{% set p = rev_prefix | default('/rev-e') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-4">
+        <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
+            <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
+            <span>/</span>
+            <span class="text-zinc-300">Fundamentals Classes</span>
+        </nav>
+        <div>
+            <span class="inline-block bg-[#B8163A] text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-[3px] mb-3">
+                Start here &bull; 12-Week Curriculum
+            </span>
+            <h1 class="font-poster text-[56px] sm:text-[82px] leading-[0.88] text-white uppercase">
+                FUNDAMENTALS CLASSES
+            </h1>
+        </div>
+        <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+            Our 12-week Fundamentals curriculum introduces the essential positions, movements and techniques of Brazilian Jiu-Jitsu.
+        </p>
+        <div class="flex flex-wrap gap-3.5 pt-2">
+            <a href="{{ p }}/free-class" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-7 py-3.5 text-[20px] leading-none">
+                BOOK YOUR FREE FIRST CLASS
+            </a>
+            <a href="{{ p }}/schedule" class="revd-btn border border-white/75 hover:bg-white/10 text-white px-7 py-3.5 text-[20px] leading-none">
+                VIEW WEEKLY SCHEDULE
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
+    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-7 space-y-8">
+            <div class="rounded-xl overflow-hidden shadow-lg bg-[#0C0C0E]">
+                <img src="/wp-content/uploads/2019/05/Slide-1.jpg" alt="St. Pete BJJ Fundamentals Classes" class="w-full h-[320px] sm:h-[400px] object-cover">
+            </div>
+
+            <div class="space-y-5 text-base sm:text-[18px] text-zinc-800 leading-[1.75]">
+                <p>
+                    Our 12-week Fundamentals curriculum introduces the essential positions, movements and techniques of Brazilian Jiu-Jitsu. Each class combines guided exploration, technical instruction, partner drilling and controlled positional training. New students can begin at any point in the curriculum and are paired with a more experienced student to help them get comfortable on the mats.
+                </p>
+            </div>
+
+            <div class="pt-2">
+                <h2 class="font-poster text-[38px] leading-none text-[#111113] uppercase mb-5">WHAT YOU’LL LEARN</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-[#111113] shadow-sm space-y-2">
+                        <div class="font-poster text-xl text-[#B8163A]">01</div>
+                        <h3 class="font-poster text-[25px] leading-[1.05] text-[#111113] uppercase">Understanding fundamental grappling positions</h3>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-[#111113] shadow-sm space-y-2">
+                        <div class="font-poster text-xl text-[#B8163A]">02</div>
+                        <h3 class="font-poster text-[25px] leading-[1.05] text-[#111113] uppercase">Escaping and controlling dominant positions</h3>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-[#111113] shadow-sm space-y-2">
+                        <div class="font-poster text-xl text-[#B8163A]">03</div>
+                        <h3 class="font-poster text-[25px] leading-[1.05] text-[#111113] uppercase">Guard passing, sweeps and submissions</h3>
+                    </div>
+                    <div class="bg-white rounded-xl p-6 border-t-4 border-[#111113] shadow-sm space-y-2">
+                        <div class="font-poster text-xl text-[#B8163A]">04</div>
+                        <h3 class="font-poster text-[25px] leading-[1.05] text-[#111113] uppercase">Connecting techniques through live positional training</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+            <div class="bg-[#0C0C0E] text-white rounded-xl overflow-hidden shadow-xl border-t-4 border-[#B8163A]">
+                <div class="p-8 space-y-5">
+                    <h3 class="font-poster text-[36px] leading-[0.95] text-white uppercase">YOUR FIRST CLASS IS FREE</h3>
+                    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                        Your first class is free, with no obligation to join. No experience or equipment is necessary. We recommend Gi Fundamentals for beginners and provide a clean loaner gi.
+                    </p>
+                    <div class="space-y-3 pt-1">
+                        <a href="{{ p }}/free-class" class="revd-btn block w-full py-4 bg-[#B8163A] hover:bg-[#D11A42] text-white text-center text-[21px] leading-none">
+                            BOOK YOUR FREE FIRST CLASS
+                        </a>
+                        <a href="{{ p }}/january-special" class="revd-btn block w-full py-3.5 bg-white text-[#111113] hover:bg-zinc-200 text-center text-[19px] leading-none">
+                            JANUARY SPECIAL: 2 MONTHS + GI FOR $199
+                        </a>
+                    </div>
+                    <div class="pt-3 border-t border-white/15 text-xs text-zinc-400">
+                        Questions? <a href="sms:+17276194255" class="text-white underline underline-offset-4 font-semibold">Text (727) 619-4255</a> (preferred)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -590,13 +590,14 @@
     </footer>
 
     {% if show_preview_switcher %}
-    <!-- Floating Preview Comparison Switcher (Rev A | Rev B | Rev C | Rev D Full Site) -->
-    <div id="rev-compare-switcher" class="fixed bottom-4 left-3 sm:left-4 z-50 inline-flex items-center gap-1 p-1.5 rounded-full bg-[#0C0C0E]/95 border border-white/20 shadow-2xl text-xs font-bold backdrop-blur-md">
-        <span class="hidden sm:inline px-2.5 text-[10px] font-mono uppercase tracking-wider text-zinc-400">Preview:</span>
-        <a href="/rev-a" class="px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev A</a>
-        <a href="/rev-b" class="px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev B</a>
-        <a href="/rev-c" class="px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev C</a>
-        <a href="/rev-d" class="px-2.5 py-1.5 rounded-full bg-[#B8163A] text-white shadow transition">Rev D</a>
+    <!-- Floating Preview Comparison Switcher (Rev A | Rev B | Rev C | Rev D | Rev E) -->
+    <div id="rev-compare-switcher" class="fixed bottom-4 left-3 sm:left-4 z-50 inline-flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 rounded-full bg-[#0C0C0E]/95 border border-white/20 shadow-2xl text-[11px] sm:text-xs font-bold backdrop-blur-md">
+        <span class="hidden md:inline px-2 text-[10px] font-mono uppercase tracking-wider text-zinc-400">Preview:</span>
+        <a href="/rev-a" class="px-2 sm:px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev A</a>
+        <a href="/rev-b" class="px-2 sm:px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev B</a>
+        <a href="/rev-c" class="px-2 sm:px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev C</a>
+        <a href="/rev-d" class="px-2 sm:px-2.5 py-1.5 rounded-full bg-[#B8163A] text-white shadow transition">Rev D</a>
+        <a href="/rev-e" class="px-2 sm:px-2.5 py-1.5 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition">Rev E</a>
     </div>
     {% endif %}
 
