@@ -1,4 +1,6 @@
 import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
@@ -9,6 +11,18 @@ from app.routers.frontend import get_common_context, load_memberships
 router = APIRouter(prefix="/rev-e")
 january_router = APIRouter()
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+
+JANUARY_PROMO_ZENPLANNER_URL = (
+    "https://stpetebjj.sites.zenplanner.com/membershipTemplate-view.cfm"
+    "?membershipTemplateId=04A4898E-EFDD-4659-B14B-5A9EEE1A96DE"
+)
+EST_TZ = ZoneInfo("America/New_York")
+JANUARY_PROMO_END_EST = datetime(2027, 2, 1, 0, 0, 0, tzinfo=EST_TZ)
+
+
+def is_january_promo_active() -> bool:
+    """Active through Jan 31, 2027 11:59:59 PM EST; auto-hides Feb 1, 2027 00:00 EST."""
+    return datetime.now(EST_TZ) < JANUARY_PROMO_END_EST
 
 REVE_FAQS = [
     {
@@ -88,13 +102,14 @@ def _load_reve_memberships() -> list[dict]:
 def _reve_ctx(request: Request, active_nav: str = "", rev_prefix: str = "/rev-e", show_switcher: bool = True, **extra) -> dict:
     ctx = get_common_context(request)
     site = ctx["site"]
-    jan_url = (site.get("january_special_url") or "").strip() or "https://stpetebjj.sites.zenplanner.com/sign-up-now.cfm"
+    jan_url = (site.get("january_special_url") or "").strip() or JANUARY_PROMO_ZENPLANNER_URL
     ctx.update({
         "rev_prefix": rev_prefix,
         "active_nav": active_nav,
         "show_preview_switcher": show_switcher,
         "reve_faqs": REVE_FAQS,
         "january_promo_url": jan_url,
+        "january_promo_active": is_january_promo_active(),
         **extra,
     })
     return ctx
@@ -152,6 +167,11 @@ async def reve_schedule(request: Request):
         meta_title="BJJ Class Schedule | St. Pete Brazilian Jiu-Jitsu",
     )
     return templates.TemplateResponse(request, "reve/schedule.html", ctx)
+
+
+@router.get("/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2")
+async def reve_legacy_schedule_redirect():
+    return RedirectResponse(url="/rev-e/schedule", status_code=301)
 
 
 @router.get("/memberships", response_class=HTMLResponse)

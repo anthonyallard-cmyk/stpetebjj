@@ -2,7 +2,8 @@
 {% set p = rev_prefix | default('/rev-e') %}
 
 {% block content %}
-<!-- 0. SUBTLE JANUARY NEW YEAR SPECIAL ANNOUNCEMENT RIBBON -->
+{% if january_promo_active %}
+<!-- 0. SUBTLE JANUARY NEW YEAR SPECIAL ANNOUNCEMENT RIBBON (Auto-Hides After Jan 31, 2027) -->
 <div class="bg-[#B8163A] text-white border-b border-black/15">
     <div class="max-w-[1320px] mx-auto px-4 sm:px-8 lg:pl-44 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm">
         <div class="flex items-center gap-2 font-medium text-center sm:text-left">
@@ -14,6 +15,7 @@
         </a>
     </div>
 </div>
+{% endif %}
 
 <!-- 1. BOLD SPLIT HERO (SEAN'S EXACT COPY + REAL TEAM ON THE MATS) -->
 <section class="relative bg-[#0C0C0E] min-h-[560px] sm:min-h-[640px] lg:min-h-[690px] flex items-center overflow-hidden">

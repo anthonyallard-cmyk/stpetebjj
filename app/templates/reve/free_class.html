@@ -2,41 +2,29 @@
 {% set p = rev_prefix | default('/rev-e') %}
 {% set hide_prefooter_cta = true %}
 
-{% block extra_head %}
-<style>
-    #freetrial_{{ settings.ZENPLANNER_FREETRIAL_ID }},
-    #freetrial_{{ settings.ZENPLANNER_FREETRIAL_ID }} iframe {
-        width: 100% !important;
-        min-height: 520px;
-        border: 0;
-        display: block;
-    }
-</style>
-{% endblock %}
-
 {% block content %}
-<!-- Dark Split Hero (Sean's Exact Free First Class Copy + Live ZenPlanner Electronic Waiver) -->
-<section class="relative bg-[#0C0C0E] text-white py-14 sm:py-20 overflow-hidden">
+<!-- Dark Split Hero: Direct Full-Screen ZenPlanner Free Trial Registration (Zero Stuck Embed) -->
+<section class="relative bg-[#0C0C0E] text-white py-14 sm:py-22 overflow-hidden">
     <div class="absolute inset-0">
         <img src="/wp-content/uploads/2016/11/scissorsweepweb.jpg" alt="St. Pete BJJ mats" class="w-full h-full object-cover object-center opacity-25">
         <div class="absolute inset-0 bg-gradient-to-r from-[#0C0C0E]/92 via-[#0C0C0E]/82 to-[#0C0C0E]/92"></div>
     </div>
 
     <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            <!-- Left 5 Cols: Sean's Exact Wording & 3 Steps -->
-            <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <!-- Left 6 Cols: Sean's Exact Wording & 3 Steps -->
+            <div class="lg:col-span-6 space-y-6">
                 <nav aria-label="Breadcrumb" class="text-xs text-zinc-400 flex items-center gap-2">
                     <a href="{{ p or '/' }}" class="underline underline-offset-4 hover:text-white">Home</a>
                     <span>/</span>
                     <span class="text-zinc-300">Book Your Free First Class</span>
                 </nav>
 
-                <h1 class="font-poster text-[54px] sm:text-[74px] leading-[0.88] text-white uppercase">
+                <h1 class="font-poster text-[54px] sm:text-[76px] leading-[0.88] text-white uppercase">
                     BOOK YOUR FREE<br>FIRST CLASS
                 </h1>
 
-                <p class="text-zinc-200 text-base sm:text-lg leading-relaxed">
+                <p class="text-zinc-200 text-base sm:text-lg leading-relaxed max-w-xl">
                     Your first class is free, with no obligation to join. No experience or equipment is necessary.
                 </p>
 
@@ -73,91 +61,51 @@
                 </div>
             </div>
 
-            <!-- Right 7 Cols: Crisp White Card with LIVE Working ZenPlanner Free Trial & Waiver Portal -->
-            <div class="lg:col-span-7 bg-white text-[#111113] rounded-xl shadow-2xl overflow-hidden">
-                <div class="px-6 sm:px-8 pt-7 pb-4 border-b border-zinc-200 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h2 class="font-poster text-[34px] leading-none text-[#111113] uppercase">BOOK YOUR FREE FIRST CLASS</h2>
-                        <p class="text-xs text-zinc-500 mt-1">Live ZenPlanner class registration &amp; electronic waiver</p>
+            <!-- Right 6 Cols: Clean Direct Full-Screen ZenPlanner Registration Card -->
+            <div class="lg:col-span-6">
+                <div class="bg-white text-[#111113] rounded-2xl shadow-2xl border-t-4 border-[#B8163A] p-8 sm:p-10 space-y-6">
+                    <div class="space-y-2">
+                        <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#B8163A]">Online Registration &amp; Waiver</div>
+                        <h2 class="font-poster text-[42px] sm:text-[50px] leading-[0.9] text-[#111113] uppercase">
+                            RESERVE YOUR SPOT ON THE MATS
+                        </h2>
+                        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed">
+                            Open our full-screen ZenPlanner registration portal to choose any upcoming Fundamentals class and complete your waiver online.
+                        </p>
                     </div>
-                    <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener"
-                       class="text-xs font-bold text-[#B8163A] underline underline-offset-4 hover:text-[#111113]">
-                        Open full-screen portal &#8599;
-                    </a>
-                </div>
 
-                <div class="p-4 sm:p-6 min-h-[520px] relative bg-white">
-                    <div id="zp-loading-banner" class="flex flex-col items-center justify-center py-20 text-center space-y-3">
-                        <div class="w-9 h-9 border-4 border-zinc-200 border-t-[#B8163A] rounded-full animate-spin"></div>
-                        <div class="text-sm font-semibold text-zinc-700">Loading live ZenPlanner class schedule &amp; waiver...</div>
+                    <div class="bg-[#F7F5F0] rounded-xl p-5 space-y-2.5 text-sm text-zinc-800 border border-black/5">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-[#B8163A] font-bold">&#10003;</span>
+                            <span><strong>100% Free First Class</strong> — no obligation to join</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-[#B8163A] font-bold">&#10003;</span>
+                            <span><strong>Clean Loaner Gi Provided</strong> — just wear a t-shirt &amp; athletic shorts</span>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-[#B8163A] font-bold">&#10003;</span>
+                            <span><strong>Beginner-Friendly</strong> — paired with an experienced training partner</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-1">
                         <a href="{{ settings.ZENPLANNER_FREETRIAL_PORTAL_URL }}" target="_blank" rel="noopener"
-                           class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-6 py-2.5 text-lg leading-none">
-                            OPEN ZENPLANNER PORTAL &rarr;
+                           class="revd-btn flex items-center justify-center gap-2.5 w-full py-4 px-6 bg-[#B8163A] hover:bg-[#D11A42] text-white text-[22px] leading-none shadow-xl">
+                            <span>BOOK YOUR FREE FIRST CLASS</span>
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                        <a href="{{ p }}/schedule"
+                           class="revd-btn block w-full py-3.5 px-6 border border-[#111113] hover:bg-[#111113] hover:text-white text-[#111113] text-center text-[20px] leading-none">
+                            VIEW WEEKLY CLASS SCHEDULE
                         </a>
                     </div>
 
-                    <div id="freetrial_{{ settings.ZENPLANNER_FREETRIAL_ID }}"></div>
-                    <script type="text/javascript">
-                    (function(win, doc, zenJSHost, src, module, partitionApiKey, widgetInstanceId) {
-                        win.zenplanner = win.zenplanner || {};
-                        win.zenplanner.directLoadArgs = win.zenplanner.directLoadArgs || [];
-                        var tryCount = 0, intervalId = null;
-                        function hideLoader() {
-                            var el = doc.getElementById('zp-loading-banner');
-                            if (el) el.style.display = 'none';
-                        }
-                        function bindFrameWatch() {
-                            var container = doc.getElementById(module + '_' + widgetInstanceId);
-                            if (!container) return;
-                            var observer = new MutationObserver(function() {
-                                var iframe = container.querySelector('iframe');
-                                if (iframe) {
-                                    iframe.style.width = '100%';
-                                    iframe.style.minHeight = '520px';
-                                    iframe.addEventListener('load', hideLoader);
-                                    setTimeout(hideLoader, 6000);
-                                    observer.disconnect();
-                                }
-                            });
-                            observer.observe(container, { childList: true, subtree: true });
-                        }
-                        bindFrameWatch();
-                        function afterLoad() {
-                            if (win.zenplanner.directLoader !== undefined && win.zenplanner.directLoader !== null) {
-                                clearInterval(intervalId);
-                                for (var i = 0, l = win.zenplanner.directLoadArgs.length; i < l; i++) {
-                                    if (win.zenplanner.directLoadArgs[i].widgetInstanceId === widgetInstanceId) {
-                                        win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
-                                    }
-                                }
-                            } else if (tryCount++ > 200) {
-                                clearInterval(intervalId);
-                            }
-                        }
-                        if (win.zenplanner.directLoader === undefined || win.zenplanner.directLoader === null) {
-                            win.zenplanner.directLoadArgs.push({
-                                module: module,
-                                partitionApiKey: partitionApiKey,
-                                widgetInstanceId: widgetInstanceId
-                            });
-                            var s = doc.createElement('script');
-                            s.async = 1;
-                            s.src = zenJSHost + '/' + src;
-                            doc.head.appendChild(s);
-                            intervalId = setInterval(afterLoad, 50);
-                        } else {
-                            win.zenplanner.directLoader.loadWidget(zenJSHost, module, partitionApiKey, widgetInstanceId);
-                        }
-                    })(
-                        window,
-                        document,
-                        'https://studio.zenplanner.com',
-                        'zenplanner/studio/target/zp-widget-direct.js',
-                        'freetrial',
-                        '{{ settings.ZENPLANNER_PARTITION_KEY }}',
-                        '{{ settings.ZENPLANNER_FREETRIAL_ID }}'
-                    );
-                    </script>
+                    {% if january_promo_active %}
+                    <div class="pt-4 border-t border-zinc-200 text-center text-xs sm:text-sm text-zinc-600">
+                        Ready to jump right in? <a href="{{ p }}/january-special" class="text-[#B8163A] font-bold underline underline-offset-4">See our $199 January Special (2 Months + Free Gi) &rarr;</a>
+                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>

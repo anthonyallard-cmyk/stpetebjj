@@ -21,7 +21,8 @@
 
 <section class="bg-[#F7F5F0] text-[#111113] py-16 sm:py-24">
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16">
-        <!-- January Special Callout Banner -->
+        {% if january_promo_active %}
+        <!-- January Special Callout Banner (Auto-Hides After Jan 31, 2027) -->
         <div class="bg-[#0C0C0E] text-white rounded-xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border-l-4 border-[#B8163A]">
             <div class="space-y-1">
                 <div class="font-mono text-xs font-bold uppercase tracking-wider text-[#FF4D6D]">New Year Promotion &bull; January 1–31, 2027</div>
@@ -32,6 +33,7 @@
                 GET STARTED FOR $199 &rarr;
             </a>
         </div>
+        {% endif %}
 
         <!-- Monthly & Unlimited Membership Rates -->
         <div class="space-y-8">

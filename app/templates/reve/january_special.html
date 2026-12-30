@@ -3,6 +3,22 @@
 {% set hide_prefooter_cta = true %}
 
 {% block content %}
+{% if not january_promo_active %}
+<section class="relative bg-[#0C0C0E] text-white py-20 sm:py-28 overflow-hidden">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-6">
+        <div class="inline-block px-3.5 py-1 rounded-[3px] bg-white/10 text-zinc-300 font-mono text-xs uppercase tracking-wider">Promotion Ended January 31, 2027</div>
+        <h1 class="font-poster text-[52px] sm:text-[76px] leading-[0.88] text-white uppercase">OUR JANUARY SPECIAL HAS ENDED — YOUR FIRST CLASS IS STILL FREE</h1>
+        <p class="text-zinc-300 text-base sm:text-lg leading-relaxed">
+            Your first class is free, with no obligation to join. No experience or equipment is necessary.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <a href="{{ p }}/free-class" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-8 py-4 text-[22px] leading-none">BOOK YOUR FREE FIRST CLASS</a>
+            <a href="{{ p }}/memberships" class="revd-btn border border-white/75 hover:bg-white/10 text-white px-8 py-4 text-[22px] leading-none">VIEW MEMBERSHIPS &amp; RATES</a>
+        </div>
+    </div>
+</section>
+{% else %}
 <!-- PRIORITY JANUARY 2027 NEW YEAR SPECIAL LANDING PAGE -->
 <section class="relative bg-[#0C0C0E] text-white py-14 sm:py-22 overflow-hidden border-b border-white/10">
     <!-- Subtle Authentic Team Photo Backdrop + Dark-Red Enso Splash -->
@@ -142,4 +158,5 @@
         </div>
     </div>
 </section>
+{% endif %}
 {% endblock %}

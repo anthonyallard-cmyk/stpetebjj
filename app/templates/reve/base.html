@@ -332,10 +332,17 @@
                             <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">MEMBERSHIPS &amp; RATES</div>
                             <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Month to month, with no long-term commitment.</p>
                         </a>
+                        {% if january_promo_active %}
                         <a href="{{ p }}/january-special" class="block group">
                             <div class="font-poster text-[26px] leading-none text-[#B8163A] group-hover:text-[#111113] transition">JANUARY SPECIAL — $199</div>
                             <p class="text-xs text-zinc-600 mt-1 leading-relaxed">2 months of Fundamentals + a free gi for beginners.</p>
                         </a>
+                        {% else %}
+                        <a href="{{ p }}/free-class" class="block group">
+                            <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">YOUR FIRST CLASS IS FREE</div>
+                            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Welcome to any Fundamentals class.</p>
+                        </a>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -386,10 +393,12 @@
                             <div class="font-poster text-[26px] leading-none text-[#111113] group-hover:text-[#B8163A] transition">FAQ</div>
                             <p class="text-xs text-zinc-600 mt-1 leading-relaxed">What to expect, what to wear, and what it costs.</p>
                         </a>
+                        {% if january_promo_active %}
                         <a href="{{ p }}/january-special" class="block group">
                             <div class="font-poster text-[26px] leading-none text-[#B8163A] group-hover:text-[#111113] transition">JANUARY SPECIAL ($199)</div>
                             <p class="text-xs text-zinc-600 mt-1 leading-relaxed">Two months of Jiu-Jitsu + a free gi for new beginners.</p>
                         </a>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -422,7 +431,9 @@
                 <a href="{{ p }}/lineage" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Lineage</a>
                 <a href="{{ p }}/life-on-the-mats" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Life on the Mats</a>
                 <a href="{{ p }}/faq" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">FAQ</a>
+                {% if january_promo_active %}
                 <a href="{{ p }}/january-special" class="px-3.5 py-2.5 rounded bg-[#B8163A]/25 border border-[#B8163A]/60 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">January Special</a>
+                {% endif %}
                 <a href="{{ p }}/contact" class="px-3.5 py-2.5 rounded bg-white/5 text-white font-poster text-xl tracking-wide hover:bg-[#B8163A] transition">Contact</a>
             </div>
             <a href="{{ p }}/free-class" class="revd-btn block w-full py-3 bg-[#B8163A] text-white text-center text-2xl leading-none">BOOK YOUR FREE FIRST CLASS</a>
@@ -561,7 +572,9 @@
                         <li><a href="{{ p }}/memberships" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Memberships</a></li>
                         <li><a href="{{ p }}/instructors" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Instructors</a></li>
                         <li><a href="{{ p }}/life-on-the-mats" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Life on the Mats</a></li>
+                        {% if january_promo_active %}
                         <li><a href="{{ p }}/january-special" class="text-[#FF4D6D] underline underline-offset-4 hover:text-white font-semibold">January Special</a></li>
+                        {% endif %}
                         <li><a href="{{ p }}/faq" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">FAQ</a></li>
                         <li><a href="{{ p }}/contact" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Contact</a></li>
                         <li><a href="/wp-content/uploads/2017/01/Waiver.pdf" target="_blank" rel="noopener" class="text-white underline underline-offset-4 hover:text-[#FF4D6D]">Waiver (PDF)</a></li>
