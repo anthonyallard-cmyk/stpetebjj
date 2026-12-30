@@ -14,11 +14,11 @@
             INSTRUCTORS
         </h1>
         <p class="text-zinc-300 text-base sm:text-xl max-w-2xl leading-relaxed">
-            Meet the black belt professors, national Judo &amp; wrestling champions, and seasoned grappling coaches who lead classes every day on the mats at St. Pete Brazilian Jiu-Jitsu.
+            Meet our experienced Brazilian Jiu-Jitsu, judo and wrestling coaches, who bring decades of training, competition and teaching experience to the mats at St. Pete BJJ.
         </p>
         <div class="pt-2">
             <a href="{{ p }}/lineage" class="inline-flex items-center gap-2 text-sm font-semibold text-[#FF4D6D] border-b border-[#FF4D6D] pb-1 hover:text-white hover:border-white transition">
-                <span>Explore our BJJ Lineage (Carlos Gracie Jr. &rarr; Eduardo "Veio" de Lima &rarr; Sean Lynch)</span>
+                <span>Explore our BJJ Lineage (Carlos Gracie Jr. &rarr; Professor Eduardo "Veio" de Lima &rarr; Coach Sean Lynch)</span>
                 <span>&rarr;</span>
             </a>
         </div>
@@ -44,7 +44,9 @@
                         <h2 class="font-poster text-[42px] sm:text-[52px] leading-[0.92] text-[#111113] uppercase">
                             <a href="{{ p }}/instructors/{{ inst.slug }}" class="hover:text-[#B8163A] transition">{{ inst.name }}</a>
                         </h2>
-                        <div class="text-sm font-semibold text-[#B8163A] mt-1">{{ inst.role }} &bull; {{ inst.rank }}</div>
+                        <div class="text-sm font-semibold text-[#B8163A] mt-1">
+                            {% if '•' in (inst.role or '') %}{{ inst.role }}{% else %}{{ inst.role }} &bull; {{ inst.rank }}{% endif %}
+                        </div>
                     </div>
                     <div class="revd-prose text-sm sm:text-base text-zinc-700 leading-relaxed pt-1">
                         {{ inst.bio | safe }}

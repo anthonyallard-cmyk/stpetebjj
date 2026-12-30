@@ -66,7 +66,7 @@ def _render_home(request: Request, template_name: str = "index.html", compare_re
         "current_path": "/",
         "compare_rev": compare_rev,
         "meta_title": f"St. Pete Brazilian Jiu-Jitsu | Premier BJJ, No-Gi & Self-Defense Academy in St. Petersburg, FL{rev_suffix}",
-        "meta_description": "Welcome to St. Pete Brazilian Jiu-Jitsu! Train authentic Gi & No-Gi BJJ, Judo Takedowns, and Self-Defense in St. Petersburg, FL under 4th Degree Black Belt Professor Sean Lynch. First class is FREE!",
+        "meta_description": "Welcome to St. Pete Brazilian Jiu-Jitsu! Train authentic Gi & No-Gi BJJ, Judo Takedowns, and Self-Defense in St. Petersburg, FL under 4th Degree Black Belt Coach Sean Lynch. First class is FREE!",
         "instructors": instructors,
         "memberships": load_memberships(),
         "galleries": galleries,
@@ -172,7 +172,7 @@ async def lineage_page(request: Request):
         "eduardo": eduardo,
         "sean": sean,
         "meta_title": 'Our Lineage: Mitsuyo Maeda → Carlos Gracie → Carlos Gracie Jr. → Eduardo "Veio" de Lima → Sean Lynch | St. Pete BJJ',
-        "meta_description": 'Explore the direct Brazilian Jiu-Jitsu lineage of St. Pete BJJ: from Mitsuyo Maeda and Carlos Gracie Sr. to Carlos Gracie Jr., 6th Degree Black Belt Professor Eduardo "Veio" de Lima, and 4th Degree Black Belt Professor Sean Lynch.',
+        "meta_description": 'Explore the direct Brazilian Jiu-Jitsu lineage of St. Pete BJJ: from Mitsuyo Maeda and Carlos Gracie Sr. to Carlos Gracie Jr., 6th Degree Black Belt Professor Eduardo "Veio" de Lima, and 4th Degree Black Belt Coach Sean Lynch.',
     })
     return templates.TemplateResponse(request, "lineage.html", ctx)
 

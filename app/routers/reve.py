@@ -58,7 +58,7 @@ REVE_FAQS = [
 
 FEATURED_MAT_PHOTOS = [
     {"src": "/wp-content/uploads/2019/05/Slide2web.jpg", "caption": "The St. Pete BJJ team on the blue mats"},
-    {"src": "/wp-content/uploads/2019/05/Slide-1.jpg", "caption": "Professor Sean Lynch leading a Fundamentals class"},
+    {"src": "/wp-content/uploads/2019/05/Slide-1.jpg", "caption": "Coach Sean Lynch leading a Fundamentals class"},
     {"src": "/wp-content/uploads/2016/11/scrambleweb.jpg", "caption": "Live gi sparring in front of the St. Pete BJJ wall crest"},
     {"src": "/wp-content/uploads/2016/11/guardpassweb.jpg", "caption": "Technical guard passing during Advanced training"},
     {"src": "/wp-content/uploads/2019/02/BJJ_Promotions_2019-65.jpg", "caption": "Belt promotions and academy celebration"},

@@ -13,7 +13,9 @@
             <span class="text-zinc-300">{{ instructor.name }}</span>
         </nav>
         <h1 class="font-poster text-[52px] sm:text-[78px] leading-[0.88] text-white uppercase">{{ instructor.name }}</h1>
-        <p class="text-[#FF4D6D] font-semibold text-base sm:text-lg">{{ instructor.role }} &bull; {{ instructor.rank }}</p>
+        <p class="text-[#FF4D6D] font-semibold text-base sm:text-lg">
+            {% if '•' in (instructor.role or '') %}{{ instructor.role }}{% else %}{{ instructor.role }} &bull; {{ instructor.rank }}{% endif %}
+        </p>
     </div>
 </section>
 

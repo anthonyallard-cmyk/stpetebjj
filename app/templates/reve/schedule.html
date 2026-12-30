@@ -25,10 +25,10 @@
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
                 <h2 class="font-poster text-[42px] sm:text-[54px] leading-none text-[#111113] uppercase">
-                    UPCOMING CLASSES ON THE MAT
+                    {% if schedule.week_offset == 0 %}THIS WEEK{% elif schedule.week_offset == 1 %}NEXT WEEK{% else %}WEEK OF {{ schedule.range_label }}{% endif %} ON THE MAT
                 </h2>
-                <p class="text-xs sm:text-sm text-zinc-500 mt-1">
-                    Synced live with ZenPlanner • Updated automatically
+                <p class="text-xs sm:text-sm text-zinc-600 mt-1 font-medium">
+                    {{ schedule.range_label }} &bull; Synced live with ZenPlanner
                 </p>
             </div>
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-zinc-700">
@@ -89,10 +89,15 @@
                     {% for day in schedule.days %}
                     <div class="sched-day-group space-y-3">
                         <div class="flex items-center justify-between border-b-2 border-[#111113] pb-2">
-                            <h3 class="font-poster text-[30px] sm:text-[34px] leading-none text-[#111113] uppercase">
-                                {{ day.date_label }}
-                            </h3>
-                            <span class="text-xs font-mono text-zinc-500">{{ day.sessions | length }} {{ 'class' if day.sessions|length == 1 else 'classes' }}</span>
+                            <div class="flex items-center gap-3 flex-wrap">
+                                <h3 class="font-poster text-[30px] sm:text-[34px] leading-none text-[#111113] uppercase">
+                                    {{ day.date_label }}
+                                </h3>
+                                {% if day.is_today %}
+                                <span class="px-2.5 py-0.5 rounded-[3px] bg-[#B8163A] text-white font-mono text-[10px] font-bold uppercase tracking-wider">Today</span>
+                                {% endif %}
+                            </div>
+                            <span class="sched-day-count text-xs font-mono text-zinc-500">{{ day.sessions | length }} {{ 'class' if day.sessions|length == 1 else 'classes' }}</span>
                         </div>
 
                         <div class="divide-y divide-zinc-200">
@@ -227,8 +232,12 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             dayGroups.forEach((grp) => {
-                const anyVisible = grp.querySelectorAll(".sched-session-row:not(.hidden)").length > 0;
-                grp.classList.toggle("hidden", !anyVisible);
+                const visibleCount = grp.querySelectorAll(".sched-session-row:not(.hidden)").length;
+                grp.classList.toggle("hidden", visibleCount === 0);
+                const counter = grp.querySelector(".sched-day-count");
+                if (counter) {
+                    counter.textContent = visibleCount + (visibleCount === 1 ? " class" : " classes");
+                }
             });
 
             if (emptyMsg) {
