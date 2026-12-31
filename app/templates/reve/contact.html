@@ -117,58 +117,88 @@
 <script src="https://www.google.com/recaptcha/api.js?render={{ site.get('recaptcha_site_key') }}" async defer></script>
 {% endif %}
 <script>
-document.getElementById("revd-contact-form")?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const btn = form.querySelector("button[type='submit']");
-    const status = document.getElementById("revd-contact-status");
-    const orig = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = "SENDING...";
+(() => {
+    let formChallengeToken = "";
+    const challengePromise = fetch("/api/quote/challenge")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+            if (d && d.challenge) formChallengeToken = d.challenge;
+            return formChallengeToken;
+        })
+        .catch(() => "");
 
-    let token = "local-test";
-    const siteKey = "{{ site.get('recaptcha_site_key', '') }}";
-    if (window.grecaptcha && siteKey) {
-        try {
-            token = await new Promise((res) => window.grecaptcha.ready(() => window.grecaptcha.execute(siteKey, { action: "submit_inquiry" }).then(res).catch(() => res("local-test"))));
-        } catch (_) {}
-    }
+    document.getElementById("revd-contact-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const btn = form.querySelector("button[type='submit']");
+        const status = document.getElementById("revd-contact-status");
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "SENDING...";
 
-    const fd = new FormData(form);
-    try {
-        const resp = await fetch("/api/quote/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                name: fd.get("name") || "",
-                email: fd.get("email") || "",
-                phone: fd.get("phone") || "",
-                program_interest: "General Inquiry",
-                experience_level: "General Question",
-                message: fd.get("message") || "",
-                source_page: window.location.pathname,
-                website_url: fd.get("website_url") || "",
-                recaptcha_token: token
-            })
-        });
-        const data = await resp.json();
-        status.classList.remove("hidden");
-        if (resp.ok && data.status === "ok") {
-            form.reset();
-            status.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-emerald-50 border border-emerald-300 text-emerald-900";
-            status.textContent = "Message received! We'll follow up shortly (or text us anytime at (727) 619-4255).";
-        } else {
-            status.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-red-50 border border-red-300 text-red-900";
-            status.textContent = data.detail || "Unable to send right now. Please text (727) 619-4255.";
+        if (!formChallengeToken) {
+            await challengePromise;
         }
-    } catch (_) {
-        status.classList.remove("hidden");
-        status.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-red-50 border border-red-300 text-red-900";
-        status.textContent = "Network error. Please text (727) 619-4255.";
-    } finally {
-        btn.disabled = false;
-        btn.textContent = orig;
-    }
-});
+
+        let token = "";
+        const host = (window.location.hostname || "").toLowerCase();
+        const isLocal = host === "localhost" || host === "127.0.0.1" || host.endsWith(".test");
+        const siteKey = "{{ site.get('recaptcha_site_key', '') }}";
+        if (window.grecaptcha && siteKey) {
+            try {
+                token = await new Promise((res) =>
+                    window.grecaptcha.ready(() =>
+                        window.grecaptcha
+                            .execute(siteKey, { action: "submit_inquiry" })
+                            .then(res)
+                            .catch(() => res(""))
+                    )
+                );
+            } catch (_) {
+                token = "";
+            }
+        }
+        if (!token && isLocal) {
+            token = "local-test";
+        }
+
+        const fd = new FormData(form);
+        try {
+            const resp = await fetch("/api/quote/submit", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: fd.get("name") || "",
+                    email: fd.get("email") || "",
+                    phone: fd.get("phone") || "",
+                    program_interest: "General Inquiry",
+                    experience_level: "General Question",
+                    message: fd.get("message") || "",
+                    source_page: window.location.pathname,
+                    website_url: fd.get("website_url") || "",
+                    recaptcha_token: token,
+                    form_challenge: formChallengeToken
+                })
+            });
+            const data = await resp.json();
+            status.classList.remove("hidden");
+            if (resp.ok && data.status === "ok") {
+                form.reset();
+                status.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-emerald-50 border border-emerald-300 text-emerald-900";
+                status.textContent = "Message received! We'll follow up shortly (or text us anytime at (727) 619-4255).";
+            } else {
+                status.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-red-50 border border-red-300 text-red-900";
+                status.textContent = data.detail || "Unable to send right now. Please text (727) 619-4255.";
+            }
+        } catch (_) {
+            status.classList.remove("hidden");
+            status.className = "mt-4 p-4 rounded-lg text-sm font-medium bg-red-50 border border-red-300 text-red-900";
+            status.textContent = "Network error. Please text (727) 619-4255.";
+        } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+        }
+    });
+})();
 </script>
 {% endblock %}

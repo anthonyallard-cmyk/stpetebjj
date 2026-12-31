@@ -132,9 +132,14 @@ async def reve_home(request: Request):
     return templates.TemplateResponse(request, "reve/home.html", ctx)
 
 
+JANUARY_EXPIRED_REDIRECT_URL = "/rev-e/memberships"  # Flip to "/memberships" when Rev E becomes root /
+
+
 @router.get("/january-special", response_class=HTMLResponse)
 @router.get("/january-special/", response_class=HTMLResponse)
 async def reve_january_special(request: Request):
+    if not is_january_promo_active():
+        return RedirectResponse(url="/rev-e/memberships", status_code=302)
     ctx = _reve_ctx(
         request,
         active_nav="train",
@@ -147,7 +152,11 @@ async def reve_january_special(request: Request):
 @january_router.get("/january-special", response_class=HTMLResponse)
 @january_router.get("/january-special/", response_class=HTMLResponse)
 async def root_january_special(request: Request):
-    """Campaign-ready standalone landing page URL for January 1 launch."""
+    """Campaign-ready standalone landing page URL for January 1 launch.
+    Automatically redirects to the regular memberships page after Jan 31, 2027 EST.
+    """
+    if not is_january_promo_active():
+        return RedirectResponse(url=JANUARY_EXPIRED_REDIRECT_URL, status_code=302)
     ctx = _reve_ctx(
         request,
         active_nav="train",
@@ -173,8 +182,64 @@ async def reve_schedule(request: Request, week: int = Query(0, ge=-1, le=4)):
 
 
 @router.get("/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2")
+@router.get("/upcoming-schedule")
 async def reve_legacy_schedule_redirect():
     return RedirectResponse(url="/rev-e/schedule", status_code=301)
+
+
+@router.get("/fundamentals-classes")
+async def reve_legacy_fundamentals_redirect():
+    return RedirectResponse(url="/rev-e/fundamentals", status_code=301)
+
+
+@router.get("/advanced-classes")
+async def reve_legacy_advanced_redirect():
+    return RedirectResponse(url="/rev-e/advanced", status_code=301)
+
+
+@router.get("/membership")
+async def reve_legacy_membership_redirect():
+    return RedirectResponse(url="/rev-e/memberships", status_code=301)
+
+
+@router.get("/st-pete-jiu-jitsu-professors")
+@router.get("/staff")
+@router.get("/dt_team")
+async def reve_legacy_instructors_redirect():
+    return RedirectResponse(url="/rev-e/instructors", status_code=301)
+
+
+@router.get("/dt_team/professor-eduardo-veio-de-lima")
+async def reve_legacy_lineage_redirect():
+    return RedirectResponse(url="/rev-e/lineage", status_code=301)
+
+
+@router.get("/st-pete-bjj-photo-galleries")
+@router.get("/dt_gallery")
+@router.get("/dt_gallery/{slug}")
+async def reve_legacy_galleries_redirect(slug: str = ""):
+    return RedirectResponse(url="/rev-e/life-on-the-mats", status_code=301)
+
+
+@router.get("/qa")
+async def reve_legacy_faq_redirect():
+    return RedirectResponse(url="/rev-e/faq", status_code=301)
+
+
+@router.get("/news")
+async def reve_legacy_news_redirect():
+    return RedirectResponse(url="/rev-e", status_code=301)
+
+
+@router.get("/free-trial")
+async def reve_legacy_freetrial_redirect():
+    return RedirectResponse(url="/rev-e/free-class", status_code=301)
+
+
+@router.get("/new-year-special")
+async def reve_legacy_newyear_redirect():
+    target = "/rev-e/january-special" if is_january_promo_active() else "/rev-e/memberships"
+    return RedirectResponse(url=target, status_code=302)
 
 
 @router.get("/memberships", response_class=HTMLResponse)

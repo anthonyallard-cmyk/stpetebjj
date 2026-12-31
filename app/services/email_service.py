@@ -11,6 +11,11 @@ from app.config import settings
 from app.database import db_cursor, get_site_settings
 
 logger = logging.getLogger(__name__)
+EMAIL_ADDR_RE = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,24}$")
+
+
+def _clean_header_val(val: str, max_len: int = 240) -> str:
+    return re.sub(r"[\r\n\x00]+", " ", str(val or "")).strip()[:max_len]
 
 CRM_STATUS_OPTIONS = [
     ("new", "New Inquiry", "bg-red-500/20 text-red-300 border-red-500/40"),
@@ -176,7 +181,7 @@ def render_branded_email(
                       ST. PETE <span style="color: #CE1E36;">BRAZILIAN JIU-JITSU</span>
                     </div>
                     <div style="font-size: 12px; color: #A1A1AA; margin-top: 3px;">
-                      4th Degree Black Belt Professor Sean Lynch &bull; Est. 2006
+                      4th Degree Black Belt Coach Sean Lynch &bull; Est. 2006
                     </div>
                   </td>
                 </tr>
@@ -226,7 +231,7 @@ def render_branded_email(
           <tr>
             <td style="background-color: #09090B; padding: 16px 30px; border-top: 1px solid #27272A; text-align: center; font-size: 11px; color: #71717A;">
               &copy; {datetime.now().year} {site_name} &bull; {address}<br />
-              Carlos Gracie Sr. &rarr; Carlos Gracie Jr. &rarr; Eduardo "Veio" de Lima &rarr; Professor Sean Lynch
+              Carlos Gracie Sr. &rarr; Carlos Gracie Jr. &rarr; Professor Eduardo "Veio" de Lima &rarr; Coach Sean Lynch
             </td>
           </tr>
 
@@ -248,7 +253,11 @@ def dispatch_email(
     reply_to: str = "",
 ) -> tuple[bool, str]:
     """Dispatches an HTML email via Plesk SMTP and records the delivery in `email_logs`."""
-    clean_recipients = [r.strip() for r in recipients if r and "@" in r]
+    clean_recipients = []
+    for r in recipients:
+        addr = _clean_header_val(r, 254)
+        if addr and EMAIL_ADDR_RE.match(addr):
+            clean_recipients.append(addr)
     if not clean_recipients:
         return False, "No valid recipient email address."
 
@@ -261,15 +270,19 @@ def dispatch_email(
     smtp_encryption = (site.get("smtp_encryption") or "starttls").strip().lower()
     smtp_user = (site.get("smtp_user") or settings.SMTP_USER or "").strip()
     smtp_pass = (site.get("smtp_pass") or settings.SMTP_PASS or "").strip()
-    from_email = (site.get("smtp_from_email") or settings.SMTP_FROM or "info@stpetebjj.com").strip()
-    from_name = (site.get("smtp_from_name") or site.get("site_name") or "St. Pete Brazilian Jiu-Jitsu").strip()
+    from_email = _clean_header_val(site.get("smtp_from_email") or settings.SMTP_FROM or "info@stpetebjj.com", 254)
+    if not EMAIL_ADDR_RE.match(from_email):
+        from_email = "info@stpetebjj.com"
+    from_name = _clean_header_val(site.get("smtp_from_name") or site.get("site_name") or "St. Pete Brazilian Jiu-Jitsu", 120)
+    safe_subject = _clean_header_val(subject, 240)
+    safe_reply_to = _clean_header_val(reply_to, 254)
 
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = subject
+    msg["Subject"] = safe_subject
     msg["From"] = formataddr((from_name, from_email))
     msg["To"] = ", ".join(clean_recipients)
-    if reply_to:
-        msg["Reply-To"] = reply_to
+    if safe_reply_to and EMAIL_ADDR_RE.match(safe_reply_to):
+        msg["Reply-To"] = safe_reply_to
 
     plain_body = _strip_tags(html_body)
     msg.attach(MIMEText(plain_body, "plain", "utf-8"))
@@ -432,7 +445,7 @@ def build_prospect_welcome_email(quote_data: dict, site: dict | None = None) -> 
           </div>
           <ul style="margin: 0; padding-left: 18px; color: #E4E4E7; font-size: 14px; line-height: 1.7;">
             <li><strong>100% Open &amp; Affiliation-Friendly:</strong> We welcome visiting students and travelers from all Brazilian Jiu-Jitsu academies and affiliations.</li>
-            <li><strong>Private 1-on-1 Coaching:</strong> Professor Sean Lynch and our black belt instructors offer customized Gi, No-Gi, and Self-Defense private sessions tailored to your schedule.</li>
+            <li><strong>Private 1-on-1 Coaching:</strong> Coach Sean Lynch and our black belt instructors offer customized Gi, No-Gi, and Self-Defense private sessions tailored to your schedule.</li>
             <li><strong>Clean Loaner Gi Available:</strong> Traveling without a Gi? Let us know your height/weight and we will have a clean loaner Gi ready for you.</li>
             <li><strong>Academy Waiver:</strong> You can save time by reviewing our <a href="{waiver_url}" style="color: #FF4D64; font-weight: 700;">Academy Waiver PDF</a> prior to arriving.</li>
           </ul>
@@ -453,7 +466,7 @@ def build_prospect_welcome_email(quote_data: dict, site: dict | None = None) -> 
             kicker="Private Lesson & Visitor Request",
             headline=f"We've Received Your Request, {name}!",
             intro_html=(
-                "Thank you for contacting <strong>St. Pete Brazilian Jiu-Jitsu</strong>! Professor Sean Lynch or one of our coaches "
+                "Thank you for contacting <strong>St. Pete Brazilian Jiu-Jitsu</strong>! Coach Sean Lynch or one of our coaches "
                 "will reach out shortly to confirm your session or drop-in time. For immediate scheduling, text or call us at "
                 "<strong style='color:#FF4D64;'>(727) 619-4255</strong>."
             ),
@@ -473,8 +486,8 @@ def build_prospect_welcome_email(quote_data: dict, site: dict | None = None) -> 
       <ul style="margin: 0; padding-left: 18px; color: #E4E4E7; font-size: 14px; line-height: 1.7;">
         <li><strong>100% Free Loaner Gi Provided:</strong> Just wear comfortable athletic clothes (a t-shirt or rashguard and athletic shorts/sweatpants without zippers). We provide a clean loaner Gi uniform at no charge!</li>
         <li><strong>What to Bring:</strong> Flip-flops or sandals for walking off the mats and a water bottle.</li>
-        <li><strong>Arrive 10&ndash;15 Minutes Early:</strong> We'll give you a quick tour of the academy, introduce you to Professor Sean Lynch and our coaches, and get you fitted for your loaner Gi.</li>
-        <li><strong>Zero Pressure, Ego-Free:</strong> We have no long-term contracts and welcome complete beginners every week.</li>
+        <li><strong>Arrive 10 Minutes Early:</strong> We'll give you a quick tour of the academy, introduce you to Coach Sean Lynch and our coaches, and get you fitted for your loaner Gi.</li>
+        <li><strong>Zero Pressure, Ego-Free:</strong> Our regular memberships are billed month to month, with no long-term commitment (15 days' notice to cancel).</li>
       </ul>
     </div>
 
@@ -568,16 +581,16 @@ def build_contact_status_email(quote_row: dict, new_status: str, custom_note: st
         subject = f"🥋 Welcome to the Team, {name}! Official St. Pete BJJ Member"
         kicker = "Official Academy Welcome"
         headline = f"Welcome to the St. Pete BJJ Family, {name}!"
-        intro = "On behalf of <strong>Professor Sean Lynch</strong> and our entire coaching staff, congratulations and welcome aboard as an official member of <strong>St. Pete Brazilian Jiu-Jitsu</strong>!"
+        intro = "On behalf of <strong>Coach Sean Lynch</strong> and our entire coaching staff, congratulations and welcome aboard as an official member of <strong>St. Pete Brazilian Jiu-Jitsu</strong>!"
         body = f"""
         {note_html}
         <div style="background-color: #18181B; border: 1px solid #27272A; border-radius: 12px; padding: 18px 20px;">
           <div style="font-size: 13px; color: #E4E4E7; line-height: 1.7;">
-            Consistency is the secret to Brazilian Jiu-Jitsu. Whether your goal is self-defense, fitness, belt progression, or competition, our professors and coaches are here to support you every step of the way. See you on the mats!
+            Consistency is the secret to Brazilian Jiu-Jitsu. Whether your goal is self-defense, fitness, belt progression, or competition, our coaches are here to support you every step of the way. See you on the mats!
           </div>
         </div>
         """
-        cta_label = "Meet Your Professors & Coaches"
+        cta_label = "Meet Your Coaches"
         cta_url = f"{base_url}/st-pete-jiu-jitsu-professors"
 
     else:
