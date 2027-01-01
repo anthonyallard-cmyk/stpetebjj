@@ -1,0 +1,25 @@
+{% extends "reve/base.html" %}
+{% set p = rev_prefix | default('') %}
+
+{% block content %}
+<section class="relative overflow-hidden bg-[#0C0C0E] text-white py-24 sm:py-32">
+    {% include "partials/hero_red_splash.html" %}
+    <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center space-y-6">
+        <div class="font-mono text-xs font-bold uppercase tracking-widest text-[#FF4D6D]">404 &bull; Page Not Found</div>
+        <h1 class="font-poster text-[56px] sm:text-[86px] leading-[0.88] text-white uppercase">
+            WE COULDN’T FIND THAT PAGE
+        </h1>
+        <p class="text-zinc-300 text-base sm:text-lg leading-relaxed">
+            The page you’re looking for may have moved. Explore our live class schedule, memberships, or book your free first class below.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
+            <a href="{{ p or '/' }}" class="revd-btn bg-[#B8163A] hover:bg-[#D11A42] text-white px-8 py-4 text-[21px] leading-none">
+                BACK TO HOME
+            </a>
+            <a href="{{ p }}/schedule" class="revd-btn border border-white/75 hover:bg-white/10 text-white px-8 py-4 text-[21px] leading-none">
+                VIEW CLASS SCHEDULE
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

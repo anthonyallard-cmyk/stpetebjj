@@ -64,9 +64,10 @@ class Settings:
     STRIPE_SECRET_KEY: str = os.getenv("STRIPE_SECRET_KEY", "")
     STRIPE_WEBHOOK_SECRET: str = os.getenv("STRIPE_WEBHOOK_SECRET", "")
 
-    # IndexNow Key
+    # IndexNow Key & Deployment Mode
     INDEXNOW_KEY: str = os.getenv("INDEXNOW_KEY", "spbjj94810294810294810294810")
     STAGING_NOINDEX: bool = os.getenv("STAGING_NOINDEX", "false").lower() in ("1", "true", "yes")
+    REVE_ROOT_MODE: bool = os.getenv("REVE_ROOT_MODE", "false").lower() in ("1", "true", "yes")
 
     # AI Chat widget: cost and abuse limits (per-session and per-IP-per-day caps are Admin settings)
     # Owner rule: never Gemini 1.x/2.x and never an old model picked from memory.

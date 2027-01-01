@@ -9,7 +9,7 @@ from app.database import db_cursor
 from app.services.geo_security import evaluate_request_security, log_security_event
 
 
-PAGE_ID_MAP = {
+PAGE_ID_MAP_LEGACY = {
     "11": "/contact",
     "46": "/news",
     "280": "/qa",
@@ -24,6 +24,24 @@ PAGE_ID_MAP = {
     "1447": "/upcoming-schedule",
     "1786": "/memberships",
 }
+
+PAGE_ID_MAP_REVE = {
+    "11": "/contact",
+    "46": "/",
+    "280": "/faq",
+    "302": "/instructors",
+    "1130": "/schedule",
+    "1214": "/life-on-the-mats",
+    "1216": "/",
+    "1230": "/instructors",
+    "1308": "/fundamentals",
+    "1317": "/advanced",
+    "1408": "/memberships",
+    "1447": "/schedule",
+    "1786": "/memberships",
+}
+
+PAGE_ID_MAP = PAGE_ID_MAP_REVE if settings.REVE_ROOT_MODE else PAGE_ID_MAP_LEGACY
 
 CSP_POLICY = (
     "default-src 'self'; "
@@ -181,8 +199,9 @@ h1{{margin:0 0 12px;font-size:22px;color:#FFFFFF}}p{{color:#A1A1AA;font-size:14p
         # 4. Legacy WordPress ?page_id=... redirects
         if path == "/" and "page_id" in request.query_params:
             pid = request.query_params.get("page_id", "").strip()
-            if pid in PAGE_ID_MAP:
-                return _apply_security_headers(RedirectResponse(url=PAGE_ID_MAP[pid], status_code=301), request, path)
+            active_page_map = PAGE_ID_MAP_REVE if settings.REVE_ROOT_MODE else PAGE_ID_MAP_LEGACY
+            if pid in active_page_map:
+                return _apply_security_headers(RedirectResponse(url=active_page_map[pid], status_code=301), request, path)
 
         # 5. Trailing slash normalization (except root '/')
         if len(path) > 1 and path.endswith("/") and not path.startswith("/static/") and not path.startswith("/wp-content/"):

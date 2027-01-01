@@ -5,13 +5,15 @@ from fastapi import APIRouter, Request, Query
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from pathlib import Path
-from app.config import TEMPLATES_DIR, STATIC_DIR
+from app.config import settings, TEMPLATES_DIR, STATIC_DIR
 from app.database import db_cursor
 from app.routers.frontend import get_common_context, load_memberships
 from app.services.zenplanner_schedule import fetch_week_schedule
 
-router = APIRouter(prefix="/rev-e")
+_P = "" if settings.REVE_ROOT_MODE else "/rev-e"
+router = APIRouter(prefix=_P)
 january_router = APIRouter()
+root_legacy_router = APIRouter()
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 _OPT_IMAGE_MAP = {
@@ -134,14 +136,16 @@ def _load_reve_memberships() -> list[dict]:
     return cleaned_rows
 
 
-def _reve_ctx(request: Request, active_nav: str = "", rev_prefix: str = "/rev-e", show_switcher: bool = True, **extra) -> dict:
+def _reve_ctx(request: Request, active_nav: str = "", rev_prefix: str | None = None, show_switcher: bool | None = None, **extra) -> dict:
     ctx = get_common_context(request)
     site = ctx["site"]
     jan_url = (site.get("january_special_url") or "").strip() or JANUARY_PROMO_ZENPLANNER_URL
+    eff_prefix = _P if rev_prefix is None else rev_prefix
+    eff_switcher = (not settings.REVE_ROOT_MODE) if show_switcher is None else show_switcher
     ctx.update({
-        "rev_prefix": rev_prefix,
+        "rev_prefix": eff_prefix,
         "active_nav": active_nav,
-        "show_preview_switcher": show_switcher,
+        "show_preview_switcher": eff_switcher,
         "reve_faqs": REVE_FAQS,
         "january_promo_url": jan_url,
         "january_promo_active": is_january_promo_active(),
@@ -150,8 +154,6 @@ def _reve_ctx(request: Request, active_nav: str = "", rev_prefix: str = "/rev-e"
     return ctx
 
 
-@router.get("", response_class=HTMLResponse)
-@router.get("/", response_class=HTMLResponse)
 async def reve_home(request: Request):
     with db_cursor() as cur:
         cur.execute("SELECT * FROM instructors WHERE status = 1 AND featured = 1 ORDER BY sort_order ASC")
@@ -168,14 +170,21 @@ async def reve_home(request: Request):
     return templates.TemplateResponse(request, "reve/home.html", ctx)
 
 
-JANUARY_EXPIRED_REDIRECT_URL = "/rev-e/memberships"  # Flip to "/memberships" when Rev E becomes root /
+if settings.REVE_ROOT_MODE:
+    router.add_api_route("/", reve_home, methods=["GET"], response_class=HTMLResponse)
+else:
+    router.add_api_route("", reve_home, methods=["GET"], response_class=HTMLResponse)
+    router.add_api_route("/", reve_home, methods=["GET"], response_class=HTMLResponse)
+
+
+JANUARY_EXPIRED_REDIRECT_URL = f"{_P}/memberships"
 
 
 @router.get("/january-special", response_class=HTMLResponse)
 @router.get("/january-special/", response_class=HTMLResponse)
 async def reve_january_special(request: Request):
     if not is_january_promo_active():
-        return RedirectResponse(url="/rev-e/memberships", status_code=302)
+        return RedirectResponse(url=f"{_P}/memberships", status_code=302)
     ctx = _reve_ctx(
         request,
         active_nav="train",
@@ -221,61 +230,71 @@ async def reve_schedule(request: Request, week: int = Query(0, ge=-1, le=4)):
 @router.get("/brazilian-jiu-jitsu-class-schedule-saint-petersburg-florida-2")
 @router.get("/upcoming-schedule")
 async def reve_legacy_schedule_redirect():
-    return RedirectResponse(url="/rev-e/schedule", status_code=301)
+    return RedirectResponse(url=f"{_P}/schedule", status_code=301)
 
 
 @router.get("/fundamentals-classes")
 async def reve_legacy_fundamentals_redirect():
-    return RedirectResponse(url="/rev-e/fundamentals", status_code=301)
+    return RedirectResponse(url=f"{_P}/fundamentals", status_code=301)
 
 
 @router.get("/advanced-classes")
 async def reve_legacy_advanced_redirect():
-    return RedirectResponse(url="/rev-e/advanced", status_code=301)
+    return RedirectResponse(url=f"{_P}/advanced", status_code=301)
 
 
 @router.get("/membership")
 async def reve_legacy_membership_redirect():
-    return RedirectResponse(url="/rev-e/memberships", status_code=301)
+    return RedirectResponse(url=f"{_P}/memberships", status_code=301)
 
 
 @router.get("/st-pete-jiu-jitsu-professors")
 @router.get("/staff")
+@router.get("/professors")
 @router.get("/dt_team")
-async def reve_legacy_instructors_redirect():
-    return RedirectResponse(url="/rev-e/instructors", status_code=301)
+@router.get("/dt_team_category/{cat_slug}")
+async def reve_legacy_instructors_redirect(cat_slug: str = ""):
+    return RedirectResponse(url=f"{_P}/instructors", status_code=301)
 
 
 @router.get("/dt_team/professor-eduardo-veio-de-lima")
 async def reve_legacy_lineage_redirect():
-    return RedirectResponse(url="/rev-e/lineage", status_code=301)
+    return RedirectResponse(url=f"{_P}/lineage", status_code=301)
+
+
+@router.get("/dt_team/{slug}")
+async def reve_legacy_team_member_redirect(slug: str):
+    if slug == "professor-eduardo-veio-de-lima":
+        return RedirectResponse(url=f"{_P}/lineage", status_code=301)
+    return RedirectResponse(url=f"{_P}/instructors/{slug}", status_code=301)
 
 
 @router.get("/st-pete-bjj-photo-galleries")
 @router.get("/dt_gallery")
 @router.get("/dt_gallery/{slug}")
-async def reve_legacy_galleries_redirect(slug: str = ""):
-    return RedirectResponse(url="/rev-e/life-on-the-mats", status_code=301)
+@router.get("/dt_gallery_category/{cat_slug}")
+async def reve_legacy_galleries_redirect(slug: str = "", cat_slug: str = ""):
+    return RedirectResponse(url=f"{_P}/life-on-the-mats", status_code=301)
 
 
 @router.get("/qa")
 async def reve_legacy_faq_redirect():
-    return RedirectResponse(url="/rev-e/faq", status_code=301)
+    return RedirectResponse(url=f"{_P}/faq", status_code=301)
 
 
 @router.get("/news")
 async def reve_legacy_news_redirect():
-    return RedirectResponse(url="/rev-e", status_code=301)
+    return RedirectResponse(url=_P or "/", status_code=301)
 
 
 @router.get("/free-trial")
 async def reve_legacy_freetrial_redirect():
-    return RedirectResponse(url="/rev-e/free-class", status_code=301)
+    return RedirectResponse(url=f"{_P}/free-class", status_code=301)
 
 
 @router.get("/new-year-special")
 async def reve_legacy_newyear_redirect():
-    target = "/rev-e/january-special" if is_january_promo_active() else "/rev-e/memberships"
+    target = f"{_P}/january-special" if is_january_promo_active() else f"{_P}/memberships"
     return RedirectResponse(url=target, status_code=302)
 
 
@@ -347,12 +366,12 @@ async def reve_instructors(request: Request):
 @router.get("/instructors/{slug}", response_class=HTMLResponse)
 async def reve_instructor_detail(request: Request, slug: str):
     if slug == "professor-eduardo-veio-de-lima":
-        return RedirectResponse(url="/rev-e/lineage", status_code=302)
+        return RedirectResponse(url=f"{_P}/lineage", status_code=302)
     with db_cursor() as cur:
         cur.execute("SELECT * FROM instructors WHERE slug = ? AND status = 1", (slug,))
         row = cur.fetchone()
     if not row:
-        return RedirectResponse(url="/rev-e/instructors", status_code=302)
+        return RedirectResponse(url=f"{_P}/instructors", status_code=302)
     inst = dict(row)
     ctx = _reve_ctx(
         request,
@@ -399,7 +418,7 @@ async def reve_life_on_the_mats(request: Request):
 @router.get("/photos/", response_class=HTMLResponse)
 @router.get("/photos/{slug}", response_class=HTMLResponse)
 async def reve_photos_redirect(request: Request, slug: str = ""):
-    return RedirectResponse(url="/rev-e/life-on-the-mats", status_code=302)
+    return RedirectResponse(url=f"{_P}/life-on-the-mats", status_code=301)
 
 
 @router.get("/faq", response_class=HTMLResponse)
@@ -424,3 +443,49 @@ async def reve_contact(request: Request):
         meta_description="Contact St. Pete Brazilian Jiu-Jitsu at 5540 Haines Rd N, St. Petersburg, FL 33714. Text (preferred) or call (727) 619-4255, or send us a message online.",
     )
     return templates.TemplateResponse(request, "reve/contact.html", ctx)
+
+
+# =====================================================================
+# ROOT PRODUCTION LEGACY REDIRECTS & 404 (ACTIVE WHEN REVE_ROOT_MODE=true)
+# =====================================================================
+
+@root_legacy_router.get("/rev-e")
+@root_legacy_router.get("/rev-e/{rest:path}")
+async def root_strip_reve_prefix(rest: str = ""):
+    clean = "/" + rest.lstrip("/") if rest else "/"
+    return RedirectResponse(url=clean, status_code=301)
+
+
+@root_legacy_router.get("/category/{cat_slug}")
+@root_legacy_router.get("/tag/{tag_slug}")
+@root_legacy_router.get("/author/{author_slug}")
+@root_legacy_router.get("/{year:int}/{month:int}")
+async def root_legacy_archives_redirect():
+    return RedirectResponse(url="/", status_code=301)
+
+
+@root_legacy_router.get("/sitemap")
+async def root_sitemap_redirect():
+    return RedirectResponse(url="/sitemap.xml", status_code=301)
+
+
+@root_legacy_router.get("/{slug}", response_class=HTMLResponse)
+async def root_legacy_post_or_404(request: Request, slug: str):
+    with db_cursor() as cur:
+        cur.execute("SELECT slug FROM posts WHERE slug = ? AND status = 1", (slug,))
+        if cur.fetchone():
+            return RedirectResponse(url="/", status_code=301)
+        cur.execute("SELECT slug FROM galleries WHERE slug = ? AND status = 1", (slug,))
+        if cur.fetchone():
+            return RedirectResponse(url="/life-on-the-mats", status_code=301)
+        cur.execute("SELECT slug FROM instructors WHERE slug = ? AND status = 1", (slug,))
+        if cur.fetchone():
+            return RedirectResponse(url=f"/instructors/{slug}", status_code=301)
+
+    ctx = _reve_ctx(
+        request,
+        active_nav="",
+        meta_title="Page Not Found | St. Pete Brazilian Jiu-Jitsu",
+        meta_description="Explore Brazilian Jiu-Jitsu classes, live schedules, and memberships at St. Pete BJJ in St. Petersburg, FL.",
+    )
+    return templates.TemplateResponse(request, "reve/404.html", ctx, status_code=404)
