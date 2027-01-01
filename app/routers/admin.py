@@ -161,6 +161,11 @@ async def admin_login_submit(
         )
 
     ident = username.strip()
+    country = lookup_country(ip_addr)
+    ua = request.headers.get("user-agent", "")[:200]
+    auth_ok = False
+    auth_username = ""
+
     with db_cursor() as cur:
         cur.execute(
             """
@@ -175,7 +180,6 @@ async def admin_login_submit(
         )
         user = cur.fetchone()
         if user and verify_password(password, user["password_hash"]):
-            _LOGIN_FAIL_BUCKETS.pop(ip_addr, None)
             new_pw_hash = user["password_hash"]
             if not str(new_pw_hash).startswith("pbkdf2_sha256:"):
                 new_pw_hash = hash_password(password)
@@ -183,64 +187,67 @@ async def admin_login_submit(
                 "UPDATE users SET password_hash = ?, failed_attempts = 0, last_login_at = ? WHERE id = ?",
                 (new_pw_hash, datetime.now().strftime("%Y-%m-%d %H:%M:%S"), user["id"]),
             )
-            request.session.clear()
-            request.session["admin_authenticated"] = True
-            request.session["admin_user"] = user["username"]
-            return RedirectResponse(url=ADMIN_BASE, status_code=302)
-
-        _LOGIN_FAIL_BUCKETS[ip_addr].append(time.time())
-        ip_fails = len(_LOGIN_FAIL_BUCKETS[ip_addr])
-        if user:
-            user_fails = int(user["failed_attempts"] or 0) + 1
-            cur.execute("UPDATE users SET failed_attempts = ? WHERE id = ?", (user_fails, user["id"]))
-
-        country = lookup_country(ip_addr)
-        ua = request.headers.get("user-agent", "")[:200]
-        try:
-            cur.execute(
-                "INSERT INTO security_events (ip_address, country_code, request_path, reason, user_agent) VALUES (?, ?, ?, ?, ?)",
-                (ip_addr, country, f"{ADMIN_BASE}/login", f"Failed Admin Login Attempt #{ip_fails}/{LOGIN_MAX_ATTEMPTS} for '{ident[:64]}'", ua),
-            )
-        except Exception:
-            pass
-
-        if ip_fails >= LOGIN_MAX_ATTEMPTS:
-            whitelist = site.get("geo_ip_whitelist", "")
-            banned_ok = False
-            if not is_ip_in_list(ip_addr, whitelist):
-                banned_ok = ban_ip(
-                    ip_addr,
-                    reason=f"Auto-banned after {ip_fails} failed admin login attempts",
-                    failed_attempts=ip_fails,
-                    banned_by="auto",
-                )
+            auth_ok = True
+            auth_username = user["username"]
+        else:
+            _LOGIN_FAIL_BUCKETS[ip_addr].append(time.time())
+            ip_fails = len(_LOGIN_FAIL_BUCKETS[ip_addr])
+            if user:
+                user_fails = int(user["failed_attempts"] or 0) + 1
+                cur.execute("UPDATE users SET failed_attempts = ? WHERE id = ?", (user_fails, user["id"]))
             try:
+                cur.execute(
+                    "INSERT INTO security_events (ip_address, country_code, request_path, reason, user_agent) VALUES (?, ?, ?, ?, ?)",
+                    (ip_addr, country, f"{ADMIN_BASE}/login", f"Failed Admin Login Attempt #{ip_fails}/{LOGIN_MAX_ATTEMPTS} for '{ident[:64]}'", ua),
+                )
+            except Exception:
+                pass
+
+    if auth_ok:
+        _LOGIN_FAIL_BUCKETS.pop(ip_addr, None)
+        request.session.clear()
+        request.session["admin_authenticated"] = True
+        request.session["admin_user"] = auth_username
+        return RedirectResponse(url=ADMIN_BASE, status_code=302)
+
+    if ip_fails >= LOGIN_MAX_ATTEMPTS:
+        whitelist = site.get("geo_ip_whitelist", "")
+        banned_ok = False
+        if not is_ip_in_list(ip_addr, whitelist):
+            banned_ok = ban_ip(
+                ip_addr,
+                reason=f"Auto-banned after {ip_fails} failed admin login attempts",
+                failed_attempts=ip_fails,
+                banned_by="auto",
+            )
+        try:
+            with db_cursor() as cur:
                 cur.execute(
                     "INSERT INTO security_events (ip_address, country_code, request_path, reason, user_agent) VALUES (?, ?, ?, ?, ?)",
                     (ip_addr, country, f"{ADMIN_BASE}/login", f"IP Auto-Banned ({ip_fails} failed login attempts)", ua),
                 )
-            except Exception:
-                pass
-            now_ts = time.time()
-            if (now_ts - _LAST_SECURITY_ALERT_TS) > 900:
-                _LAST_SECURITY_ALERT_TS = now_ts
-                send_admin_security_alert_email(
-                    event_title=f"IP Auto-Banned After {ip_fails} Failed Admin Logins",
-                    ip_address=ip_addr,
-                    details=f"{ip_fails} failed login attempts for '{ident[:64]}'. Persistent IP ban applied: {banned_ok}.",
-                )
-            return templates.TemplateResponse(
-                request,
-                "admin/login.html",
-                {
-                    "admin_path": ADMIN_BASE,
-                    "error": "Your IP has been automatically banned after 5 failed login attempts.",
-                    "msg": "",
-                    "mode": "login",
-                    "site": site,
-                },
-                status_code=403,
+        except Exception:
+            pass
+        now_ts = time.time()
+        if (now_ts - _LAST_SECURITY_ALERT_TS) > 900:
+            _LAST_SECURITY_ALERT_TS = now_ts
+            send_admin_security_alert_email(
+                event_title=f"IP Auto-Banned After {ip_fails} Failed Admin Logins",
+                ip_address=ip_addr,
+                details=f"{ip_fails} failed login attempts for '{ident[:64]}'. Persistent IP ban applied: {banned_ok}.",
             )
+        return templates.TemplateResponse(
+            request,
+            "admin/login.html",
+            {
+                "admin_path": ADMIN_BASE,
+                "error": "Your IP has been automatically banned after 5 failed login attempts.",
+                "msg": "",
+                "mode": "login",
+                "site": site,
+            },
+            status_code=403,
+        )
 
     remaining = max(0, LOGIN_MAX_ATTEMPTS - ip_fails)
     return templates.TemplateResponse(
