@@ -23,7 +23,7 @@
 <section class="relative bg-[#0C0C0E] text-white py-14 sm:py-22 overflow-hidden border-b border-white/10">
     <!-- Subtle Authentic Team Photo Backdrop + Dark-Red Enso Splash -->
     <div class="absolute inset-0">
-        <img src="/wp-content/uploads/2019/05/Slide2web.jpg" alt="St. Pete Brazilian Jiu-Jitsu team on the mats" class="w-full h-full object-cover object-center opacity-20">
+        <img src="{{ opt_img('/wp-content/uploads/2019/05/Slide2web.jpg') }}" alt="St. Pete Brazilian Jiu-Jitsu team on the mats" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-center opacity-20">
         <div class="absolute inset-0 bg-gradient-to-r from-[#0C0C0E] via-[#0C0C0E]/92 to-[#0C0C0E]/85"></div>
     </div>
     {% include "partials/hero_red_splash.html" %}
@@ -135,7 +135,7 @@
             </div>
             <div class="lg:col-span-6">
                 <div class="rounded-2xl overflow-hidden shadow-xl bg-[#0C0C0E]">
-                    <img src="/wp-content/uploads/2019/05/Slide-1.jpg" alt="Fundamentals BJJ class at St. Pete Brazilian Jiu-Jitsu" class="w-full h-[340px] sm:h-[400px] object-cover">
+                    <img src="{{ opt_img('/wp-content/uploads/2019/05/Slide-1.jpg') }}" alt="Fundamentals BJJ class at St. Pete Brazilian Jiu-Jitsu" loading="lazy" decoding="async" class="w-full h-[340px] sm:h-[400px] object-cover">
                 </div>
             </div>
         </div>

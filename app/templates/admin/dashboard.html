@@ -2068,7 +2068,7 @@
             <span class="font-display text-xl text-white">ST. PETE BJJ — BRANDED HTML EMAIL PREVIEW</span>
             <button type="button" onclick="document.getElementById('email-preview-modal').classList.add('hidden')" class="text-xs font-bold uppercase px-3 py-1.5 rounded-lg bg-white/10 hover:bg-[#CE1E36] text-white transition">Close ✕</button>
           </div>
-          <iframe id="email-preview-iframe" src="about:blank" class="w-full flex-1 bg-[#09090B]"></iframe>
+          <iframe id="email-preview-iframe" sandbox="" src="about:blank" class="w-full flex-1 bg-[#09090B]"></iframe>
         </div>
       </div>
     </div>
@@ -2161,6 +2161,56 @@
             </div>
           </div>
         </form>
+      </div>
+
+      <!-- Automatic & Manual IP Bans Table (5 Failed Logins Auto-Ban) -->
+      <div class="bg-zinc-900 border border-white/10 rounded-2xl p-6 space-y-4 lg:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-3xl text-white">BANNED IP ADDRESSES ({{ banned_ips|length }})</h2>
+            <p class="text-xs text-zinc-400">IPs are automatically banned after <strong>5 failed admin login attempts</strong> within 15 minutes and blocked site-wide (403) until unbanned below.</p>
+          </div>
+          <form action="{{ admin_path }}/security/ban-ip" method="POST" class="flex flex-wrap items-center gap-2">
+            <input type="text" name="ip_address" required placeholder="IPv4 or IPv6" class="bg-zinc-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white font-mono w-36" />
+            <input type="text" name="reason" placeholder="Reason (optional)" class="bg-zinc-950 border border-white/15 rounded-xl px-3 py-2 text-xs text-white w-44" />
+            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold text-xs uppercase px-4 py-2 rounded-xl transition">Ban IP</button>
+          </form>
+        </div>
+        {% if not banned_ips %}
+        <p class="text-xs text-zinc-400">No IPs are currently banned.</p>
+        {% else %}
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-zinc-400 uppercase text-[10px]">
+                <th class="py-2 px-3">IP Address</th>
+                <th class="py-2 px-3">Reason</th>
+                <th class="py-2 px-3">Failed Tries</th>
+                <th class="py-2 px-3">Banned By</th>
+                <th class="py-2 px-3">Banned At</th>
+                <th class="py-2 px-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+              {% for b in banned_ips %}
+              <tr class="hover:bg-white/5">
+                <td class="py-2 px-3 font-mono font-bold text-red-400">{{ b.ip_address }}</td>
+                <td class="py-2 px-3 text-zinc-200">{{ b.reason }}</td>
+                <td class="py-2 px-3 font-mono text-zinc-300">{{ b.failed_attempts }}</td>
+                <td class="py-2 px-3 font-mono text-zinc-400">{{ b.banned_by }}</td>
+                <td class="py-2 px-3 font-mono text-zinc-400 whitespace-nowrap">{{ b.created_at }}</td>
+                <td class="py-2 px-3 text-right">
+                  <form action="{{ admin_path }}/security/unban-ip" method="POST" class="inline">
+                    <input type="hidden" name="ip_address" value="{{ b.ip_address }}" />
+                    <button type="submit" class="px-3 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-bold text-[11px] uppercase transition">Unban</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
       </div>
 
       <!-- Recent Security & Firewall Events Log -->

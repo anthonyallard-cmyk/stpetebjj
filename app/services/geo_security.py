@@ -34,10 +34,13 @@ SEARCH_BOT_SIGNATURES = (
 # Common exploit scanner / malicious bot path patterns
 SCANNER_PATH_PATTERNS = (
     "/wp-admin",
-    "/wp-login.php",
+    "/wp-login",
     "/xmlrpc.php",
     "/.env",
     "/.git",
+    "/.svn",
+    "/.htaccess",
+    "/.htpasswd",
     "/phpmyadmin",
     "/pma",
     "/vendor/phpunit",
@@ -46,6 +49,8 @@ SCANNER_PATH_PATTERNS = (
     "/actuator/",
     "/wp-includes/wlwmanifest.xml",
     "/wp-config",
+    "/data/",
+    "/backups/",
 )
 
 
@@ -137,6 +142,83 @@ def is_ip_in_list(ip_str: str, raw_list: str) -> bool:
     return False
 
 
+def is_ip_banned(ip_str: str) -> tuple[bool, Optional[str]]:
+    """Checks the persistent `ip_bans` table for an active ban on `ip_str`."""
+    if not ip_str:
+        return False, None
+    try:
+        with db_cursor() as cur:
+            cur.execute(
+                """
+                SELECT reason FROM ip_bans
+                WHERE ip_address = ?
+                  AND (expires_at IS NULL OR expires_at = '' OR expires_at > datetime('now'))
+                LIMIT 1
+                """,
+                (ip_str.strip(),),
+            )
+            row = cur.fetchone()
+            if row:
+                return True, row["reason"] or "IP Banned"
+    except Exception as e:
+        logger.error(f"Failed to query ip_bans: {e}")
+    return False, None
+
+
+def ban_ip(ip_str: str, reason: str = "Too many failed admin login attempts", failed_attempts: int = 5, banned_by: str = "auto") -> bool:
+    """Inserts or updates an IP address in the persistent `ip_bans` table."""
+    clean_ip = (ip_str or "").strip()
+    if not clean_ip:
+        return False
+    try:
+        ip_obj = ipaddress.ip_address(clean_ip)
+        if ip_obj.is_loopback and banned_by == "auto":
+            return False
+    except ValueError:
+        return False
+    try:
+        with db_cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO ip_bans (ip_address, reason, failed_attempts, banned_by, created_at, expires_at)
+                VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP, NULL)
+                ON CONFLICT(ip_address) DO UPDATE SET
+                    reason = excluded.reason,
+                    failed_attempts = excluded.failed_attempts,
+                    banned_by = excluded.banned_by,
+                    created_at = CURRENT_TIMESTAMP,
+                    expires_at = NULL
+                """,
+                (clean_ip, reason[:200], int(failed_attempts), banned_by[:64]),
+            )
+        return True
+    except Exception as e:
+        logger.error(f"Failed to ban IP {clean_ip}: {e}")
+        return False
+
+
+def unban_ip(ip_str: str) -> bool:
+    clean_ip = (ip_str or "").strip()
+    if not clean_ip:
+        return False
+    try:
+        with db_cursor() as cur:
+            cur.execute("DELETE FROM ip_bans WHERE ip_address = ?", (clean_ip,))
+        return True
+    except Exception as e:
+        logger.error(f"Failed to unban IP {clean_ip}: {e}")
+        return False
+
+
+def list_banned_ips() -> list[dict]:
+    try:
+        with db_cursor() as cur:
+            cur.execute("SELECT * FROM ip_bans ORDER BY created_at DESC, id DESC")
+            return [dict(r) for r in cur.fetchall()]
+    except Exception:
+        return []
+
+
 def log_security_event(ip_str: str, country: str, path: str, reason: str, user_agent: str):
     try:
         with db_cursor() as cur:
@@ -159,25 +241,29 @@ def evaluate_request_security(
     Returns (allowed: bool, block_reason: Optional[str], country_code: str)
     """
     country = lookup_country(ip_str)
-    if country == "LOCAL":
-        return True, None, country
-
     cfg = get_site_settings()
     whitelist = cfg.get("geo_ip_whitelist", "")
     blacklist = cfg.get("geo_ip_blacklist", "")
 
-    if is_ip_in_list(ip_str, whitelist):
-        return True, None, country
+    if not is_ip_in_list(ip_str, whitelist):
+        banned, ban_reason = is_ip_banned(ip_str)
+        if banned:
+            return False, f"IP Banned ({ban_reason})", country
 
     if is_ip_in_list(ip_str, blacklist):
         return False, "IP Blacklisted", country
 
-    # Check WAF exploit scanner paths
+    # Check WAF exploit scanner paths BEFORE local/country checks so spoofed or local scanner probes still fail
     if cfg.get("waf_block_scanners", "1") == "1":
         lower_path = path.lower()
+        if ".." in lower_path or "\x00" in lower_path or lower_path.endswith((".php", ".env", ".sql", ".bak")):
+            return False, "WAF Exploit Probe", country
         for pat in SCANNER_PATH_PATTERNS:
             if lower_path.startswith(pat) or pat in lower_path:
                 return False, f"WAF Exploit Probe ({pat})", country
+
+    if country == "LOCAL" or is_ip_in_list(ip_str, whitelist):
+        return True, None, country
 
     # Check Geo-IP Blocking
     if cfg.get("geo_block_enabled", "1") == "1":

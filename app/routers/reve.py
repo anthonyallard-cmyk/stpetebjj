@@ -4,7 +4,8 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Request, Query
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
-from app.config import TEMPLATES_DIR
+from pathlib import Path
+from app.config import TEMPLATES_DIR, STATIC_DIR
 from app.database import db_cursor
 from app.routers.frontend import get_common_context, load_memberships
 from app.services.zenplanner_schedule import fetch_week_schedule
@@ -12,6 +13,39 @@ from app.services.zenplanner_schedule import fetch_week_schedule
 router = APIRouter(prefix="/rev-e")
 january_router = APIRouter()
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+
+_OPT_IMAGE_MAP = {
+    "/wp-content/uploads/2019/05/Slide2web.jpg": "/static/images/opt/Slide2web.webp",
+    "/wp-content/uploads/2016/12/seangregrichweb.jpg": "/static/images/opt/seangregrichweb.webp",
+    "/wp-content/uploads/2019/05/Slide-1.jpg": "/static/images/opt/Slide-1.webp",
+    "/wp-content/uploads/2016/11/scrambleweb.jpg": "/static/images/opt/scrambleweb.webp",
+    "/wp-content/uploads/2016/11/guardpassweb.jpg": "/static/images/opt/guardpassweb.webp",
+    "/wp-content/uploads/2016/11/classphotoweb.jpg": "/static/images/opt/classphotoweb.webp",
+    "/wp-content/uploads/2019/02/BJJ_Promotions_2019-65.jpg": "/static/images/opt/BJJ_Promotions_2019-65.webp",
+    "/wp-content/uploads/2016/11/armbarweb.jpg": "/static/images/opt/armbarweb.webp",
+    "/wp-content/uploads/2016/11/scissorsweepweb.jpg": "/static/images/opt/scissorsweepweb.webp",
+    "/wp-content/uploads/2019/05/AJ1web.jpg": "/static/images/opt/AJ1web.webp",
+    "/wp-content/uploads/2015/09/1532000_636794079699663_806380614_n.jpg": "/static/images/opt/judo-takedowns.webp",
+    "/wp-content/uploads/2015/11/seanweb.jpg": "/static/images/opt/seanweb.webp",
+    "/wp-content/uploads/2025/03/Danny2.jpg": "/static/images/opt/Danny2.webp",
+    "/wp-content/uploads/2015/11/SHANE-web.jpg": "/static/images/opt/SHANE-web.webp",
+    "/wp-content/uploads/2023/02/brianweb.webp": "/static/images/opt/brianweb.webp",
+    "/wp-content/uploads/2023/02/JR3.webp": "/static/images/opt/JR3.webp",
+    "/wp-content/uploads/2025/03/jOutlaw.jpg": "/static/images/opt/jOutlaw.webp",
+    "/wp-content/uploads/2015/11/rodrigoweb.jpg": "/static/images/opt/rodrigoweb.webp",
+}
+
+
+def opt_img(url: str) -> str:
+    """Return optimized WebP path when available on disk, falling back safely to original URL."""
+    clean = (url or "").split("?", 1)[0]
+    mapped = _OPT_IMAGE_MAP.get(clean)
+    if mapped and (STATIC_DIR / mapped[len("/static/"):]).exists():
+        return mapped
+    return url or ""
+
+
+templates.env.globals["opt_img"] = opt_img
 
 JANUARY_PROMO_ZENPLANNER_URL = (
     "https://stpetebjj.sites.zenplanner.com/membershipTemplate-view.cfm"
@@ -127,7 +161,9 @@ async def reve_home(request: Request):
         active_nav="home",
         instructors=instructors,
         memberships=_load_reve_memberships(),
-        meta_title="St. Pete Brazilian Jiu-Jitsu | Brazilian Jiu-Jitsu in St. Petersburg, FL (Rev E)",
+        meta_title="St. Pete Brazilian Jiu-Jitsu | BJJ Classes in St. Petersburg, FL",
+        meta_description="Brazilian Jiu-Jitsu in St. Petersburg, Florida. Train Gi, No-Gi, and Judo takedowns with experienced black belt coaches. Month-to-month memberships and your first class is free.",
+        og_image="/static/images/opt/Slide2web.webp",
     )
     return templates.TemplateResponse(request, "reve/home.html", ctx)
 
@@ -177,6 +213,7 @@ async def reve_schedule(request: Request, week: int = Query(0, ge=-1, le=4)):
         active_nav="schedule",
         schedule=schedule_data,
         meta_title="BJJ Class Schedule | St. Pete Brazilian Jiu-Jitsu",
+        meta_description="Live weekly Brazilian Jiu-Jitsu class schedule in St. Petersburg, FL — Gi Fundamentals, Advanced BJJ, No-Gi grappling, Judo takedowns, and Open Mat. Your first class is free.",
     )
     return templates.TemplateResponse(request, "reve/schedule.html", ctx)
 
@@ -250,6 +287,7 @@ async def reve_memberships(request: Request):
         active_nav="memberships",
         memberships=_load_reve_memberships(),
         meta_title="Memberships & Rates | St. Pete Brazilian Jiu-Jitsu",
+        meta_description="Transparent month-to-month BJJ membership rates in St. Petersburg, FL ($130/mo Unlimited, $110/mo Juniors, $20 Drop-In) with no long-term commitment and 15 days' notice to cancel.",
     )
     return templates.TemplateResponse(request, "reve/memberships.html", ctx)
 
@@ -261,6 +299,7 @@ async def reve_free_class(request: Request):
         request,
         active_nav="train",
         meta_title="Book Your Free First Class | St. Pete Brazilian Jiu-Jitsu",
+        meta_description="Book your free first Brazilian Jiu-Jitsu class in St. Petersburg, FL. No experience or equipment needed — clean loaner gi provided. Register and sign your waiver online.",
     )
     return templates.TemplateResponse(request, "reve/free_class.html", ctx)
 
@@ -272,6 +311,7 @@ async def reve_fundamentals(request: Request):
         request,
         active_nav="train",
         meta_title="Fundamentals Classes (12-Week Curriculum) | St. Pete Brazilian Jiu-Jitsu",
+        meta_description="Our 12-week Brazilian Jiu-Jitsu Fundamentals curriculum in St. Petersburg, FL introduces essential grappling positions, escapes, sweeps, and submissions for beginners.",
     )
     return templates.TemplateResponse(request, "reve/fundamentals.html", ctx)
 
@@ -283,6 +323,7 @@ async def reve_advanced(request: Request):
         request,
         active_nav="train",
         meta_title="Advanced Classes | St. Pete Brazilian Jiu-Jitsu",
+        meta_description="Advanced Brazilian Jiu-Jitsu classes in St. Petersburg, FL for students with three stripes on their white belt or higher — deeper technical exploration and live training.",
     )
     return templates.TemplateResponse(request, "reve/advanced.html", ctx)
 
@@ -298,6 +339,7 @@ async def reve_instructors(request: Request):
         active_nav="academy",
         instructors=instructors,
         meta_title="Instructors | St. Pete Brazilian Jiu-Jitsu",
+        meta_description="Meet the experienced Brazilian Jiu-Jitsu, judo, and wrestling coaches at St. Pete BJJ in St. Petersburg, FL led by 4th Degree Black Belt Coach Sean Lynch.",
     )
     return templates.TemplateResponse(request, "reve/instructors.html", ctx)
 
@@ -317,6 +359,8 @@ async def reve_instructor_detail(request: Request, slug: str):
         active_nav="academy",
         instructor=inst,
         meta_title=f"{inst['name']} | St. Pete Brazilian Jiu-Jitsu",
+        meta_description=f"Meet {inst['name']} ({inst.get('rank', 'Black Belt')}) at St. Pete Brazilian Jiu-Jitsu in St. Petersburg, FL.",
+        og_image=opt_img(inst.get("image", "")),
     )
     return templates.TemplateResponse(request, "reve/instructor_detail.html", ctx)
 
@@ -332,6 +376,7 @@ async def reve_lineage(request: Request):
         active_nav="academy",
         lineage_entries=lineage_entries,
         meta_title="Our BJJ Lineage | St. Pete Brazilian Jiu-Jitsu",
+        meta_description='Direct Brazilian Jiu-Jitsu lineage at St. Pete BJJ: Mitsuyo Maeda, Carlos Gracie, Carlos Gracie Jr., Professor Eduardo "Veio" de Lima, and Coach Sean Lynch.',
     )
     return templates.TemplateResponse(request, "reve/lineage.html", ctx)
 
@@ -364,6 +409,7 @@ async def reve_faq(request: Request):
         request,
         active_nav="academy",
         meta_title="Frequently Asked Questions | St. Pete Brazilian Jiu-Jitsu",
+        meta_description="Answers to common questions about starting Brazilian Jiu-Jitsu at St. Pete BJJ: fitness level, ages 12+, free loaner gi, pricing, and visiting grapplers.",
     )
     return templates.TemplateResponse(request, "reve/faq.html", ctx)
 
@@ -375,5 +421,6 @@ async def reve_contact(request: Request):
         request,
         active_nav="contact",
         meta_title="Contact Us | St. Pete Brazilian Jiu-Jitsu",
+        meta_description="Contact St. Pete Brazilian Jiu-Jitsu at 5540 Haines Rd N, St. Petersburg, FL 33714. Text (preferred) or call (727) 619-4255, or send us a message online.",
     )
     return templates.TemplateResponse(request, "reve/contact.html", ctx)

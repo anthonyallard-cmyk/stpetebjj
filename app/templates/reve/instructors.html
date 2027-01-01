@@ -30,7 +30,7 @@
         {% for inst in instructors %}
         <article class="bg-white rounded-2xl shadow-sm border border-black/5 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
             <div class="lg:col-span-4 bg-[#0C0C0E] relative min-h-[320px]">
-                <img src="{{ inst.image }}" alt="{{ inst.name }}" class="w-full h-full object-cover object-top">
+                <img src="{{ opt_img(inst.image) }}" alt="{{ inst.name }}" loading="lazy" decoding="async" class="w-full h-full object-cover object-top">
                 <span class="absolute bottom-4 left-4 bg-[#0C0C0E]/90 border border-white/15 text-white text-xs font-mono uppercase px-3 py-1.5 rounded">
                     {{ inst.rank }}
                 </span>

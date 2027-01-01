@@ -334,3 +334,17 @@ def ensure_cms_schema():
         for col_name, col_def in user_extra_cols:
             if col_name not in user_cols:
                 cur.execute(f"ALTER TABLE users ADD COLUMN {col_name} {col_def}")
+
+        # 7. Dedicated IP Bans table (auto-ban after 5 failed admin logins + manual bans)
+        cur.execute("""
+        CREATE TABLE IF NOT EXISTS ip_bans (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ip_address TEXT NOT NULL UNIQUE,
+            reason TEXT NOT NULL DEFAULT 'Too many failed admin login attempts',
+            failed_attempts INTEGER NOT NULL DEFAULT 5,
+            banned_by TEXT NOT NULL DEFAULT 'auto',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            expires_at TEXT DEFAULT NULL
+        )
+        """)
+        cur.execute("CREATE INDEX IF NOT EXISTS idx_ip_bans_ip ON ip_bans (ip_address)")

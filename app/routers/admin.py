@@ -1,8 +1,10 @@
 import hashlib
+import hmac
 import json
 import re
 import secrets
 import time
+from collections import defaultdict, deque
 from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote_plus
@@ -11,6 +13,8 @@ from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse, JSON
 from fastapi.templating import Jinja2Templates
 from app.config import settings, TEMPLATES_DIR, BACKUPS_DIR, UPLOADS_DIR, DB_PATH
 from app.database import db_cursor, get_site_settings, update_site_setting, get_social_links
+from app.middleware import get_client_ip
+from app.services.geo_security import ban_ip, unban_ip, list_banned_ips, is_ip_in_list, lookup_country
 from app.services.backup_service import create_backup_archive, list_backups
 from app.services.ai_chat import fetch_compatible_models, PROVIDER_LABELS, PROVIDER_MODELS_CATALOG
 from app.services.email_service import (
@@ -31,12 +35,25 @@ router = APIRouter()
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 ADMIN_BASE = settings.ADMIN_PATH
 
+PBKDF2_ITERATIONS = 260_000
+MAX_UPLOAD_BYTES = 15 * 1024 * 1024
+EMAIL_PREVIEW_CSP = "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: https:;"
 
-def get_client_ip(request: Request) -> str:
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-    return request.client.host if request.client else "127.0.0.1"
+_LOGIN_FAIL_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+_FORGOT_PW_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+_LAST_SECURITY_ALERT_TS: float = 0.0
+
+
+def _check_bucket_limit(buckets: dict[str, deque[float]], ip: str, limit: int, window_sec: int) -> bool:
+    now = time.time()
+    if len(buckets) > 2048 and ip not in buckets:
+        stale = [k for k, q in list(buckets.items()) if not q or (now - q[-1]) > window_sec]
+        for k in stale[:512]:
+            buckets.pop(k, None)
+    dq = buckets[ip]
+    while dq and (now - dq[0]) > window_sec:
+        dq.popleft()
+    return len(dq) < limit
 
 
 def is_authenticated(request: Request) -> bool:
@@ -44,17 +61,59 @@ def is_authenticated(request: Request) -> bool:
 
 
 def verify_password(plain_pw: str, stored_hash: str) -> bool:
-    if ":" not in stored_hash:
+    if not stored_hash or ":" not in stored_hash:
         return False
+    if stored_hash.startswith("pbkdf2_sha256:"):
+        parts = stored_hash.split(":")
+        if len(parts) != 4:
+            return False
+        _, iter_str, salt, expected = parts
+        try:
+            iters = int(iter_str)
+        except ValueError:
+            return False
+        dk = hashlib.pbkdf2_hmac("sha256", plain_pw.encode("utf-8"), salt.encode("utf-8"), iters).hex()
+        return hmac.compare_digest(dk, expected)
     salt, h = stored_hash.split(":", 1)
     calc = hashlib.sha256((salt + plain_pw).encode("utf-8")).hexdigest()
-    return calc == h
+    return hmac.compare_digest(calc, h)
 
 
 def hash_password(plain_pw: str) -> str:
-    salt = secrets.token_hex(8)
-    h = hashlib.sha256((salt + plain_pw).encode("utf-8")).hexdigest()
-    return f"{salt}:{h}"
+    salt = secrets.token_hex(16)
+    dk = hashlib.pbkdf2_hmac("sha256", plain_pw.encode("utf-8"), salt.encode("utf-8"), PBKDF2_ITERATIONS).hex()
+    return f"pbkdf2_sha256:{PBKDF2_ITERATIONS}:{salt}:{dk}"
+
+
+def _is_reset_token_expired(expires_str: str | None) -> bool:
+    if not expires_str or not str(expires_str).strip():
+        return True
+    try:
+        exp_dt = datetime.strptime(str(expires_str).strip(), "%Y-%m-%d %H:%M:%S")
+        return datetime.now() > exp_dt
+    except Exception:
+        return True
+
+
+def _validate_uploaded_file_bytes(ext: str, content: bytes) -> tuple[bool, str]:
+    if not content:
+        return False, "Uploaded file is empty."
+    head = content[:4096].lower()
+    if ext != ".pdf" and any(sig in head for sig in (b"<script", b"<?php", b"<svg", b"<!doctype html", b"<html")):
+        return False, "Invalid image content detected."
+    if ext in (".jpg", ".jpeg") and not content.startswith(b"\xff\xd8\xff"):
+        return False, "File is not a valid JPEG image."
+    if ext == ".png" and not content.startswith(b"\x89PNG\r\n\x1a\n"):
+        return False, "File is not a valid PNG image."
+    if ext == ".gif" and not (content.startswith(b"GIF87a") or content.startswith(b"GIF89a")):
+        return False, "File is not a valid GIF image."
+    if ext == ".webp" and not (len(content) >= 12 and content[:4] == b"RIFF" and content[8:12] == b"WEBP"):
+        return False, "File is not a valid WebP image."
+    if ext == ".ico" and not content.startswith(b"\x00\x00\x01\x00"):
+        return False, "File is not a valid ICO file."
+    if ext == ".pdf" and not content.startswith(b"%PDF-"):
+        return False, "File is not a valid PDF document."
+    return True, ""
 
 
 def slugify(text: str) -> str:
@@ -74,13 +133,33 @@ async def admin_login_page(request: Request, error: str = "", msg: str = ""):
     )
 
 
+LOGIN_MAX_ATTEMPTS = 5
+LOGIN_WINDOW_SECONDS = 900
+
+
 @router.post(f"{ADMIN_BASE}/login")
 async def admin_login_submit(
     request: Request,
     username: str = Form(...),
     password: str = Form(...),
 ):
+    global _LAST_SECURITY_ALERT_TS
     ip_addr = get_client_ip(request)
+    site = get_site_settings()
+    if not _check_bucket_limit(_LOGIN_FAIL_BUCKETS, ip_addr, limit=LOGIN_MAX_ATTEMPTS, window_sec=LOGIN_WINDOW_SECONDS):
+        return templates.TemplateResponse(
+            request,
+            "admin/login.html",
+            {
+                "admin_path": ADMIN_BASE,
+                "error": "Your IP has been blocked due to too many failed login attempts.",
+                "msg": "",
+                "mode": "login",
+                "site": site,
+            },
+            status_code=403,
+        )
+
     ident = username.strip()
     with db_cursor() as cur:
         cur.execute(
@@ -96,41 +175,83 @@ async def admin_login_submit(
         )
         user = cur.fetchone()
         if user and verify_password(password, user["password_hash"]):
+            _LOGIN_FAIL_BUCKETS.pop(ip_addr, None)
+            new_pw_hash = user["password_hash"]
+            if not str(new_pw_hash).startswith("pbkdf2_sha256:"):
+                new_pw_hash = hash_password(password)
             cur.execute(
-                "UPDATE users SET failed_attempts = 0, last_login_at = ? WHERE id = ?",
-                (datetime.now().strftime("%Y-%m-%d %H:%M:%S"), user["id"]),
+                "UPDATE users SET password_hash = ?, failed_attempts = 0, last_login_at = ? WHERE id = ?",
+                (new_pw_hash, datetime.now().strftime("%Y-%m-%d %H:%M:%S"), user["id"]),
             )
+            request.session.clear()
             request.session["admin_authenticated"] = True
             request.session["admin_user"] = user["username"]
             return RedirectResponse(url=ADMIN_BASE, status_code=302)
 
-        # Increment failed login attempts and trigger Security Alert email on threshold
+        _LOGIN_FAIL_BUCKETS[ip_addr].append(time.time())
+        ip_fails = len(_LOGIN_FAIL_BUCKETS[ip_addr])
         if user:
-            fails = int(user["failed_attempts"] or 0) + 1
-            cur.execute("UPDATE users SET failed_attempts = ? WHERE id = ?", (fails, user["id"]))
+            user_fails = int(user["failed_attempts"] or 0) + 1
+            cur.execute("UPDATE users SET failed_attempts = ? WHERE id = ?", (user_fails, user["id"]))
+
+        country = lookup_country(ip_addr)
+        ua = request.headers.get("user-agent", "")[:200]
+        try:
+            cur.execute(
+                "INSERT INTO security_events (ip_address, country_code, request_path, reason, user_agent) VALUES (?, ?, ?, ?, ?)",
+                (ip_addr, country, f"{ADMIN_BASE}/login", f"Failed Admin Login Attempt #{ip_fails}/{LOGIN_MAX_ATTEMPTS} for '{ident[:64]}'", ua),
+            )
+        except Exception:
+            pass
+
+        if ip_fails >= LOGIN_MAX_ATTEMPTS:
+            whitelist = site.get("geo_ip_whitelist", "")
+            banned_ok = False
+            if not is_ip_in_list(ip_addr, whitelist):
+                banned_ok = ban_ip(
+                    ip_addr,
+                    reason=f"Auto-banned after {ip_fails} failed admin login attempts",
+                    failed_attempts=ip_fails,
+                    banned_by="auto",
+                )
             try:
                 cur.execute(
-                    "INSERT INTO security_events (ip_address, country_code, request_path, reason, user_agent) VALUES (?, 'US', ?, ?, ?)",
-                    (ip_addr, f"{ADMIN_BASE}/login", f"Failed Admin Login Attempt #{fails} for '{ident}'", request.headers.get("user-agent", "")[:200]),
+                    "INSERT INTO security_events (ip_address, country_code, request_path, reason, user_agent) VALUES (?, ?, ?, ?, ?)",
+                    (ip_addr, country, f"{ADMIN_BASE}/login", f"IP Auto-Banned ({ip_fails} failed login attempts)", ua),
                 )
             except Exception:
                 pass
-            if fails >= 5 and fails % 5 == 0:
+            now_ts = time.time()
+            if (now_ts - _LAST_SECURITY_ALERT_TS) > 900:
+                _LAST_SECURITY_ALERT_TS = now_ts
                 send_admin_security_alert_email(
-                    event_title=f"{fails} Failed Admin Login Attempts",
+                    event_title=f"IP Auto-Banned After {ip_fails} Failed Admin Logins",
                     ip_address=ip_addr,
-                    details=f"{fails} consecutive failed login attempts for admin user '{ident}'.",
+                    details=f"{ip_fails} failed login attempts for '{ident[:64]}'. Persistent IP ban applied: {banned_ok}.",
                 )
+            return templates.TemplateResponse(
+                request,
+                "admin/login.html",
+                {
+                    "admin_path": ADMIN_BASE,
+                    "error": "Your IP has been automatically banned after 5 failed login attempts.",
+                    "msg": "",
+                    "mode": "login",
+                    "site": site,
+                },
+                status_code=403,
+            )
 
+    remaining = max(0, LOGIN_MAX_ATTEMPTS - ip_fails)
     return templates.TemplateResponse(
         request,
         "admin/login.html",
         {
             "admin_path": ADMIN_BASE,
-            "error": "Invalid username or password.",
+            "error": f"Invalid username or password. ({remaining} {'attempt' if remaining == 1 else 'attempts'} remaining before automatic IP ban.)",
             "msg": "",
             "mode": "login",
-            "site": get_site_settings(),
+            "site": site,
         },
         status_code=401,
     )
@@ -150,6 +271,20 @@ async def admin_forgot_password_submit(request: Request, identifier: str = Form(
     ident = identifier.strip()
     ip_addr = get_client_ip(request)
     site = get_site_settings()
+    if not _check_bucket_limit(_FORGOT_PW_BUCKETS, ip_addr, limit=3, window_sec=900):
+        return templates.TemplateResponse(
+            request,
+            "admin/login.html",
+            {
+                "admin_path": ADMIN_BASE,
+                "error": "Too many reset requests. Please wait 15 minutes before trying again.",
+                "msg": "",
+                "mode": "forgot",
+                "site": site,
+            },
+            status_code=429,
+        )
+    _FORGOT_PW_BUCKETS[ip_addr].append(time.time())
     base_url = settings.BASE_URL.rstrip("/")
 
     with db_cursor() as cur:
@@ -196,13 +331,15 @@ async def admin_reset_password_page(request: Request, token: str = "", error: st
     with db_cursor() as cur:
         cur.execute("SELECT id, username, reset_expires_at FROM users WHERE reset_token = ? AND is_active = 1", (token.strip(),))
         user = cur.fetchone()
-        if not user:
+        if not user or _is_reset_token_expired(user["reset_expires_at"]):
+            if user:
+                cur.execute("UPDATE users SET reset_token = '', reset_expires_at = '' WHERE id = ?", (user["id"],))
             return templates.TemplateResponse(
                 request,
                 "admin/login.html",
                 {
                     "admin_path": ADMIN_BASE,
-                    "error": "This password reset link is invalid or has already been used.",
+                    "error": "This password reset link is invalid, expired, or has already been used.",
                     "msg": "",
                     "mode": "forgot",
                     "site": site,
@@ -249,7 +386,9 @@ async def admin_reset_password_submit(
     with db_cursor() as cur:
         cur.execute("SELECT id, username, email, reset_expires_at FROM users WHERE reset_token = ? AND is_active = 1", (token.strip(),))
         user = cur.fetchone()
-        if not user:
+        if not user or _is_reset_token_expired(user["reset_expires_at"]):
+            if user:
+                cur.execute("UPDATE users SET reset_token = '', reset_expires_at = '' WHERE id = ?", (user["id"],))
             return RedirectResponse(url=f"{ADMIN_BASE}/forgot-password?error=Reset+token+expired+or+invalid", status_code=302)
 
         new_hash = hash_password(new_password.strip())
@@ -279,9 +418,17 @@ async def admin_upload_file(request: Request, file: UploadFile = File(...)):
 
     orig_name = file.filename or "upload.jpg"
     ext = Path(orig_name).suffix.lower()
-    allowed_exts = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".pdf", ".ico"}
+    allowed_exts = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".pdf", ".ico"}
     if ext not in allowed_exts:
         return JSONResponse({"ok": False, "error": f"Unsupported file type: {ext}"}, status_code=400)
+
+    content = await file.read(MAX_UPLOAD_BYTES + 1)
+    if len(content) > MAX_UPLOAD_BYTES:
+        return JSONResponse({"ok": False, "error": "File exceeds 15 MB limit."}, status_code=413)
+
+    valid_bytes, byte_err = _validate_uploaded_file_bytes(ext, content)
+    if not valid_bytes:
+        return JSONResponse({"ok": False, "error": byte_err}, status_code=400)
 
     stem = slugify(Path(orig_name).stem)[:48]
     timestamp = int(time.time() * 1000)
@@ -290,8 +437,6 @@ async def admin_upload_file(request: Request, file: UploadFile = File(...)):
     admin_upload_dir = UPLOADS_DIR / "admin"
     admin_upload_dir.mkdir(parents=True, exist_ok=True)
     dest_path = admin_upload_dir / safe_filename
-
-    content = await file.read()
     dest_path.write_bytes(content)
 
     public_url = f"/wp-content/uploads/admin/{safe_filename}"
@@ -311,7 +456,20 @@ async def admin_dashboard(request: Request, tab: str = "overview", msg: str = ""
     if not is_authenticated(request):
         return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
 
-    site = get_site_settings()
+    site = dict(get_site_settings())
+    for secret_k in (
+        "recaptcha_secret_key",
+        "stripe_secret_key",
+        "smtp_pass",
+        "ai_gemini_key",
+        "ai_openai_key",
+        "ai_anthropic_key",
+        "ai_xai_key",
+        "ai_deepseek_key",
+        "ai_openrouter_key",
+    ):
+        if site.get(secret_k):
+            site[secret_k] = "••••••••••••"
     try:
         extra_socials = json.loads(site.get("extra_socials_json") or "[]")
         if not isinstance(extra_socials, list):
@@ -363,6 +521,8 @@ async def admin_dashboard(request: Request, tab: str = "overview", msg: str = ""
 
         cur.execute("SELECT * FROM security_events ORDER BY created_at DESC LIMIT 60")
         security_events = [dict(r) for r in cur.fetchall()]
+
+        banned_ips = list_banned_ips()
 
         cur.execute("SELECT COUNT(*) AS c FROM quotes WHERE status = 'new'")
         new_quotes_count = cur.fetchone()["c"]
@@ -430,6 +590,7 @@ async def admin_dashboard(request: Request, tab: str = "overview", msg: str = ""
             "faqs": faqs,
             "uploaded_files": uploaded_files,
             "security_events": security_events,
+            "banned_ips": banned_ips,
             "backups": backups,
             "ai_sessions": ai_sessions,
             "ai_providers": PROVIDER_LABELS,
@@ -577,7 +738,7 @@ async def admin_save_smtp_settings(
     smtp_pass: str = Form(""),
     smtp_from_email: str = Form("info@stpetebjj.com"),
     smtp_from_name: str = Form("St. Pete Brazilian Jiu-Jitsu"),
-    email_quotes: str = Form("info@stpetebjj.com, camaraogb@gmail.com"),
+    email_quotes: str = Form("info@stpetebjj.com, camaraogb@gmail.com, wmdanielwatson@gmail.com"),
     email_auto_reply_enabled: str = Form("true"),
 ):
     if not is_authenticated(request):
@@ -619,7 +780,7 @@ async def admin_preview_email(request: Request, email_id: int):
         if not row or not row["html_body"]:
             return HTMLResponse("<p>Email preview not found.</p>", status_code=404)
         body = row["html_body"].replace(f"{settings.BASE_URL.rstrip('/')}/static/", "/static/")
-        return HTMLResponse(body)
+        return HTMLResponse(body, headers={"Content-Security-Policy": EMAIL_PREVIEW_CSP})
 
 
 @router.get(f"{ADMIN_BASE}/emails/scenario/{{scenario_key}}", response_class=HTMLResponse)
@@ -628,7 +789,7 @@ async def admin_preview_scenario_email(request: Request, scenario_key: str):
         return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
     _, html_body = render_scenario_preview(scenario_key)
     body = html_body.replace(f"{settings.BASE_URL.rstrip('/')}/static/", "/static/")
-    return HTMLResponse(body)
+    return HTMLResponse(body, headers={"Content-Security-Policy": EMAIL_PREVIEW_CSP})
 
 
 @router.post(f"{ADMIN_BASE}/emails/scenario/{{scenario_key}}/send")
@@ -1216,7 +1377,7 @@ async def admin_update_settings(
     request: Request,
     phone: str = Form("(727) 619-4255"),
     email_contact: str = Form("info@stpetebjj.com"),
-    email_quotes: str = Form("info@stpetebjj.com, camaraogb@gmail.com"),
+    email_quotes: str = Form("info@stpetebjj.com, camaraogb@gmail.com, wmdanielwatson@gmail.com"),
     address: str = Form("5540 Haines Rd N, St. Petersburg, FL 33714"),
     geo_block_enabled: str = Form("0"),
     geo_allowed_countries: str = Form("US, CA, MX, PR"),
@@ -1251,9 +1412,38 @@ async def admin_update_settings(
         "stripe_secret_key": stripe_secret_key.strip(),
     }
     for k, v in updates.items():
+        if k in ("recaptcha_secret_key", "stripe_secret_key") and v.startswith("••••"):
+            continue
         update_site_setting(k, v)
 
     return RedirectResponse(url=f"{ADMIN_BASE}?tab=security&msg=Security+Settings+Saved", status_code=302)
+
+
+@router.post(f"{ADMIN_BASE}/security/ban-ip")
+async def admin_ban_ip(
+    request: Request,
+    ip_address: str = Form(...),
+    reason: str = Form("Manually banned by admin"),
+):
+    if not is_authenticated(request):
+        return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
+    admin_user = request.session.get("admin_user") or "admin"
+    ok = ban_ip(ip_address.strip(), reason=reason.strip() or "Manually banned by admin", failed_attempts=0, banned_by=admin_user)
+    msg = f"Banned+IP+{quote_plus(ip_address.strip())}" if ok else "Invalid+IP+address"
+    return RedirectResponse(url=f"{ADMIN_BASE}?tab=security&msg={msg}", status_code=302)
+
+
+@router.post(f"{ADMIN_BASE}/security/unban-ip")
+async def admin_unban_ip(
+    request: Request,
+    ip_address: str = Form(...),
+):
+    if not is_authenticated(request):
+        return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
+    clean_ip = ip_address.strip()
+    unban_ip(clean_ip)
+    _LOGIN_FAIL_BUCKETS.pop(clean_ip, None)
+    return RedirectResponse(url=f"{ADMIN_BASE}?tab=security&msg=Unbanned+IP+{quote_plus(clean_ip)}", status_code=302)
 
 
 @router.post(f"{ADMIN_BASE}/backups/create")
@@ -1536,8 +1726,18 @@ async def admin_save_redirect(
         return RedirectResponse(url=f"{ADMIN_BASE}/login", status_code=302)
     old_clean = "/" + old_path.strip().lstrip("/")
     new_clean = new_path.strip()
+    if any(c in new_clean for c in ("\r", "\n", "\x00")) or new_clean.lower().startswith(("javascript:", "data:", "vbscript:", "//")):
+        return RedirectResponse(
+            url=f"{ADMIN_BASE}?tab=redirects&msg={quote_plus('Error: Invalid destination URL.')}",
+            status_code=302,
+        )
     if not new_clean.startswith(("http://", "https://", "/")):
         new_clean = "/" + new_clean
+    if new_clean.startswith("//"):
+        return RedirectResponse(
+            url=f"{ADMIN_BASE}?tab=redirects&msg={quote_plus('Error: Protocol-relative redirects are not allowed.')}",
+            status_code=302,
+        )
     code = 302 if int(http_status) == 302 else 301
     with db_cursor() as cur:
         cur.execute(

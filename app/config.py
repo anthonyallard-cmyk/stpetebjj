@@ -15,12 +15,17 @@ DB_PATH = DATA_DIR / "stpetebjj.db"
 
 
 class Settings:
+    ENV: str = os.getenv("ENV", "production")
     SITE_NAME: str = os.getenv("SITE_NAME", "St. Pete Brazilian Jiu-Jitsu")
     DOMAIN: str = os.getenv("DOMAIN", "www.stpetebjj.com")
     LOCAL_DOMAIN: str = os.getenv("LOCAL_DOMAIN", "www.stpetebrazilianjiujitsu.test")
     BASE_URL: str = os.getenv("BASE_URL", "https://www.stpetebjj.com")
+    RECAPTCHA_ALLOWED_HOSTNAMES: str = os.getenv(
+        "RECAPTCHA_ALLOWED_HOSTNAMES",
+        "stpetebjj.com,www.stpetebjj.com,stpetebjj.tampabusinesswebsites.com",
+    )
 
-    SECRET_KEY: str = os.getenv("SECRET_KEY", "spbjj-super-secret-session-key-2026-x99b")
+    SECRET_KEY: str = os.getenv("SECRET_KEY", "change-me-in-production-env-spbjj")
     ADMIN_PATH: str = os.getenv("ADMIN_PATH", "/admin-25263863535")
 
     # Contact Info
@@ -28,7 +33,7 @@ class Settings:
     PHONE_VANITY: str = "727.619.4BJJ"
     PHONE_RAW: str = "17276194255"
     EMAIL_CONTACT: str = os.getenv("EMAIL_CONTACT", "info@stpetebjj.com")
-    EMAIL_QUOTES: str = os.getenv("EMAIL_QUOTES", "info@stpetebjj.com, camaraogb@gmail.com")
+    EMAIL_QUOTES: str = os.getenv("EMAIL_QUOTES", "info@stpetebjj.com, camaraogb@gmail.com, wmdanielwatson@gmail.com")
     ADDRESS: str = "5540 Haines Rd N, St. Petersburg, FL 33714"
     WAIVER_URL: str = "/wp-content/uploads/2017/01/Waiver.pdf"
 

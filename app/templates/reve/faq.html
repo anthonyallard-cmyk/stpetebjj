@@ -1,6 +1,27 @@
 {% extends "reve/base.html" %}
 {% set p = rev_prefix | default('/rev-e') %}
 
+{% block extra_head %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {% for faq in reve_faqs %}
+        {
+            "@type": "Question",
+            "name": {{ faq.question | tojson }},
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": {{ faq.answer | tojson }}
+            }
+        }{{ "," if not loop.last else "" }}
+        {% endfor %}
+    ]
+}
+</script>
+{% endblock %}
+
 {% block content %}
 <section class="relative overflow-hidden bg-[#0C0C0E] text-white py-16 sm:py-20">
     {% include "partials/hero_red_splash.html" %}

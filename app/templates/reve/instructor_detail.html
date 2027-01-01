@@ -23,7 +23,7 @@
     <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div class="lg:col-span-4">
             <div class="rounded-2xl overflow-hidden shadow-xl bg-[#0C0C0E]">
-                <img src="{{ instructor.image }}" alt="{{ instructor.name }}" class="w-full h-auto object-cover">
+                <img src="{{ opt_img(instructor.image) }}" alt="{{ instructor.name }}" decoding="async" class="w-full h-auto object-cover">
             </div>
             <div class="mt-6">
                 <a href="{{ p }}/instructors" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B8163A] border-b border-[#B8163A] pb-1 hover:text-[#111113] hover:border-[#111113] transition">

@@ -35,9 +35,41 @@ UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.mount("/wp-content/uploads", StaticFiles(directory=str(UPLOADS_DIR)), name="wp_uploads")
 
+class HeadMethodMiddleware:
+    """Pure ASGI middleware allowing HEAD requests on GET routes cleanly (200 + empty body instead of 405)."""
+
+    def __init__(self, asgi_app):
+        self.app = asgi_app
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") == "http" and scope.get("method") == "HEAD":
+            get_scope = dict(scope, method="GET")
+            body_sent = False
+
+            async def send_no_body(message):
+                nonlocal body_sent
+                if message["type"] == "http.response.body":
+                    if not body_sent:
+                        body_sent = True
+                        await send({"type": "http.response.body", "body": b"", "more_body": False})
+                else:
+                    await send(message)
+
+            await self.app(get_scope, receive, send_no_body)
+            return
+        await self.app(scope, receive, send)
+
+
 # Middleware
+app.add_middleware(HeadMethodMiddleware)
 app.add_middleware(CanonicalAndSecurityMiddleware)
-app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY, max_age=86400 * 7)
+app.add_middleware(
+    SessionMiddleware,
+    secret_key=settings.SECRET_KEY,
+    max_age=86400 * 7,
+    same_site="lax",
+    https_only=(settings.ENV.strip().lower() not in ("development", "dev", "local", "test")),
+)
 
 # Routers
 app.include_router(sitemap.router)
